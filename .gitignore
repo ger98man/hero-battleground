@@ -4,3 +4,4 @@ dist/
 *.log
 ideas/
 *.local.*
+.DS_Store
