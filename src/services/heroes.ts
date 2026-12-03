@@ -26,7 +26,7 @@ export function withHeroClasses(hero: HeroRow): HeroRow {
   return { ...hero, build: { ...hero.build, classes } };
 }
 
-/** The name shown next to the hero: the faction hero (Паладин, Некромант…), or the class for old data. */
+/** The name shown next to the hero: the faction hero (Paladin, Necromancer…), or the class for old data. */
 export function heroTitle({ faction, factionHero, build }: { faction: string | null; factionHero: string | null; build: HeroBuild }): string {
   return factionHeroOf({ faction, heroId: factionHero })?.name ?? overallClass(build).name;
 }

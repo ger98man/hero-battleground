@@ -31,7 +31,7 @@ export interface GuildDef {
   reward: string;
   /** Stat added per guild level, if the guild raises a fixed stat. */
   statPerLevel?: Partial<Stats>;
-  /** The player picks one of these stats on every guild level (Союз Наёмников). */
+  /** The player picks one of these stats on every guild level (Mercenary Union). */
   statChoice?: StatKey[];
   status: GuildStatus;
 }
@@ -42,7 +42,7 @@ export const GUILD_RULES = {
   pointsBase: 10,
   /** Stat gained per guild level (fixed stat or the player's pick). */
   statPerLevel: 1,
-  /** Points for a battle: win / loss. Bot battles feed Союз Наёмников, PvP feeds Арена. */
+  /** Points for a battle: win / loss. Bot battles feed the Mercenary Union, PvP feeds the Arena. */
   winPoints: 3,
   lossPoints: 1,
 } as const;
@@ -52,65 +52,65 @@ export const MERCENARY_CHOICES: StatKey[] = ["strength", "dexterity", "intellect
 export const GUILDS: readonly GuildDef[] = [
   {
     id: GuildId.Syndicate,
-    name: "Преступный синдикат",
+    name: "Criminal Syndicate",
     icon: "🗡️",
-    kind: "PvP, грабежи игроков",
-    description: "Нападения на базы других игроков ради их золота. Доступ к Чёрному рынку.",
-    activity: "Победы в налётах на базы игроков",
-    reward: "Инициатива, золото жертвы, Чёрный рынок",
+    kind: "PvP, raiding players",
+    description: "Raids on other players' bases for their gold. Access to the Black Market.",
+    activity: "Winning raids on player bases",
+    reward: "Initiative, the victim's gold, the Black Market",
     statPerLevel: { initiative: GUILD_RULES.statPerLevel },
     status: "planned",
   },
   {
     id: GuildId.Craftsmen,
-    name: "Гильдия ремесленников",
+    name: "Craftsmen's Guild",
     icon: "⚒️",
-    kind: "Экономика, торговля, производство",
-    description: "Основа экономики: покупка, продажа, изготовление и починка предметов.",
-    activity: "Покупка, продажа, изготовление и починка предметов",
-    reward: "Ремесло",
+    kind: "Economy, trade, production",
+    description: "The heart of the economy: buying, selling, crafting and repairing items.",
+    activity: "Buying, selling, crafting and repairing items",
+    reward: "Craft",
     statPerLevel: { craft: GUILD_RULES.statPerLevel },
     status: "planned",
   },
   {
     id: GuildId.Arena,
-    name: "Арена",
+    name: "Arena",
     icon: "🏟️",
-    kind: "Соревновательное PvP 1×1, 2×2, 3×3",
-    description: "Организованные бои игроков. Каждый игрок ведёт одного героя и свою армию.",
-    activity: "Бои на Арене (пока 1×1)",
-    reward: "Будет определено (рейтинг и награды позже)",
+    kind: "Competitive PvP 1×1, 2×2, 3×3",
+    description: "Organized player battles. Each player leads one hero and their own army.",
+    activity: "Arena battles (1×1 for now)",
+    reward: "To be decided (rating and rewards later)",
     status: "live",
   },
   {
     id: GuildId.Mages,
-    name: "Консорциум магов",
+    name: "Mages' Consortium",
     icon: "🔮",
-    kind: "PvE, тактические головоломки",
-    description: "Боевые испытания-головоломки, где побеждает верное тактическое решение, а не характеристики.",
-    activity: "Прохождение испытаний",
-    reward: "Новые заклинания",
+    kind: "PvE, tactical puzzles",
+    description: "Battle puzzles where the right tactical move wins, not the stats.",
+    activity: "Completing trials",
+    reward: "New spells",
     status: "planned",
   },
   {
     id: GuildId.Mercenaries,
-    name: "Союз Наёмников",
+    name: "Mercenary Union",
     icon: "🛡️",
-    kind: "PvE против нейтральных противников",
-    description: "Боевые задания против армий нейтральных существ под управлением ИИ.",
-    activity: "Бои против ИИ (пока бои с ботом)",
-    reward: "Сила, Ловкость или Интеллект на выбор за каждый уровень",
+    kind: "PvE against neutral enemies",
+    description: "Combat missions against AI-controlled armies of neutral creatures.",
+    activity: "Battles against the AI (bot battles for now)",
+    reward: "Strength, Dexterity or Intellect of your choice for each level",
     statChoice: MERCENARY_CHOICES,
     status: "live",
   },
   {
     id: GuildId.Bounty,
-    name: "Охота за головами",
+    name: "Bounty Hunters",
     icon: "🎯",
-    kind: "PvP против преступников",
-    description: "Поручения шерифа: нападение на базы разыскиваемых преступников за награду.",
-    activity: "Победы над преступниками из списка розыска",
-    reward: "Инициатива, награды за розыск",
+    kind: "PvP against criminals",
+    description: "The sheriff's orders: raid the bases of wanted criminals for a bounty.",
+    activity: "Defeating criminals from the wanted list",
+    reward: "Initiative, bounty rewards",
     statPerLevel: { initiative: GUILD_RULES.statPerLevel },
     status: "planned",
   },
@@ -119,7 +119,7 @@ export const GUILDS: readonly GuildDef[] = [
 const guildById = new Map(GUILDS.map((g) => [g.id as string, g]));
 export const getGuild = (id: string) => guildById.get(id);
 
-/** A hero's progress in one guild. `picks` holds the stat chosen for each level (Союз Наёмников). */
+/** A hero's progress in one guild. `picks` holds the stat chosen for each level (Mercenary Union). */
 export interface GuildProgress {
   guildId: string;
   level: number;

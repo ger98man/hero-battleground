@@ -49,7 +49,7 @@ export const battleRouter = Router();
 battleRouter.use(requireAuth);
 
 
-const BOT_NAMES = ["Тренировочный манекен", "Страж арены", "Безымянный наёмник", "Призрак арены"];
+const BOT_NAMES = ["Training Dummy", "Arena Warden", "Nameless Mercenary", "Arena Ghost"];
 
 const flipStatus = (st: BattleState["status"]) => (st === "won" ? "lost" : st === "lost" ? "won" : st);
 
@@ -110,7 +110,7 @@ function battleView(row: BattleRow, heroId: number) {
         ...sk,
         basic: i === 0,
         cooldownLeft: player.cooldowns[sk.id] ?? 0,
-        blocker: heroTurn ? skillBlocker(player, sk) : stackTurn ? "Сейчас ходит отряд" : "Сейчас не ваш ход",
+        blocker: heroTurn ? skillBlocker(player, sk) : stackTurn ? "A stack is moving now" : "It's not your turn",
       };
     }),
     botSkills: s.units.bot.skills.map((id) => {
@@ -154,7 +154,7 @@ const PARTICIPANT = "(b.hero_id = h.id OR b.opponent_hero_id = h.id)";
 battleRouter.post("/", async (req, res) => {
   const hero = await getHeroByUser(req.session.userId!);
   if (!hero) {
-    res.status(404).json({ error: "Герой не найден" });
+    res.status(404).json({ error: "Hero not found" });
     return;
   }
   const existing = await pool.query<BattleRow>(
@@ -163,12 +163,12 @@ battleRouter.post("/", async (req, res) => {
   );
   if (existing.rows[0]) return sendBattle(res, existing.rows[0], hero.id);
   if (await openChallengeOf(pool, hero.id)) {
-    res.status(409).json({ error: "Сначала отмените свою заявку на PvP" });
+    res.status(409).json({ error: "Cancel your PvP challenge first" });
     return;
   }
 
   if (!hero.build.classes.length) {
-    res.status(400).json({ error: "Сначала выберите фракцию и героя" });
+    res.status(400).json({ error: "Choose a faction and a hero first" });
     return;
   }
   const state = createBattle(
@@ -189,7 +189,7 @@ battleRouter.post("/", async (req, res) => {
     await client.query("SELECT id FROM heroes WHERE id = $1 FOR UPDATE", [hero.id]);
     if ((await heroInBattle(client, hero.id)) || (await openChallengeOf(client, hero.id))) {
       await client.query("ROLLBACK");
-      res.status(409).json({ error: "Бой уже идёт или открыта заявка на PvP" });
+      res.status(409).json({ error: "A battle is already on or a PvP challenge is open" });
       return;
     }
     const { rows } = await client.query<BattleRow>(
@@ -203,7 +203,7 @@ battleRouter.post("/", async (req, res) => {
     await client.query("ROLLBACK").catch(() => {});
     // Two clicks at once: the unique index keeps one active battle.
     if ((err as { code?: string }).code === "23505") {
-      res.status(409).json({ error: "Бой уже идёт" });
+      res.status(409).json({ error: "A battle is already on" });
       return;
     }
     throw err;
@@ -229,7 +229,7 @@ battleRouter.get("/:id", async (req, res) => {
     [Number(req.params.id) || 0, req.session.userId],
   );
   if (!rows[0] || !isCurrentFormat(rows[0])) {
-    res.status(404).json({ error: "Бой не найден" });
+    res.status(404).json({ error: "Battle not found" });
     return;
   }
   // PvP: `?since=N` also returns what happened after event N, so the screen can play the opponent's moves.
@@ -268,7 +268,7 @@ function parseAction(req: Request): BattleAction | null {
 battleRouter.post("/:id/action", async (req, res) => {
   const action = parseAction(req);
   if (!action) {
-    res.status(400).json({ error: "Некорректное действие" });
+    res.status(400).json({ error: "Invalid action" });
     return;
   }
   const client = await pool.connect();
@@ -283,7 +283,7 @@ battleRouter.post("/:id/action", async (req, res) => {
     const row = rows[0];
     if (!hero || !row || !isCurrentFormat(row)) {
       await client.query("ROLLBACK");
-      res.status(404).json({ error: "Бой не найден" });
+      res.status(404).json({ error: "Battle not found" });
       return;
     }
 
@@ -316,7 +316,7 @@ battleRouter.post("/:id/action", async (req, res) => {
     if (row.state.status !== "active") {
       const { player, bot } = row.state.units;
       const [winner, loser] = row.state.status === "won" ? [player, bot] : [bot, player];
-      void postSystemMessage(`${winner.name} победил ${loser.name} (бой с ботом)`);
+      void postSystemMessage(`${winner.name} defeated ${loser.name} (bot battle)`);
     }
     return sendBattle(res, row, hero.id, events);
   } catch (err) {
@@ -344,7 +344,7 @@ async function pvpAction(client: PoolClient, res: Response, row: BattleRow, hero
       void notifyBattle(row);
       if (row.state.status !== "active") announcePvpResult(row);
     }
-    res.status(400).json({ error: timedOut ? "Время хода вышло" : err.message });
+    res.status(400).json({ error: timedOut ? "Turn time is up" : err.message });
     return;
   }
   await savePvp(client, row, actorBefore !== `${row.state.turn}:${activeActor(row.state)}:${row.state.time}`);
@@ -360,7 +360,7 @@ async function grantRewards(client: PoolClient, hero: HeroRow, state: BattleStat
   const won = state.status === "won";
   const experience = won ? 30 + 10 * state.units.bot.level : 10;
   const levelsGained = await grantHeroBattleResult(client, hero, won, experience);
-  // Until neutral armies exist, battles against the AI count for Союз Наёмников.
+  // Until neutral armies exist, battles against the AI count for the Mercenary Union.
   const points = won ? GUILD_RULES.winPoints : GUILD_RULES.lossPoints;
   const guildLevels = await grantGuildPoints(client, hero, GuildId.Mercenaries, points);
   return { experience, levelsGained, guild: { id: GuildId.Mercenaries, name: getGuild(GuildId.Mercenaries)!.name, points, levelsGained: guildLevels } };

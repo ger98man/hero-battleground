@@ -2,16 +2,16 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const ROMAN = ["", "I", "II", "III", "IV", "V"];
 const STAT_HINTS = {
-  strength: "физический урон, урон силовых умений и отрядов на Силу, шанс парирования",
-  dexterity: "урон ловких умений и отрядов на Ловкость, шанс уклонения",
-  intellect: "запас маны, урон заклинаний и отрядов на Интеллект",
-  mastery: "шанс попасть по тому, кто парирует или уклоняется, шанс особых эффектов",
-  initiative: "очерёдность и частота ходов, перемещение",
-  health: "очки жизни героя",
-  craft: "ремесло: производство, торговля, починка (позже)",
+  strength: "physical damage, damage of Strength skills and Strength stacks, parry chance",
+  dexterity: "damage of Dexterity skills and Dexterity stacks, dodge chance",
+  intellect: "mana pool, damage of spells and Intellect stacks",
+  mastery: "chance to hit those who parry or dodge, chance of special effects",
+  initiative: "turn order and frequency, movement",
+  health: "the hero's hit points",
+  craft: "craft: production, trade, repair (later)",
 };
-const DMG = { physical: "физ.", magic: "маг." };
-const STAT_SHORT = { strength: "Сила", dexterity: "Ловкость", intellect: "Интеллект" };
+const DMG = { physical: "phys.", magic: "magic" };
+const STAT_SHORT = { strength: "Strength", dexterity: "Dexterity", intellect: "Intellect" };
 
 let catalog = null;
 let hero = null;
@@ -29,11 +29,11 @@ const allSkills = () => {
 
 function effectText(e) {
   switch (e.type) {
-    case "damage": return `урон ${DMG[e.damageType]} ${e.power}×${STAT_SHORT[e.stat]}${e.hits > 1 ? ` ×${e.hits}` : ""}${e.executeBelow ? `, ×2 если HP < ${e.executeBelow * 100}%` : ""}`;
-    case "heal": return `лечение ${e.power}×${STAT_SHORT[e.stat]}`;
-    case "armor": return `броня ${e.armor === "both" ? "обе" : DMG[e.armor]} +${e.percent}%`;
-    case "dot": return `${e.name.toLowerCase()} ${e.power}×${STAT_SHORT[e.stat]} на ${e.turns} х.`;
-    case "stun": return `${e.name.toLowerCase()} ${e.turns} х. (если пробита ${DMG[e.gate]} броня)`;
+    case "damage": return `${DMG[e.damageType]} damage ${e.power}×${STAT_SHORT[e.stat]}${e.hits > 1 ? ` ×${e.hits}` : ""}${e.executeBelow ? `, ×2 if HP < ${e.executeBelow * 100}%` : ""}`;
+    case "heal": return `heal ${e.power}×${STAT_SHORT[e.stat]}`;
+    case "armor": return `armor ${e.armor === "both" ? "both" : DMG[e.armor]} +${e.percent}%`;
+    case "dot": return `${e.name.toLowerCase()} ${e.power}×${STAT_SHORT[e.stat]} for ${e.turns} t.`;
+    case "stun": return `${e.name.toLowerCase()} ${e.turns} t. (if ${DMG[e.gate]} armor is broken)`;
   }
   return "";
 }
@@ -41,9 +41,9 @@ function effectText(e) {
 function skillHtml(s, extra = "") {
   const meta = [
     // One action per turn: every skill takes the turn's action (the old bonus cost no longer matters).
-    s.target === "self" ? "на себя" : `дальность ${s.range}`,
-    s.mana ? `${s.mana} маны` : null,
-    s.cooldown ? `перезарядка ${s.cooldown}` : null,
+    s.target === "self" ? "self" : `range ${s.range}`,
+    s.mana ? `${s.mana} mana` : null,
+    s.cooldown ? `cooldown ${s.cooldown}` : null,
   ].filter(Boolean).join(" · ");
   return `<div class="skill-row">${extra}<span class="icon">${s.icon}</span><div><b>${esc(s.name)}</b>
     <div class="muted">${esc(s.description)}</div><div class="muted">${meta} · ${s.effects.map(effectText).join(", ")}</div></div></div>`;
@@ -53,7 +53,7 @@ async function api(path, body) {
   const res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
   if (res.status === 401) location.assign("/login");
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || "Ошибка");
+  if (!res.ok) throw new Error(data.error || "Error");
   return data;
 }
 
@@ -81,46 +81,46 @@ function statTip(k, name, h) {
   const R = catalog.statRules;
   const v = p.stats[k];
   const unitBonus = (attr) => pct(p.unitDamage[attr] - 1);
-  const skillDmg = (stat) => `Урон умений на ${stat}: сила умения × ${num(R.damageScale)} × ${v} = <b>${num(R.damageScale * v)}</b> при силе умения 1,0`;
+  const skillDmg = (stat) => `${stat} skill damage: skill power × ${num(R.damageScale)} × ${v} = <b>${num(R.damageScale * v)}</b> at skill power 1.0`;
   const lines = {
     strength: [
-      skillDmg("Силу"),
-      `Парирование: (${v} − ${R.base}) × ${pct(R.parryPerStrength)} = <b>${pct(p.parry)}</b> (не больше ${pct(R.defenseCap)}), только против физических ударов вплотную`,
-      `Отряды на Силу (ближний бой, осадные): +${pct(R.unitDamagePerStat)} за очко сверх ${R.base} = <b>+${unitBonus("strength")}</b> урона`,
+      skillDmg("Strength"),
+      `Parry: (${v} − ${R.base}) × ${pct(R.parryPerStrength)} = <b>${pct(p.parry)}</b> (at most ${pct(R.defenseCap)}), only against physical melee hits`,
+      `Strength stacks (melee, siege): +${pct(R.unitDamagePerStat)} per point above ${R.base} = <b>+${unitBonus("strength")}</b> damage`,
     ],
     dexterity: [
-      skillDmg("Ловкость"),
-      `Уклонение: (${v} − ${R.base}) × ${pct(R.dodgePerDexterity)} = <b>${pct(p.dodge)}</b> (не больше ${pct(R.defenseCap)}), против физических атак`,
-      `Отряды на Ловкость (стрелки, летающие): +${pct(R.unitDamagePerStat)} за очко сверх ${R.base} = <b>+${unitBonus("dexterity")}</b> урона`,
+      skillDmg("Dexterity"),
+      `Dodge: (${v} − ${R.base}) × ${pct(R.dodgePerDexterity)} = <b>${pct(p.dodge)}</b> (at most ${pct(R.defenseCap)}), against physical attacks`,
+      `Dexterity stacks (shooters, flyers): +${pct(R.unitDamagePerStat)} per point above ${R.base} = <b>+${unitBonus("dexterity")}</b> damage`,
     ],
     intellect: [
-      `Мана: ${R.manaBase} + ${R.manaPerIntellect} × ${v} = <b>${p.maxMana}</b>`,
-      skillDmg("Интеллект"),
-      `Магическая броня: +${v}`,
-      `Отряды на Интеллект (заклинатели): +${pct(R.unitDamagePerStat)} за очко сверх ${R.base} = <b>+${unitBonus("intellect")}</b> урона`,
+      `Mana: ${R.manaBase} + ${R.manaPerIntellect} × ${v} = <b>${p.maxMana}</b>`,
+      skillDmg("Intellect"),
+      `Magic armor: +${v}`,
+      `Intellect stacks (casters): +${pct(R.unitDamagePerStat)} per point above ${R.base} = <b>+${unitBonus("intellect")}</b> damage`,
     ],
     mastery: [
-      `Против защиты: −${pct(R.masteryVsDefense)} × ${v} = <b>−${pct(p.masteryVsDefense)}</b> к парированию и уклонению цели`,
-      `Особые эффекты: +${pct(R.procPerMastery)} × ${v} = <b>+${pct(p.procBonus)}</b> к шансу (эффектов со случайным шансом пока нет)`,
+      `Vs defense: −${pct(R.masteryVsDefense)} × ${v} = <b>−${pct(p.masteryVsDefense)}</b> to the target's parry and dodge`,
+      `Special effects: +${pct(R.procPerMastery)} × ${v} = <b>+${pct(p.procBonus)}</b> chance (no random-chance effects yet)`,
     ],
     initiative: [
-      `Частота ходов: (${v} − ${R.base}) × ${pct(R.speedPerInitiative)} = <b>+${pct(p.speedBonus)}</b> (не больше ${pct(R.speedCap)})`,
-      `Перемещение: ${R.moveBase} + 1 за каждые ${R.initiativePerMove} сверх ${R.base} = <b>${p.moveRange} кл.</b> (не больше ${R.moveBase + R.moveMaxBonus})`,
-      `Очерёдность: при равенстве на шкале первым ходит тот, у кого Инициатива выше`,
+      `Turn frequency: (${v} − ${R.base}) × ${pct(R.speedPerInitiative)} = <b>+${pct(p.speedBonus)}</b> (at most ${pct(R.speedCap)})`,
+      `Movement: ${R.moveBase} + 1 per ${R.initiativePerMove} above ${R.base} = <b>${p.moveRange} cells</b> (at most ${R.moveBase + R.moveMaxBonus})`,
+      `Order: on a tie in the queue, the one with higher Initiative moves first`,
     ],
     health: [
-      `Очки жизни: ${R.hpBase} + ${R.hpPerHealth} × ${v} = <b>${p.maxHp}</b>`,
+      `Hit points: ${R.hpBase} + ${R.hpPerHealth} × ${v} = <b>${p.maxHp}</b>`,
     ],
     craft: [
-      `Ремесло: <b>${v}</b>. Будет влиять на производство, торговлю и починку (в разработке)`,
+      `Craft: <b>${v}</b>. Will affect production, trade and repair (in development)`,
     ],
   }[k] ?? [];
   const src = (h.statSources?.[k] ?? []).map(([label, n]) => `${esc(label)} ${n >= 0 ? "+" : ""}${n}`).join(", ");
   return `<div class="tip-title">${STAT_ICONS[k] ?? ""} ${esc(name)}: ${v}</div>
     <div class="tip-hint">${esc(STAT_HINTS[k] ?? "")}</div>
     <ul>${lines.map((l) => `<li>${l}</li>`).join("")}</ul>
-    ${src ? `<div class="tip-src">Откуда: ${src}</div>` : ""}
-    <div class="tip-note">Формулы временные, их поменяет балансировка.</div>`;
+    ${src ? `<div class="tip-src">Sources: ${src}</div>` : ""}
+    <div class="tip-note">Formulas are temporary and will change with balancing.</div>`;
 }
 
 function vitalBar(name, cls, value) {
@@ -130,10 +130,10 @@ function vitalBar(name, cls, value) {
 function render() {
   const h = hero;
   $("hero-name").textContent = h.name;
-  $("class-title").textContent = h.needsClass ? "Герой не выбран" : h.className;
+  $("class-title").textContent = h.needsClass ? "No hero chosen" : h.className;
   renderFaction();
-  $("level").textContent = `Уровень ${h.level}`;
-  $("xp-text").textContent = `(${h.experience} / ${h.experienceToNext} опыта)`;
+  $("level").textContent = `Level ${h.level}`;
+  $("xp-text").textContent = `(${h.experience} / ${h.experienceToNext} XP)`;
   $("xp-bar").style.width = `${Math.min(100, (h.experience / h.experienceToNext) * 100)}%`;
   $("class-line").textContent = h.build.classes.map((c) => `${classDef(c.id).name} ${ROMAN[c.rank]}`).join(" + ");
   const p = h.profile;
@@ -141,26 +141,26 @@ function render() {
     ? Object.entries(catalog.statNames).map(([k, name]) => `<div class="stat-row" tabindex="0">
         <span class="stat-icon">${STAT_ICONS[k] ?? "•"}</span><span class="stat-name">${name}</span><b>${p.stats[k]}</b>
         <div class="stat-tip" role="tooltip">${statTip(k, name, h)}</div></div>`).join("")
-    : `<p class="muted">Выберите класс, чтобы увидеть характеристики.</p>`;
+    : `<p class="muted">Choose a class to see the stats.</p>`;
   $("vitals").innerHTML = p
-    ? vitalBar("Здоровье", "hp", p.maxHp) + vitalBar("Физическая броня", "parmor", p.physicalArmor) +
-      vitalBar("Магическая броня", "marmor", p.magicArmor) + vitalBar("Мана", "mana", p.maxMana)
+    ? vitalBar("Health", "hp", p.maxHp) + vitalBar("Physical armor", "parmor", p.physicalArmor) +
+      vitalBar("Magic armor", "marmor", p.magicArmor) + vitalBar("Mana", "mana", p.maxMana)
     : "";
   $("derived").innerHTML = p
     ? [
-        ["Перемещение", `${p.moveRange} кл.`],
-        ["Скорость ходов", `+${Math.round(p.speedBonus * 100)}%`],
-        ["Уклонение", `${Math.round(p.dodge * 100)}%`],
-        ["Парирование", `${Math.round(p.parry * 100)}%`],
-        ["Мастерство против защиты", `−${Math.round(p.masteryVsDefense * 100)}%`],
-        ["Особые эффекты", `+${Math.round(p.procBonus * 100)}%`],
-        ["Урон отрядов (Сила / Ловк. / Инт.)", ["strength", "dexterity", "intellect"].map((k) => `+${Math.round((p.unitDamage[k] - 1) * 100)}%`).join(" / ")],
+        ["Movement", `${p.moveRange} cells`],
+        ["Turn speed", `+${Math.round(p.speedBonus * 100)}%`],
+        ["Dodge", `${Math.round(p.dodge * 100)}%`],
+        ["Parry", `${Math.round(p.parry * 100)}%`],
+        ["Mastery vs defense", `−${Math.round(p.masteryVsDefense * 100)}%`],
+        ["Special effects", `+${Math.round(p.procBonus * 100)}%`],
+        ["Stack damage (Str / Dex / Int)", ["strength", "dexterity", "intellect"].map((k) => `+${Math.round((p.unitDamage[k] - 1) * 100)}%`).join(" / ")],
       ].map(([n, v]) => `<div class="stat"><span>${n}</span><b>${v}</b></div>`).join("")
     : "";
   const pendingPicks = (h.guilds ?? []).reduce((sum, g) => sum + g.pendingPicks, 0);
   $("guild-badge").textContent = pendingPicks ? `+${pendingPicks}` : "";
   $("guild-badge").classList.toggle("hidden", !pendingPicks);
-  $("guild-badge").title = "Можно выбрать характеристику за уровень гильдии";
+  $("guild-badge").title = "You can pick a stat for a guild level";
   $("pvp").textContent = `${h.wins} / ${h.losses}`;
   $("bot").textContent = `${h.botWins} / ${h.botLosses}`;
   for (const b of $("tabs").querySelectorAll("button")) b.classList.toggle("active", b.dataset.tab === tab);
@@ -171,7 +171,7 @@ function render() {
 function classesTab() {
   const f = factions.find((x) => x.id === hero.faction);
   const fh = f?.heroes.find((x) => x.id === hero.factionHero);
-  if (!fh) return `<p class="muted">Выберите фракцию и героя, чтобы увидеть его боевые направления.</p>`;
+  if (!fh) return `<p class="muted">Choose a faction and a hero to see their combat paths.</p>`;
   const now = new Map(hero.build.classes.map((c) => [c.id, c.rank]));
   const rows = fh.classes.map((line, i) => {
     const def = classDef(line.id);
@@ -179,12 +179,12 @@ function classesTab() {
     const rank = now.get(line.id);
     return `<div class="class-row ${rank ? "" : "locked"}">
       <span class="icon big">${def.icon}</span>
-      <div class="grow"><b>${esc(def.name)} ${rank ? ROMAN[rank] : ""}</b> <span class="muted">${i === 0 ? "основное направление" : "второе направление"}</span>
+      <div class="grow"><b>${esc(def.name)} ${rank ? ROMAN[rank] : ""}</b> <span class="muted">${i === 0 ? "main path" : "second path"}</span>
         <div>${esc(spec?.name ?? "")}: <span class="muted">${esc(spec?.description ?? "")}</span></div>
-        ${rank ? "" : `<div class="muted">🔒 Откроется на 6 уровне</div>`}</div></div>`;
+        ${rank ? "" : `<div class="muted">🔒 Unlocks at level 6</div>`}</div></div>`;
   }).join("");
-  return `<p class="muted">Боевые направления героя «${esc(fh.name)}» заданы фракцией. Ранг растёт сам: +1 каждый 3-й уровень,
-      второе направление (если есть) открывается на 6 уровне и получает треть рангов. От направлений зависят характеристики и умения.</p>
+  return `<p class="muted">The combat paths of "${esc(fh.name)}" are set by the faction. Rank grows on its own: +1 every 3rd level;
+      the second path (if any) unlocks at level 6 and gets a third of the ranks. Paths decide the stats and skills.</p>
     ${rows}`;
 }
 
@@ -202,25 +202,25 @@ function skillsTab() {
   const locked = build.classes.flatMap((c) => classDef(c.id).skills.filter((s) => !availableSkills.includes(s.id)).map((s) => ({ s, c })));
   const lockedHtml = locked.map(({ s, c }) => {
     const def = classDef(c.id);
-    const why = s.rank > c.rank ? `нужен ${def.name} ${ROMAN[s.rank]}` : `специализация «${def.specs.find((x) => x.id === s.spec)?.name}»`;
+    const why = s.rank > c.rank ? `needs ${def.name} ${ROMAN[s.rank]}` : `specialization "${def.specs.find((x) => x.id === s.spec)?.name}"`;
     return `<div class="muted locked">${s.icon} ${esc(s.name)} — ${why}</div>`;
   }).join("");
-  return `<p class="muted">Слоты умений в бою: ${chosen.size} / ${limits.skillSlots} (+1 слот за каждые ${catalog.rules.LEVELS_PER_SLOT} уровней героя). Обычная атака всегда доступна.</p>
+  return `<p class="muted">Battle skill slots: ${chosen.size} / ${limits.skillSlots} (+1 slot every ${catalog.rules.LEVELS_PER_SLOT} hero levels). The basic attack is always available.</p>
     ${skillHtml(basicSkill, `<input type="checkbox" checked disabled>`)}${rows}
-    ${lockedHtml ? `<p><b>Пока недоступны</b></p>${lockedHtml}` : ""}`;
+    ${lockedHtml ? `<p><b>Not available yet</b></p>${lockedHtml}` : ""}`;
 }
 
 function talentsTab() {
   const { build, limits } = hero;
   const head = limits.talentSlots
-    ? `<p class="muted">Талантов: ${build.talents.length} / ${limits.talentSlots}. Новый талант каждые ${catalog.rules.TALENT_EVERY} уровня.</p>`
-    : `<p class="muted">Первый талант откроется на ${catalog.rules.TALENT_EVERY}-м уровне.</p>`;
+    ? `<p class="muted">Talents: ${build.talents.length} / ${limits.talentSlots}. A new talent every ${catalog.rules.TALENT_EVERY} levels.</p>`
+    : `<p class="muted">The first talent unlocks at level ${catalog.rules.TALENT_EVERY}.</p>`;
   return head + catalog.talents.map((t) => {
     const on = build.talents.includes(t.id);
     const conflict = !on && t.group && build.talents.some((id) => catalog.talents.find((x) => x.id === id)?.group === t.group);
     const disabled = !on && (conflict || build.talents.length >= limits.talentSlots);
     return `<div class="skill-row"><input type="checkbox" data-talent="${t.id}" ${on ? "checked" : ""} ${disabled ? "disabled" : ""}>
-      <span class="icon">${t.icon}</span><div><b>${esc(t.name)}</b><div class="muted">${esc(t.description)}${conflict ? " Нельзя вместе с похожим талантом." : ""}</div></div></div>`;
+      <span class="icon">${t.icon}</span><div><b>${esc(t.name)}</b><div class="muted">${esc(t.description)}${conflict ? " Can't be taken with a similar talent." : ""}</div></div></div>`;
   }).join("");
 }
 
@@ -230,12 +230,12 @@ function relicTab() {
   const maxTier = r.tier + r.nextTiers.length;
   const pips = Array.from({ length: maxTier }, (_, i) => `<span class="pip ${i < r.tier ? "on" : ""}"></span>`).join("");
   return `<div class="relic"><div class="relic-art">🗡️</div><div class="relic-info">
-    <div class="relic-kind">Личная реликвия · всегда с героем, не теряется</div>
+    <div class="relic-kind">Personal relic · always with the hero, never lost</div>
     <h3>${esc(r.name)}</h3>
-    <div class="pips" title="Ступень ${r.tier} из ${maxTier}">${pips}<span class="muted">ступень ${r.tier}</span></div>
+    <div class="pips" title="Tier ${r.tier} of ${maxTier}">${pips}<span class="muted">tier ${r.tier}</span></div>
     <p class="relic-effect">${esc(r.effect)}</p>
     ${r.nextTiers.map((t) => `<div class="relic-next">🔒 ${esc(t)}</div>`).join("")}
-    <p class="muted">Свойства зависят от ваших классов.</p></div></div>`;
+    <p class="muted">Its properties depend on your classes.</p></div></div>`;
 }
 
 $("tabs").onclick = (e) => {
@@ -250,8 +250,8 @@ $("tab-body").onchange = (e) => {
     const current = new Set(hero.profile.skills);
     if (e.target.checked) current.add(d.skill); else current.delete(d.skill);
     build.loadout = [...current];
-    if (build.loadout.length === 0) { e.target.checked = true; $("build-error").textContent = "Нужно хотя бы одно умение"; return; }
-    if (build.loadout.length > hero.limits.skillSlots) { e.target.checked = false; $("build-error").textContent = "Все слоты заняты"; return; }
+    if (build.loadout.length === 0) { e.target.checked = true; $("build-error").textContent = "You need at least one skill"; return; }
+    if (build.loadout.length > hero.limits.skillSlots) { e.target.checked = false; $("build-error").textContent = "All slots are taken"; return; }
     return saveBuild(build);
   }
   if (d.talent) {
@@ -264,7 +264,7 @@ $("fight").onclick = async () => {
   $("fight").disabled = true;
   const res = await fetch("/api/battle", { method: "POST" });
   if (res.ok) return location.assign("/battle");
-  $("fight-error").textContent = (await res.json().catch(() => ({}))).error || "Ошибка";
+  $("fight-error").textContent = (await res.json().catch(() => ({}))).error || "Error";
   $("fight").disabled = false;
 };
 
@@ -281,7 +281,7 @@ async function checkOwnChallenge() {
   const pvp = await fetch("/api/challenges").then((r) => r.json()).catch(() => null);
   if (!pvp?.challenges?.some((ch) => ch.mine)) return;
   $("fight").disabled = true;
-  $("fight-error").textContent = "Открыта ваша PvP-заявка: пока она ждёт соперника, бой с ботом недоступен.";
+  $("fight-error").textContent = "Your PvP challenge is open: while it waits for an opponent, bot battles are unavailable.";
 }
 
 // Someone joined your PvP challenge: the battle starts right away.
@@ -302,7 +302,7 @@ function renderFaction() {
   $("portrait").style.setProperty("--fc", f?.color ?? "transparent");
   $("faction-line").innerHTML = f
     ? `<a class="faction-name" style="--fc:${f.color}" href="/wiki/factions">${esc(f.name)}</a>`
-    : `<button type="button" class="link" id="pick-faction">не выбрана — выбрать</button>`;
+    : `<button type="button" class="link" id="pick-faction">not chosen, choose</button>`;
   if (!f) $("pick-faction").onclick = openFactionModal;
   renderRelicBox(f, fh);
   $("army-panel").classList.toggle("hidden", !f);
@@ -314,26 +314,26 @@ function renderFaction() {
     const u = st && unitOf(st.unitId);
     return u
       ? `<a class="slot" href="/army" title="${esc(u.name)}">${hbFigure(u, f)}<span class="slot-count">${st.count}</span><span class="slot-tier">${ROMAN_TIER[u.tier]}</span></a>`
-      : `<a class="slot empty" href="/army" title="Пустой слот"></a>`;
+      : `<a class="slot empty" href="/army" title="Empty slot"></a>`;
   }).join("");
   const total = hero.army.reduce((sum, st) => sum + st.count, 0);
-  $("army-total").textContent = `${total} сущ.`;
-  $("army-total").title = `Лидерство ${hero.armyLimits.used} / ${hero.armyLimits.leadership}`;
+  $("army-total").textContent = `${total} creatures`;
+  $("army-total").title = `Leadership ${hero.armyLimits.used} / ${hero.armyLimits.leadership}`;
 }
 
 // The faction hero's legendary relic and its three stages (stage = hero.relic.tier).
 function renderRelicBox(f, fh) {
   if (!fh || !hero.relic) {
-    $("relic-box").innerHTML = `<div class="note">При создании персонажа вы выбираете фракцию и одного из её четырёх героев.
-      У каждого героя своя легендарная реликвия, она усиливается по мере развития.</div>`;
+    $("relic-box").innerHTML = `<div class="note">When creating a character you choose a faction and one of its four heroes.
+      Each hero has their own legendary relic that grows stronger as they develop.</div>`;
     return;
   }
   const stages = [1, 2, 3].map((n) => `<div class="relic-stage ${n <= hero.relic.tier ? "on" : ""}">
       <div class="token">${hbFigure(fh, f)}</div><span>${"★".repeat(n)}</span></div>`).join('<span class="arrow">→</span>');
-  $("relic-box").innerHTML = `<div class="relic-title">Легендарная реликвия:</div>
+  $("relic-box").innerHTML = `<div class="relic-title">Legendary relic:</div>
     <div class="relic-name">${esc(fh.relic.name)}</div>
     <div class="relic-stages">${stages}</div>
-    <div class="note">${esc(fh.relic.description)} Реликвия всегда с героем и не теряется.</div>`;
+    <div class="note">${esc(fh.relic.description)} The relic is always with the hero and is never lost.</div>`;
 }
 
 // Latest changelog entries as news.
@@ -342,34 +342,34 @@ async function renderNews() {
     const page = await api("/api/wiki/changelog");
     const doc = new DOMParser().parseFromString(page.html, "text/html");
     const items = [...doc.querySelectorAll("h2")].slice(0, 5).map((h) => `<li><a href="/wiki/changelog">${esc(h.textContent)}</a></li>`);
-    $("news").innerHTML = items.join("") || `<li class="muted">Пока пусто</li>`;
+    $("news").innerHTML = items.join("") || `<li class="muted">Nothing yet</li>`;
   } catch {
-    $("news").innerHTML = `<li class="muted">Не удалось загрузить</li>`;
+    $("news").innerHTML = `<li class="muted">Could not load</li>`;
   }
 }
 
 function openFactionModal() {
   pickedFaction = hero.faction ?? pickedFaction ?? factions[0].id;
   const hasHero = Boolean(hero.factionHero);
-  $("faction-modal-title").textContent = hasHero ? "Сменить фракцию или героя" : "Выберите фракцию и героя";
+  $("faction-modal-title").textContent = hasHero ? "Change faction or hero" : "Choose a faction and a hero";
   $("faction-modal-hint").textContent = hasHero
-    ? "Сменить можно в любой момент вне боя, бесплатно. Новый герой той же фракции сохраняет армию, при смене фракции армия заменится стартовой армией новой фракции."
-    : "От фракции зависят герой и войска. Фракцию и героя можно будет сменить позже.";
+    ? "You can change at any time outside battle, for free. A new hero of the same faction keeps the army; changing the faction replaces the army with the new faction's starter army."
+    : "The faction decides your hero and troops. You can change the faction and hero later.";
   $("faction-close").classList.toggle("hidden", !hasHero);
   $("faction-error").textContent = "";
   renderFactionModal();
   $("faction-modal").classList.remove("hidden");
 }
 
-/** Who a hero's army bonus works on, in words: unit names, "вся армия" or "все отряды врага". */
+/** Who a hero's army bonus works on, in words: unit names, "whole army" or "all enemy stacks". */
 function bonusUnits(h, f) {
   const b = h.bonus;
   if (!b) return "";
-  const note = b.effect ? "" : " (пока не действует в бою)";
-  if (b.enemies) return `На все отряды врага${note}`;
-  if (!b.tags.length) return `На всю армию${note}`;
+  const note = b.effect ? "" : " (not active in battle yet)";
+  if (b.enemies) return `All enemy stacks${note}`;
+  if (!b.tags.length) return `Whole army${note}`;
   const names = f.tiers.flatMap((t) => t.units).filter((u) => b.tags.some((t) => u.tags.includes(t))).map((u) => u.name);
-  return `Подходят: ${names.join(", ")}${note}`;
+  return `Applies to: ${names.join(", ")}${note}`;
 }
 
 function renderFactionModal() {
@@ -390,9 +390,9 @@ function renderFactionModal() {
         <div class="bonus-line">★ ${esc(h.armyBonus)}</div>
         <div class="muted bonus-units">${esc(bonusUnits(h, f))}</div>
         <button type="button" class="btn-primary" data-hero="${h.id}" ${h.id === hero.factionHero ? "disabled" : ""}>
-          ${h.id === hero.factionHero ? "Ваш герой" : f.id === hero.faction || !hero.faction ? "Выбрать" : "Сменить фракцию"}</button>
+          ${h.id === hero.factionHero ? "Your hero" : f.id === hero.faction || !hero.faction ? "Choose" : "Change faction"}</button>
       </article>`).join("")}</div>
-    <h3 class="section-title">Войска фракции</h3>
+    <h3 class="section-title">Faction troops</h3>
     <div class="army-strip preview">${preview.map((u) => `<div class="slot" title="${esc(u.name)}">${hbFigure(u, f)}<span class="slot-tier">${ROMAN_TIER[u.tier]}</span></div>`).join("")}</div>`;
 }
 
@@ -407,7 +407,7 @@ $("faction-body").onclick = async (e) => {
   const heroId = e.target.closest("button")?.dataset.hero;
   if (!heroId) return;
   const changesFaction = hero.faction && hero.faction !== pickedFaction;
-  if (changesFaction && !confirm(`Сменить фракцию на «${factionOf(pickedFaction).name}»? Текущая армия будет заменена стартовой армией новой фракции.`)) return;
+  if (changesFaction && !confirm(`Change faction to "${factionOf(pickedFaction).name}"? Your current army will be replaced with the new faction's starter army.`)) return;
   $("faction-error").textContent = "";
   try {
     const data = await api("/api/hero/faction", { faction: pickedFaction, hero: heroId });

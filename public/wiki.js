@@ -20,7 +20,7 @@
 
     const res = await fetch(`/api/wiki/${encodeURIComponent(slug)}`);
     if (!res.ok) {
-      content.innerHTML = '<p>Страница не найдена. <a href="/wiki">К оглавлению</a></p>';
+      content.innerHTML = '<p>Page not found. <a href="/wiki">Back to contents</a></p>';
       return;
     }
     const page = await res.json();
@@ -29,7 +29,7 @@
     if (slug === "factions") await addFactionOverview(content);
     document.title = `Hero Battleground — ${page.title}`;
   } catch {
-    content.innerHTML = '<p class="error">Не удалось загрузить страницу.</p>';
+    content.innerHTML = '<p class="error">Could not load the page.</p>';
   }
 })();
 

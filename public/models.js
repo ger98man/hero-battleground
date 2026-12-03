@@ -315,7 +315,7 @@
   const plank = (x, y, w, h, fill = WOOD) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5" fill="${fill}" ${OUT}/>`;
 
   const SHAPES = {
-    // ---------------- Орден Рассвета ----------------
+    // ---------------- Order of Dawn ----------------
     dawn_griffin: (s, c) => quad(c, { head: "eagle", tail: "lion", wings: true, wingFill: "#c8a070", bentLegs: true, paws: true, rx: 19, ry: 10, neck: 6, neckW: 10 }).svg,
     dawn_pegasus: (s, c) => quad(c, { head: "horse", tail: "horse", wings: true, wingFill: "#ffffff", mane: "#dfe6f2", hoof: "#b8a070", rx: 20, ry: 9, neck: 8, y: 54 }).svg,
     dawn_knight: (s, c) => mounted(s, c, quad({ ...c, tint: "#e9ecf2" }, { head: "horse", tail: "horse", mane: "#8a7a6a", cloth: c.trim, solid: "#e9ecf2", fill: "#e9ecf2", hoof: "#3a3028", rx: 20, ry: 9, neck: 8 }),
@@ -331,7 +331,7 @@
     dawn_seraph: (s, c) => `<circle cx="50" cy="44" r="34" fill="#fff6c0" opacity=".18" filter="url(#glow${c.id})"/>` + wingsAt(50, 30, { ...c, wingFill: "#fff8e0" }, 1.1) + wingsAt(50, 52, { ...c, wingFill: "#f6ecd0" }, .85) +
       humanoid({ ...s, wings: false, weapon: "none" }, c, { robe: true }) + limb([66, 14, 64, 78], 2.6, "#ffcf5a") + `<path d="M65 14q-6 -10 2 -14q-2 6 4 10Z" fill="#ffb040" filter="url(#glow${c.id})"/>`,
 
-    // ---------------- Кланы Пепла ----------------
+    // ---------------- Ash Clans ----------------
     ash_raider: (s, c) => humanoid({ ...s, head: "bare" }, c, { w: .9 }) + `<path d="M42 40l3 6M47 40l3 6M53 40l3 6" stroke="#9b2a1e" stroke-width="2.2" stroke-linecap="round"/>` +
       P(`M46 12l4 -9l4 9Z`, "#9b2a1e") + `<path d="M44 26l3 1M53 27l3 -1" stroke="#9b2a1e" stroke-width="1.4"/>`,
     ash_brute: (s, c) => humanoid(s, c, { w: 1.3, top: 22 }) + P(`M30 36Q50 26 70 36L66 42Q50 34 34 42Z`, "#8a6a4a") + `<path d="M34 40l2 3M40 37l1 4M60 37l-1 4M66 40l-2 3" stroke="#5a3a2a" stroke-width="1.4"/>`,
@@ -371,7 +371,7 @@
         `<circle cx="38" cy="26" r="3.4" fill="url(#skin${c.id})" ${OUT}/><circle cx="52" cy="26" r="3.4" fill="url(#skin${c.id})" ${OUT}/>`;
     },
 
-    // ---------------- Ковен Тлена ----------------
+    // ---------------- Coven of Rot ----------------
     rot_skeleton: (s, c) => skeleton({ ...s, weapon: "sword", shield: true }, c),
     rot_ghoul: (s, c) => hunched(humanoid({ ...s, weapon: "claws", head: "bare" }, { ...c, hair: false }, { w: .85 }) +
       `<path d="M47 28l3 2l3 -2" stroke="#d23a2a" stroke-width="1.4" fill="none"/>` + limb([39, 44, 30, 56], 4, shade(c.tint, -.15)) + weapon(30, 56, "claws", c), 14),
@@ -418,7 +418,7 @@
     rot_reaper: (s, c) => `<g transform="translate(50 86) scale(1.12) translate(-50 -86)">${humanoid({ ...s, weapon: "none" }, c, { spirit: true })}</g>` +
       limb([70, 90, 76, 4], 2.8, "#3a2a22") + P(`M76 6Q50 0 40 22Q52 10 75 12Z`, `url(#steel${c.id})`) + `<circle cx="46" cy="22" r="1.6" fill="#7ee07a" filter="url(#glow${c.id})"/><circle cx="54" cy="22" r="1.6" fill="#7ee07a" filter="url(#glow${c.id})"/>`,
 
-    // ---------------- Лесной Круг ----------------
+    // ---------------- Grove Circle ----------------
     grove_tracker: (s, c) => hunched(humanoid({ ...s, weapon: "none", head: "hood" }, c, { w: .88 }), 8) +
       P(`M66 56l14 -16l2 2l-14 16Z`, `url(#steel${c.id})`) + P(`M34 58l-12 -14l-2 2l12 14Z`, `url(#steel${c.id})`),
     grove_sprite: (s, c) => fairyWings(50, 46, c) + `<circle cx="50" cy="50" r="10" fill="#c8ffb0" opacity=".9" filter="url(#glow${c.id})"/><circle cx="50" cy="50" r="5" fill="#ffffff"/>` +

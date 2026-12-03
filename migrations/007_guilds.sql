@@ -5,7 +5,7 @@ CREATE TABLE hero_guilds (
   guild_id TEXT   NOT NULL,
   level    INT    NOT NULL DEFAULT 0 CHECK (level >= 0),
   points   INT    NOT NULL DEFAULT 0 CHECK (points >= 0),
-  -- Stats picked for each level (Союз Наёмников: strength / dexterity / intellect).
+  -- Stats picked for each level (Mercenary Union: strength / dexterity / intellect).
   picks    JSONB  NOT NULL DEFAULT '[]',
   PRIMARY KEY (hero_id, guild_id)
 );

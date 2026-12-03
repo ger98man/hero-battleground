@@ -46,6 +46,6 @@ wikiRouter.get("/", async (_req, res) => {
 
 wikiRouter.get("/:slug", async (req, res) => {
   const page = (await getPages()).find((p) => p.slug === req.params.slug);
-  if (!page) return res.status(404).json({ error: "Страница не найдена" });
+  if (!page) return res.status(404).json({ error: "Page not found" });
   res.json(page);
 });

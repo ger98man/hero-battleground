@@ -57,9 +57,9 @@ function secondsLeft() {
 function renderRound() {
   const s = battle.state;
   const left = s.status === "active" ? secondsLeft() : null;
-  const whose = s.status !== "active" ? "" : s.turn === "player" ? "ваш ход" : isPvp() ? "ход соперника" : "ход противника";
-  $("round").innerHTML = `<div class="round-title">Раунд ${s.round}</div><div class="round-sub">${whose}` +
-    (left === null ? "" : `<span class="turn-timer ${left <= 10 ? "low" : ""}">⏱ ${left} с</span>`) + `</div>`;
+  const whose = s.status !== "active" ? "" : s.turn === "player" ? "your turn" : isPvp() ? "opponent's turn" : "enemy's turn";
+  $("round").innerHTML = `<div class="round-title">Round ${s.round}</div><div class="round-sub">${whose}` +
+    (left === null ? "" : `<span class="turn-timer ${left <= 10 ? "low" : ""}">⏱ ${left} s</span>`) + `</div>`;
 }
 
 function renderQueue() {
@@ -75,7 +75,7 @@ async function api(path, body) {
   const res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
   if (res.status === 401) location.assign("/login");
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || "Ошибка");
+  if (!res.ok) throw new Error(data.error || "Error");
   return data;
 }
 
@@ -87,7 +87,7 @@ function bar(cur, max, cls, label) {
 function sidePanel(side) {
   const u = battle.state.units[side];
   const effects = [
-    u.stunned ? "💫 оглушён" : null,
+    u.stunned ? "💫 stunned" : null,
     ...u.dots.map((d) => `🔥 ${esc(d.name)} ${d.turns}`),
   ].filter(Boolean).join(" · ");
   const army = stacks().filter((st) => st.side === side);
@@ -96,7 +96,7 @@ function sidePanel(side) {
     <div class="side-info"><div class="side-name"><b>${esc(u.name)}</b> <span class="muted">${esc(u.className)}</span></div>
       ${bar(u.hp, u.maxHp, "hp", `${u.hp} / ${u.maxHp}`)}
       <div class="armor-row">${bar(u.armor.physical.current, u.armor.physical.max, "parmor")}${bar(u.armor.magic.current, u.armor.magic.max, "marmor")}</div>
-      <div class="side-extra">${bar(u.mana, u.maxMana, "mana")}<span class="muted">${army.length ? `⚑ ${army.length} отр. · ${creatures}` : ""}${effects ? ` · ${effects}` : ""}</span></div>
+      <div class="side-extra">${bar(u.mana, u.maxMana, "mana")}<span class="muted">${army.length ? `⚑ ${army.length} stacks · ${creatures}` : ""}${effects ? ` · ${effects}` : ""}</span></div>
     </div>`;
 }
 
@@ -145,14 +145,14 @@ function renderBottom() {
   const mine = myTurn();
   if (mine && st) {
     $("actor-card").innerHTML = `<div class="actor-figure">${figureOfStack(st)}<span class="count">${st.count}</span></div>
-      <div class="actor-info"><b>${esc(st.name)}</b><div class="muted">ходит отряд · ${st.ranged ? "стрелок" : st.flyer ? "летает" : "ближний бой"}</div>
-      <div class="stack-stats"><span title="Атака">⚔ ${st.attack}</span><span title="Защита">🛡 ${st.defense}</span><span title="Урон">🗡 ${st.damage[0]}–${st.damage[1]}</span><span title="Скорость">👣 ${st.speed}</span><span title="Здоровье верхнего">❤ ${st.hpTop}/${st.hpPer}</span></div></div>`;
+      <div class="actor-info"><b>${esc(st.name)}</b><div class="muted">stack's turn · ${st.ranged ? "shooter" : st.flyer ? "flyer" : "melee"}</div>
+      <div class="stack-stats"><span title="Attack">⚔ ${st.attack}</span><span title="Defense">🛡 ${st.defense}</span><span title="Damage">🗡 ${st.damage[0]}–${st.damage[1]}</span><span title="Speed">👣 ${st.speed}</span><span title="Health of the top creature">❤ ${st.hpTop}/${st.hpPer}</span></div></div>`;
     $("economy").innerHTML = `<span title="One action per turn: move or attack. Either one ends the turn.">🟢 1 action: 👣 move or ⚔ attack</span>${st.retaliated ? "" : `<span title="Strikes back at the first melee attack">↩ Counter-attack</span>`}`;
     $("skillbar").innerHTML = stacks().filter((x) => x.side === "player").map((x) => `<div class="army-card ${x.id === st.id ? "selected" : ""}" title="${esc(x.name)}">${figureOfStack(x)}<span class="count">${x.count}</span></div>`).join("");
     $("hint").textContent = `Blue cells: move there. Red cells: attack${st.ranged ? " (shot)" : ""}. One action per turn: a move or an attack ends the stack's turn.`;
   } else {
     $("actor-card").innerHTML = `<div class="actor-figure">${figureOfHero("player")}</div>
-      <div class="actor-info"><b>${esc(me.name)}</b><div class="muted">${esc(me.className)} · ур. ${me.level}</div>
+      <div class="actor-info"><b>${esc(me.name)}</b><div class="muted">${esc(me.className)} · lv. ${me.level}</div>
       ${bar(me.hp, me.maxHp, "hp")}${bar(me.mana, me.maxMana, "mana")}</div>`;
     $("economy").innerHTML = [
       `<span title="One action per turn: move, attack or use a skill. Either one ends the turn.">🟢 1 action: move or skill</span>`,
@@ -160,23 +160,23 @@ function renderBottom() {
       `<span title="Move range">👣 ${me.moveRange}</span>`,
     ].join("");
     $("skillbar").innerHTML = battle.skills.map((k, i) => {
-      const title = `${k.name}${k.basic ? " (обычная атака)" : ""}: ${k.description}\nTakes the turn's action, ${k.target === "self" ? "на себя" : `дальность ${k.range}`}, мана ${k.mana}${k.cooldown ? `, перезарядка ${k.cooldown}` : ""}${k.blocker ? `\n${k.blocker}` : ""}`;
+      const title = `${k.name}${k.basic ? " (basic attack)" : ""}: ${k.description}\nTakes the turn's action, ${k.target === "self" ? "self" : `range ${k.range}`}, mana ${k.mana}${k.cooldown ? `, cooldown ${k.cooldown}` : ""}${k.blocker ? `\n${k.blocker}` : ""}`;
       return `<button type="button" class="skill ${selectedSkill === k.id ? "selected" : ""} ${k.blocker ? "off" : ""} ${k.cost}" data-skill="${k.id}" title="${esc(title)}">
         <span class="icon">${k.icon}</span><span class="key">${i + 1}</span>
         ${k.cooldownLeft ? `<span class="cd">${k.cooldownLeft}</span>` : ""}${k.mana ? `<span class="cost">${k.mana}</span>` : ""}</button>`;
     }).join("");
     const skill = selectedSkill && battle.skills.find((k) => k.id === selectedSkill);
     $("hint").textContent = !mine
-      ? (s.status === "active" ? (isPvp() ? "Ход соперника…" : "Ходит противник…") : "")
-      : skill ? `«${skill.name}»: кликните по врагу (герою или отряду) в красной зоне. Esc — отмена.`
+      ? (s.status === "active" ? (isPvp() ? "Opponent's turn…" : "Enemy is moving…") : "")
+      : skill ? `"${skill.name}": click an enemy (hero or stack) in the red zone. Esc to cancel.`
         : `One action per turn: move (blue cells) or use a skill 1–${battle.skills.length} on the hero or a stack.`;
   }
-  if (playing) $("hint").textContent = "Идёт бой… Нажмите на поле, чтобы пропустить анимацию.";
+  if (playing) $("hint").textContent = "Battle in progress… Click the field to skip the animation.";
   $("end-turn").disabled = !mine || busy || auto;
   $("surrender").disabled = s.status !== "active";
   $("auto").classList.toggle("on", auto);
   $("auto").setAttribute("aria-pressed", String(auto));
-  $("auto").textContent = auto ? "⏸ Авто: вкл" : "⚙ Авто бой";
+  $("auto").textContent = auto ? "⏸ Auto: on" : "⚙ Auto battle";
 }
 
 function render() {
@@ -222,7 +222,7 @@ function fxEl(cls, html, x, y) {
   return el;
 }
 
-/** Floating text over a cell: damage, heal, "Уклонение"… Several at once stack upwards. */
+/** Floating text over a cell: damage, heal, "Dodge"… Several at once stack upwards. */
 function floatAt(x, y, text, cls) {
   if (skipping || !speed) return;
   const busyHere = [...$("fx").querySelectorAll(".float")].filter((f) => f.dataset.at === `${x},${y}`).length;
@@ -363,13 +363,13 @@ async function playEvent(s, e, next) {
       return animateMove(s, e.id, e.path);
     case "stack-attack": {
       const st = stackById(e.id);
-      if (st) floatAt(st.x, st.y, e.ranged ? "Выстрел" : "Атака", "label");
+      if (st) floatAt(st.x, st.y, e.ranged ? "Shot" : "Attack", "label");
       return animateAttack(s, e.id, e.target, e.ranged, null);
     }
     case "skill": {
       const u = s.units[e.side];
       const k = skillInfo(e.side, e.skillId);
-      floatAt(u.x, u.y, k?.name ?? "Умение", "label");
+      floatAt(u.x, u.y, k?.name ?? "Skill", "label");
       if (e.target[0] === u.x && e.target[1] === u.y) return cellAnim(u.x, u.y, "cast", 450);
       const far = dist(u.x, u.y, e.target[0], e.target[1]) > 1;
       return animateAttack(s, e.side, e.target, far, k?.icon ?? "✦");
@@ -414,16 +414,16 @@ async function playEvent(s, e, next) {
     case "miss": {
       const u = s.units[e.side];
       if (e.reason === "dodge") {
-        floatAt(u.x, u.y, "Уклонение", "miss");
+        floatAt(u.x, u.y, "Dodge", "miss");
         return cellAnim(u.x, u.y, "dodge", 420);
       }
-      floatAt(u.x, u.y, "Парирование", "miss");
+      floatAt(u.x, u.y, "Parry", "miss");
       return cellAnim(u.x, u.y, "parry", 420);
     }
     case "stun": {
       const u = s.units[e.side];
       u.stunned = Math.max(1, u.stunned);
-      floatAt(u.x, u.y, "💫 Оглушение", "label");
+      floatAt(u.x, u.y, "💫 Stunned", "label");
       redrawSides();
       return sleep(300);
     }
@@ -498,7 +498,7 @@ async function act(action) {
 function setSpeed(v) {
   speed = v;
   try { localStorage.setItem(SPEED_KEY, String(v)); } catch {}
-  $("speed").textContent = v ? `▶ ${v}×` : "⏭ Без анимаций";
+  $("speed").textContent = v ? `▶ ${v}×` : "⏭ No animations";
   $("speed").classList.toggle("on", v !== 1);
 }
 $("speed").onclick = () => setSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]);
@@ -566,7 +566,7 @@ document.addEventListener("keydown", (e) => {
 
 $("end-turn").onclick = () => act({ type: "end_turn" });
 $("surrender").onclick = () => {
-  if (confirm("Сдаться? Бой будет засчитан как поражение.")) act({ type: "surrender" });
+  if (confirm("Surrender? The battle will count as a defeat.")) act({ type: "surrender" });
 };
 
 // Log / battle chat tabs; on narrow screens the side panel opens over the field.
@@ -583,11 +583,11 @@ function showResult() {
   if (!$("result").classList.contains("hidden")) return;
   const won = battle.state.status === "won";
   $("again").classList.toggle("hidden", isPvp());
-  $("result-title").textContent = won ? "Победа!" : "Поражение";
+  $("result-title").textContent = won ? "Victory!" : "Defeat";
   const r = battle.rewards;
   $("result-body").innerHTML = r
-    ? `<p>Опыт героя: +${r.experience}${r.levelsGained ? ` · новый уровень героя!` : ""}</p>` +
-      (r.guild ? `<p>${esc(r.guild.name)}: +${r.guild.points} очк. гильдии${r.guild.levelsGained ? ` · новый уровень гильдии! <a href="/guilds">К гильдиям »</a>` : ""}</p>` : "")
+    ? `<p>Hero experience: +${r.experience}${r.levelsGained ? ` · hero level up!` : ""}</p>` +
+      (r.guild ? `<p>${esc(r.guild.name)}: +${r.guild.points} guild points${r.guild.levelsGained ? ` · guild level up! <a href="/guilds">To guilds »</a>` : ""}</p>` : "")
     : "";
   $("result").classList.remove("hidden");
 }

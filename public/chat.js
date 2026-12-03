@@ -5,11 +5,11 @@
   const root = document.createElement("aside");
   root.className = "chat";
   root.innerHTML = `
-    <div class="chat-head"><b>${isBattle ? "Боевой чат" : "Общий чат"}</b><span class="muted" id="chat-status"></span></div>
+    <div class="chat-head"><b>${isBattle ? "Battle chat" : "General chat"}</b><span class="muted" id="chat-status"></span></div>
     <div class="chat-body">
       <ol class="chat-log" id="chat-log"></ol>
       <form class="chat-form" id="chat-form">
-        <input id="chat-input" maxlength="200" autocomplete="off" placeholder="${isBattle ? "Сообщение участникам боя" : "Сообщение"}">
+        <input id="chat-input" maxlength="200" autocomplete="off" placeholder="${isBattle ? "Message to battle participants" : "Message"}">
         <button type="submit">➤</button>
       </form>
       <div class="error" id="chat-error"></div>
@@ -88,7 +88,7 @@
   }
 
   function connect() {
-    connState = "подключение…";
+    connState = "connecting…";
     renderStatus();
     ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws`);
     ws.onopen = () => { connState = ""; retryMs = 1000; window.hbOnlineLive = true; renderStatus(); };
@@ -101,7 +101,7 @@
         if (msg.type === "battle-history") {
           log.replaceChildren();
           msg.history.forEach(addMessage);
-          if (!msg.history.length) addMessage({ kind: "system", text: "Здесь пишут только участники этого боя.", createdAt: new Date().toISOString() });
+          if (!msg.history.length) addMessage({ kind: "system", text: "Only participants of this battle can write here.", createdAt: new Date().toISOString() });
           log.scrollTop = log.scrollHeight;
         } else if (msg.type === "battle-message") addMessage(msg.message);
         else if (msg.type === "error") showError(msg.error);
@@ -120,7 +120,7 @@
     };
     ws.onclose = () => {
       window.hbOnlineLive = false;
-      connState = "нет связи";
+      connState = "offline";
       renderStatus();
       setTimeout(connect, retryMs);
       retryMs = Math.min(retryMs * 2, 15000);

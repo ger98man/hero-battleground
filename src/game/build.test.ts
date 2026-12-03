@@ -18,25 +18,25 @@ test("progression: class points every 3rd level, new class every 6th, talents ev
 
 test("validation follows the level rules", () => {
   assert.equal(validateBuild(b([["warrior", 1, "warrior_shield"]]), 1), null);
-  assert.match(validateBuild(b([]), 1)!, /класс/);
-  assert.match(validateBuild(b([["warrior", 2, "warrior_shield"]]), 1)!, /Очков/);
+  assert.match(validateBuild(b([]), 1)!, /class/);
+  assert.match(validateBuild(b([["warrior", 2, "warrior_shield"]]), 1)!, /Class points/);
   assert.equal(validateBuild(b([["warrior", 2, "warrior_shield"]]), 3), null);
-  assert.match(validateBuild(b([["warrior", 1, "warrior_shield"], ["monk", 1, "monk_light"]]), 3)!, /классов/);
+  assert.match(validateBuild(b([["warrior", 1, "warrior_shield"], ["monk", 1, "monk_light"]]), 3)!, /Classes allowed/);
   assert.equal(validateBuild(b([["warrior", 2, "warrior_shield"], ["monk", 1, "monk_light"]]), 6), null);
-  assert.match(validateBuild(b([["warrior", 1, "mage_fire"]]), 1)!, /специализацию/);
-  assert.match(validateBuild(b([["archer", 1, "archer_bow"]]), 1)!, /недоступен/);
-  assert.match(validateBuild(b([["warrior", 1, "warrior_shield"]], ["opportunist"]), 3)!, /Талантов/);
+  assert.match(validateBuild(b([["warrior", 1, "mage_fire"]]), 1)!, /specialization/);
+  assert.match(validateBuild(b([["archer", 1, "archer_bow"]]), 1)!, /not available/);
+  assert.match(validateBuild(b([["warrior", 1, "warrior_shield"]], ["opportunist"]), 3)!, /Talents/);
   assert.equal(validateBuild(b([["warrior", 1, "warrior_shield"]], ["opportunist"]), 4), null);
-  assert.match(validateBuild(b([["warrior", 2, "warrior_shield"]], ["last_stand", "blood_magic"]), 8)!, /нельзя/);
+  assert.match(validateBuild(b([["warrior", 2, "warrior_shield"]], ["last_stand", "blood_magic"]), 8)!, /can't be taken/);
 });
 
 test("hybrid name and skills come from the two highest-ranked classes", () => {
   const paladin = b([["warrior", 2, "warrior_shield"], ["monk", 1, "monk_healing"]]);
-  assert.equal(overallClass(paladin).name, "Паладин");
+  assert.equal(overallClass(paladin).name, "Paladin");
   assert.ok(availableSkills(paladin).some((s) => s.id === "paladin_strike"));
   assert.ok(!availableSkills(paladin).some((s) => s.id === "warrior_execute"), "spec skills of other specs are not available");
-  assert.equal(overallClass(b([["warrior", 1, "warrior_shield"]])).name, "Воин");
-  assert.equal(overallClass(b([["mage", 2, "mage_ice"], ["monk", 1, "monk_light"]])).name, "Маг/Монах");
+  assert.equal(overallClass(b([["warrior", 1, "warrior_shield"]])).name, "Warrior");
+  assert.equal(overallClass(b([["mage", 2, "mage_ice"], ["monk", 1, "monk_light"]])).name, "Mage/Monk");
 });
 
 test("stats, armor and slots derive from level and classes", () => {

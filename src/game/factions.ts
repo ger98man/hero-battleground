@@ -25,7 +25,7 @@ export enum UnitRole {
 
 /**
  * Unit tags: what kind of creature it is. Hero army bonuses name the tags they boost
- * ("+15% урона шаманов" → Shaman), and the army screen shows them on every unit card.
+ * ("+15% shaman damage" → Shaman), and the army screen shows them on every unit card.
  */
 export enum UnitTag {
   Infantry = "infantry",
@@ -42,16 +42,16 @@ export enum UnitTag {
 
 /** Player-facing tag names: `name` for the chip, `many` for bonus texts, `hint` for the tooltip. */
 export const UNIT_TAGS: Record<UnitTag, { name: string; many: string; hint: string }> = {
-  [UnitTag.Infantry]: { name: "Пехота", many: "пехота", hint: "Пеший боец ближнего боя: идёт к врагу и бьёт вплотную." },
-  [UnitTag.Shooter]: { name: "Стрелок", many: "стрелки", hint: "Бьёт издалека и не получает ответного удара." },
-  [UnitTag.Caster]: { name: "Заклинатель", many: "заклинатели", hint: "Магический отряд, урон растёт от Интеллекта героя." },
-  [UnitTag.Flyer]: { name: "Летает", many: "летающие", hint: "Перелетает через препятствия и других существ." },
-  [UnitTag.Siege]: { name: "Осадное", many: "осадные орудия", hint: "Медленное орудие, бьёт издалека." },
-  [UnitTag.Rider]: { name: "Всадник", many: "всадники", hint: "Боец верхом: на коне, волке, вепре или гиппогрифе." },
-  [UnitTag.Beast]: { name: "Зверь", many: "звери", hint: "Животное или чудище: волки, пантеры, грифоны, драконы, а также их наездники." },
-  [UnitTag.Shaman]: { name: "Шаман", many: "шаманы", hint: "Колдуны кланов: знахари, тотемщики и огры-чародеи." },
-  [UnitTag.Undead]: { name: "Нежить", many: "нежить", hint: "Мёртвые, поднятые магией. Все войска Ковена Тлена." },
-  [UnitTag.Treant]: { name: "Древень", many: "древни", hint: "Живые деревья Лесного Круга." },
+  [UnitTag.Infantry]: { name: "Infantry", many: "infantry", hint: "A melee foot soldier: walks up to the enemy and strikes up close." },
+  [UnitTag.Shooter]: { name: "Shooter", many: "shooters", hint: "Strikes from afar and takes no counterattack." },
+  [UnitTag.Caster]: { name: "Caster", many: "casters", hint: "A magic stack; its damage grows with the hero's Intellect." },
+  [UnitTag.Flyer]: { name: "Flyer", many: "flyers", hint: "Flies over obstacles and other creatures." },
+  [UnitTag.Siege]: { name: "Siege", many: "siege engines", hint: "A slow engine that strikes from afar." },
+  [UnitTag.Rider]: { name: "Rider", many: "riders", hint: "A mounted fighter: on a horse, wolf, boar or hippogryph." },
+  [UnitTag.Beast]: { name: "Beast", many: "beasts", hint: "An animal or monster: wolves, panthers, griffins, dragons, and their riders." },
+  [UnitTag.Shaman]: { name: "Shaman", many: "shamans", hint: "Clan sorcerers: witch doctors, totemists and ogre magi." },
+  [UnitTag.Undead]: { name: "Undead", many: "undead", hint: "The dead raised by magic. All Coven of Rot troops." },
+  [UnitTag.Treant]: { name: "Treant", many: "treants", hint: "Living trees of the Grove Circle." },
 };
 
 export enum ModelBody {
@@ -210,7 +210,7 @@ const ROLE_SPEED: Record<UnitRole, number> = {
   [UnitRole.Siege]: 2,
 };
 
-/** Main stat by role (placeholder until units get their own): melee and siege — Сила, shooters and flyers — Ловкость, casters — Интеллект. */
+/** Main stat by role (placeholder until units get their own): melee and siege: Strength, shooters and flyers: Dexterity, casters: Intellect. */
 const ROLE_ATTRIBUTE: Record<UnitRole, UnitAttribute> = {
   [UnitRole.Melee]: "strength",
   [UnitRole.Siege]: "strength",
@@ -219,7 +219,7 @@ const ROLE_ATTRIBUTE: Record<UnitRole, UnitAttribute> = {
   [UnitRole.Caster]: "intellect",
 };
 
-/** Tags from role and body, plus the unit's own extra tags; Ковен Тлена is all undead. */
+/** Tags from role and body, plus the unit's own extra tags; the Coven of Rot is all undead. */
 function unitTags(faction: FactionId, input: UnitInput): UnitTag[] {
   const { body, weapon } = input.model;
   const tags: UnitTag[] = [];
@@ -279,153 +279,153 @@ const T = UnitTag;
 export const FACTIONS: readonly Faction[] = [
   {
     id: FactionId.Dawn,
-    name: "Орден Рассвета",
-    motto: "Сталь и свет",
-    description: "Союз людей, дворфов и эльфов: стойкая пехота, стрелки, маги, рыцари и небесные стражи.",
+    name: "Order of Dawn",
+    motto: "Steel and Light",
+    description: "An alliance of humans, dwarves and elves: steadfast infantry, shooters, mages, knights and sky guardians.",
     color: "#2f5fb3",
     accent: "#e8c66a",
     heroes: [
-      { id: "dawn_paladin", classes: [{ id: "warrior", spec: "warrior_shield" }, { id: "monk", spec: "monk_light" }], name: "Паладин", title: "Щит ордена", description: "Ведёт рыцарей в первом ряду, лечит и защищает войска.",
-        relic: { name: "Клинок Зари", description: "Удары героя накладывают Световую метку." }, armyBonus: "+2 к защите пехоты", bonus: { tags: [T.Infantry], effect: { stat: "defense", value: 2 } },
+      { id: "dawn_paladin", classes: [{ id: "warrior", spec: "warrior_shield" }, { id: "monk", spec: "monk_light" }], name: "Paladin", title: "Shield of the Order", description: "Leads the knights in the front line, heals and protects the troops.",
+        relic: { name: "Dawnblade", description: "The hero's strikes apply the Mark of Light." }, armyBonus: "+2 infantry defense", bonus: { tags: [T.Infantry], effect: { stat: "defense", value: 2 } },
         model: { body: M.Knight, weapon: W.Sword, head: H.Helm, shield: true, cape: true, tint: "#c9ced8" } },
-      { id: "dawn_archmage", classes: [{ id: "mage", spec: "mage_fire" }], name: "Архимаг", title: "Хранитель башни", description: "Сильнейший заклинатель ордена, усиливает магов.",
-        relic: { name: "Посох Семи Звёзд", description: "Заклинания стоят меньше маны." }, armyBonus: "+20% урона заклинателей", bonus: { tags: [T.Caster], effect: { stat: "damage", value: 0.2 } },
+      { id: "dawn_archmage", classes: [{ id: "mage", spec: "mage_fire" }], name: "Archmage", title: "Keeper of the Tower", description: "The order's strongest spellcaster, empowers mages.",
+        relic: { name: "Staff of Seven Stars", description: "Spells cost less mana." }, armyBonus: "+20% caster damage", bonus: { tags: [T.Caster], effect: { stat: "damage", value: 0.2 } },
         model: { body: M.Robed, weapon: W.Staff, head: H.Hood, cape: true, tint: "#3b62b8" } },
-      { id: "dawn_marshal", classes: [{ id: "warrior", spec: "warrior_dual" }], name: "Маршал", title: "Командир стрелков", description: "Мастер строя и залпов, ведёт стрелков.",
-        relic: { name: "Знамя Первого Полка", description: "Стрелки получают +1 к инициативе." }, armyBonus: "+1 к атаке стрелков", bonus: { tags: [T.Shooter], effect: { stat: "attack", value: 1 } },
+      { id: "dawn_marshal", classes: [{ id: "warrior", spec: "warrior_dual" }], name: "Marshal", title: "Commander of Shooters", description: "A master of formations and volleys, leads the shooters.",
+        relic: { name: "Banner of the First Regiment", description: "Shooters get +1 initiative." }, armyBonus: "+1 shooter attack", bonus: { tags: [T.Shooter], effect: { stat: "attack", value: 1 } },
         model: { body: M.Soldier, weapon: W.Crossbow, head: H.Feather, cape: true, tint: "#8a6a3c" } },
-      { id: "dawn_inquisitor", classes: [{ id: "monk", spec: "monk_light" }, { id: "warrior", spec: "warrior_twohand" }], name: "Инквизитор", title: "Карающая длань", description: "Охотник на нечисть, ослабляет вражескую магию.",
-        relic: { name: "Печать Очищения", description: "Снимает с войск вражеские проклятия." }, armyBonus: "+10% к сопротивлению магии", bonus: { tags: [] },
+      { id: "dawn_inquisitor", classes: [{ id: "monk", spec: "monk_light" }, { id: "warrior", spec: "warrior_twohand" }], name: "Inquisitor", title: "Hand of Judgment", description: "A hunter of the unholy, weakens enemy magic.",
+        relic: { name: "Seal of Purification", description: "Removes enemy curses from the troops." }, armyBonus: "+10% magic resistance", bonus: { tags: [] },
         model: { body: M.Soldier, weapon: W.Hammer, head: H.Hood, cape: true, tint: "#7a2b25" } },
     ],
     tiers: tiers(FactionId.Dawn, [
-      [{ id: "dawn_footman", name: "Пехотинец", role: R.Melee, description: "Латник с мечом и щитом, держит строй.", model: { body: M.Soldier, weapon: W.Sword, head: H.Helm, shield: true, tint: "#b8bec9" } }],
-      [{ id: "dawn_rifleman", name: "Дворф-стрелок", role: R.Ranged, description: "Стреляет из ружья издалека, бьёт сквозь броню.", model: { body: M.Soldier, weapon: W.Crossbow, head: H.Hood, tint: "#8a6a3c" } }],
-      [{ id: "dawn_priest", name: "Эльф-жрец", role: R.Caster, description: "Лечит отряды рядом с собой.", model: { body: M.Robed, weapon: W.Staff, head: H.Bare, tint: "#3a3a48" } },
-       { id: "dawn_sorceress", name: "Чародейка", role: R.Caster, description: "Бросает огненные шары.", attack: 2, defense: -2, model: { body: M.Robed, weapon: W.None, head: H.Crown, tint: "#4a3a9a" } },
-       { id: "dawn_blademaster", name: "Эльф-гвардеец", role: R.Melee, description: "Страж с глефой и щитом, крепче пехоты.", hp: 1.1, speed: -1, model: { body: M.Knight, weapon: W.Spear, head: H.Helm, shield: true, tint: "#d8b45a" } }],
-      [{ id: "dawn_griffin", name: "Грифон", role: R.Flyer, description: "Летает и отвечает на каждую атаку.", model: { body: M.Flyer, weapon: W.Claws, head: H.Bare, wings: true, tint: "#b88a4a" } },
-       { id: "dawn_pegasus", name: "Пегас", role: R.Flyer, description: "Самый быстрый отряд ордена.", speed: 2, hp: 0.85, model: { body: M.Flyer, weapon: W.None, head: H.Bare, wings: true, tint: "#e9ecf2" } }],
-      [{ id: "dawn_knight", name: "Рыцарь", role: R.Melee, description: "Тяжёлая конница, удар с разбега.", model: { body: M.Rider, weapon: W.Spear, head: H.Helm, shield: true, tint: "#c9ced8" } },
-       { id: "dawn_cuirassier", name: "Кирасир", role: R.Melee, description: "Медленнее рыцаря, но в два слоя брони.", defense: 3, speed: -1, model: { body: M.Rider, weapon: W.Sword, head: H.Helm, cape: true, tint: "#8f96a3" } }],
-      [{ id: "dawn_trebuchet", name: "Требушет", role: R.Siege, description: "Бьёт по площади через всё поле.", model: { body: M.Siege, weapon: W.None, head: H.Bare, tint: "#8a6a3c" } },
-       { id: "dawn_ballista", name: "Баллиста", role: R.Siege, description: "Точный выстрел по одной цели.", attack: 3, model: { body: M.Siege, weapon: W.Crossbow, head: H.Bare, tint: "#6e5232" } }],
-      [{ id: "dawn_guardian", name: "Небесный страж", role: R.Flyer, description: "Крылатый воин, воскрешает павших.", model: { body: M.Knight, weapon: W.Sword, head: H.Halo, wings: true, tint: "#f2e7c4" } },
-       { id: "dawn_seraph", name: "Серафим", role: R.Caster, description: "Выжигает нечисть светом.", attack: 3, hp: 0.9, model: { body: M.Robed, weapon: W.Staff, head: H.Halo, wings: true, tint: "#f6efe0" } }],
+      [{ id: "dawn_footman", name: "Footman", role: R.Melee, description: "An armored soldier with sword and shield, holds the line.", model: { body: M.Soldier, weapon: W.Sword, head: H.Helm, shield: true, tint: "#b8bec9" } }],
+      [{ id: "dawn_rifleman", name: "Dwarf Rifleman", role: R.Ranged, description: "Shoots a rifle from afar, pierces armor.", model: { body: M.Soldier, weapon: W.Crossbow, head: H.Hood, tint: "#8a6a3c" } }],
+      [{ id: "dawn_priest", name: "Elf Priest", role: R.Caster, description: "Heals nearby stacks.", model: { body: M.Robed, weapon: W.Staff, head: H.Bare, tint: "#3a3a48" } },
+       { id: "dawn_sorceress", name: "Sorceress", role: R.Caster, description: "Hurls fireballs.", attack: 2, defense: -2, model: { body: M.Robed, weapon: W.None, head: H.Crown, tint: "#4a3a9a" } },
+       { id: "dawn_blademaster", name: "Elf Guardsman", role: R.Melee, description: "A guard with glaive and shield, tougher than infantry.", hp: 1.1, speed: -1, model: { body: M.Knight, weapon: W.Spear, head: H.Helm, shield: true, tint: "#d8b45a" } }],
+      [{ id: "dawn_griffin", name: "Griffin", role: R.Flyer, description: "Flies and strikes back at every attack.", model: { body: M.Flyer, weapon: W.Claws, head: H.Bare, wings: true, tint: "#b88a4a" } },
+       { id: "dawn_pegasus", name: "Pegasus", role: R.Flyer, description: "The order's fastest stack.", speed: 2, hp: 0.85, model: { body: M.Flyer, weapon: W.None, head: H.Bare, wings: true, tint: "#e9ecf2" } }],
+      [{ id: "dawn_knight", name: "Knight", role: R.Melee, description: "Heavy cavalry with a charging strike.", model: { body: M.Rider, weapon: W.Spear, head: H.Helm, shield: true, tint: "#c9ced8" } },
+       { id: "dawn_cuirassier", name: "Cuirassier", role: R.Melee, description: "Slower than a knight, but with double armor.", defense: 3, speed: -1, model: { body: M.Rider, weapon: W.Sword, head: H.Helm, cape: true, tint: "#8f96a3" } }],
+      [{ id: "dawn_trebuchet", name: "Trebuchet", role: R.Siege, description: "Hits an area across the whole field.", model: { body: M.Siege, weapon: W.None, head: H.Bare, tint: "#8a6a3c" } },
+       { id: "dawn_ballista", name: "Ballista", role: R.Siege, description: "A precise shot at one target.", attack: 3, model: { body: M.Siege, weapon: W.Crossbow, head: H.Bare, tint: "#6e5232" } }],
+      [{ id: "dawn_guardian", name: "Sky Guardian", role: R.Flyer, description: "A winged warrior who revives the fallen.", model: { body: M.Knight, weapon: W.Sword, head: H.Halo, wings: true, tint: "#f2e7c4" } },
+       { id: "dawn_seraph", name: "Seraph", role: R.Caster, description: "Burns the unholy with light.", attack: 3, hp: 0.9, model: { body: M.Robed, weapon: W.Staff, head: H.Halo, wings: true, tint: "#f6efe0" } }],
     ]),
   },
   {
     id: FactionId.Ash,
-    name: "Кланы Пепла",
-    motto: "Сила и ярость",
-    description: "Степные кланы: живучие бойцы, звери, шаманы и огромные чудища.",
+    name: "Ash Clans",
+    motto: "Strength and Fury",
+    description: "Steppe clans: hardy fighters, beasts, shamans and huge monsters.",
     color: "#9b2a1e",
     accent: "#e09a4a",
     heroes: [
-      { id: "ash_warlord", classes: [{ id: "warrior", spec: "warrior_twohand" }, { id: "monk", spec: "monk_arts" }], name: "Вождь", title: "Голос кланов", description: "Ведёт орду в атаку, усиливает ближний бой.",
-        relic: { name: "Топор Первого Костра", description: "Каждый третий удар героя бьёт дважды." }, armyBonus: "+2 к атаке пехоты", bonus: { tags: [T.Infantry], effect: { stat: "attack", value: 2 } },
+      { id: "ash_warlord", classes: [{ id: "warrior", spec: "warrior_twohand" }, { id: "monk", spec: "monk_arts" }], name: "Warlord", title: "Voice of the Clans", description: "Leads the horde into the attack, boosts melee.",
+        relic: { name: "Axe of the First Fire", description: "Every third strike of the hero hits twice." }, armyBonus: "+2 infantry attack", bonus: { tags: [T.Infantry], effect: { stat: "attack", value: 2 } },
         model: { body: M.Giant, weapon: W.Axe, head: H.Horns, cape: true, tint: "#6f8a3a" } },
-      { id: "ash_shaman", classes: [{ id: "mage", spec: "mage_lightning" }, { id: "monk", spec: "monk_healing" }], name: "Шаман бури", title: "Говорящий с громом", description: "Призывает молнии и лечит воинов.",
-        relic: { name: "Тотем Грома", description: "Молния прыгает на соседнюю цель." }, armyBonus: "+15% урона шаманов", bonus: { tags: [T.Shaman], effect: { stat: "damage", value: 0.15 } },
+      { id: "ash_shaman", classes: [{ id: "mage", spec: "mage_lightning" }, { id: "monk", spec: "monk_healing" }], name: "Storm Shaman", title: "Thunder Speaker", description: "Calls down lightning and heals warriors.",
+        relic: { name: "Thunder Totem", description: "Lightning jumps to an adjacent target." }, armyBonus: "+15% shaman damage", bonus: { tags: [T.Shaman], effect: { stat: "damage", value: 0.15 } },
         model: { body: M.Robed, weapon: W.Staff, head: H.Antlers, tint: "#7a5a3a" } },
-      { id: "ash_beastmaster", classes: [{ id: "warrior", spec: "warrior_dual" }], name: "Укротитель", title: "Брат зверей", description: "Ездит на волке, ведёт зверей и всадников.",
-        relic: { name: "Клык Старого Волка", description: "Звери получают +1 к скорости." }, armyBonus: "+1 к скорости зверей", bonus: { tags: [T.Beast], effect: { stat: "speed", value: 1 } },
+      { id: "ash_beastmaster", classes: [{ id: "warrior", spec: "warrior_dual" }], name: "Beastmaster", title: "Brother of Beasts", description: "Rides a wolf, leads beasts and riders.",
+        relic: { name: "Fang of the Old Wolf", description: "Beasts get +1 speed." }, armyBonus: "+1 beast speed", bonus: { tags: [T.Beast], effect: { stat: "speed", value: 1 } },
         model: { body: M.Rider, weapon: W.Spear, head: H.Feather, tint: "#6b6f74" } },
-      { id: "ash_berserker", classes: [{ id: "warrior", spec: "warrior_twohand" }], name: "Берсерк", title: "Красная ярость", description: "Чем меньше здоровья, тем сильнее бьёт.",
-        relic: { name: "Цепной молот", description: "Убийство отряда даёт дополнительный ход." }, armyBonus: "+10% урона при здоровье ниже половины", bonus: { tags: [] },
+      { id: "ash_berserker", classes: [{ id: "warrior", spec: "warrior_twohand" }], name: "Berserker", title: "Red Fury", description: "The less health, the harder the hits.",
+        relic: { name: "Chain Hammer", description: "Destroying a stack grants an extra turn." }, armyBonus: "+10% damage below half health", bonus: { tags: [] },
         model: { body: M.Giant, weapon: W.Hammer, head: H.Bare, tint: "#a3593a" } },
     ],
     tiers: tiers(FactionId.Ash, [
-      [{ id: "ash_raider", name: "Налётчик", role: R.Melee, description: "Быстрый и злой, но слабо защищён.", initiative: 2, model: { body: M.Soldier, weapon: W.Axe, head: H.Bare, tint: "#6f8a3a" } },
-       { id: "ash_brute", name: "Рубака", role: R.Melee, description: "Крепче налётчика, со щитом.", hp: 1.2, speed: -1, model: { body: M.Soldier, weapon: W.Sword, head: H.Horns, shield: true, tint: "#5e7a30" } }],
-      [{ id: "ash_axethrower", name: "Метатель топоров", role: R.Ranged, description: "Метает топоры, хорош и вблизи.", model: { body: M.Soldier, weapon: W.TwinAxes, head: H.Feather, tint: "#7d8f4a" } },
-       { id: "ash_slinger", name: "Пращник", role: R.Ranged, description: "Бьёт дальше, но слабее.", attack: -1, model: { body: M.Soldier, weapon: W.Sling, head: H.Hood, tint: "#8a6a4a" } }],
-      [{ id: "ash_witchdoctor", name: "Знахарь", role: R.Caster, tags: [T.Shaman], description: "Лечит и проклинает врагов.", model: { body: M.Robed, weapon: W.Staff, head: H.Skull, tint: "#6a4a7a" } },
-       { id: "ash_totemist", name: "Тотемщик", role: R.Caster, tags: [T.Shaman], description: "Ставит тотемы, усиливающие своих.", model: { body: M.Robed, weapon: W.Totem, head: H.Antlers, tint: "#7a5a3a" } }],
-      [{ id: "ash_wolfrider", name: "Волчий всадник", role: R.Melee, tags: [T.Beast], description: "Быстрый всадник, бьёт и отходит.", speed: 3, model: { body: M.Rider, weapon: W.Axe, head: H.Bare, tint: "#6b6f74" } },
-       { id: "ash_boarrider", name: "Наездник на вепре", role: R.Melee, tags: [T.Beast], description: "Медленнее, но сносит строй.", hp: 1.2, speed: 1, model: { body: M.Rider, weapon: W.Spear, head: H.Horns, tint: "#5a3a2a" } }],
-      [{ id: "ash_ogre", name: "Огр-громила", role: R.Melee, description: "Огромный, много здоровья.", hp: 1.3, model: { body: M.Giant, weapon: W.Hammer, head: H.Bare, tint: "#8a7a5a" } },
-       { id: "ash_ogremage", name: "Огр-чародей", role: R.Caster, tags: [T.Shaman], description: "Огр, выучивший пару заклинаний.", attack: 2, model: { body: M.Giant, weapon: W.Staff, head: H.Hood, tint: "#5a6a9a" } }],
-      [{ id: "ash_catapult", name: "Камнемёт", role: R.Siege, description: "Бросает камни через поле.", model: { body: M.Siege, weapon: W.None, head: H.Bare, tint: "#6e4a2a" } },
-       { id: "ash_ram", name: "Таран", role: R.Siege, description: "Медленно едет и крушит всё перед собой.", hp: 1.4, model: { body: M.Siege, weapon: W.Hammer, head: H.Horns, tint: "#5a3a22" } }],
-      [{ id: "ash_wyvern", name: "Виверна", role: R.Flyer, description: "Летучий ящер с ядовитым хвостом.", model: { body: M.Dragon, weapon: W.Claws, head: H.Horns, wings: true, tint: "#7a3a2a" } },
-       { id: "ash_mammoth", name: "Боевой мамонт", role: R.Melee, description: "Живая крепость с наездниками.", hp: 1.3, speed: 0, model: { body: M.Beast, weapon: W.None, head: H.Horns, tint: "#6a5040" } }],
+      [{ id: "ash_raider", name: "Raider", role: R.Melee, description: "Fast and fierce, but lightly protected.", initiative: 2, model: { body: M.Soldier, weapon: W.Axe, head: H.Bare, tint: "#6f8a3a" } },
+       { id: "ash_brute", name: "Brute", role: R.Melee, description: "Tougher than a raider, with a shield.", hp: 1.2, speed: -1, model: { body: M.Soldier, weapon: W.Sword, head: H.Horns, shield: true, tint: "#5e7a30" } }],
+      [{ id: "ash_axethrower", name: "Axe Thrower", role: R.Ranged, description: "Throws axes, good up close too.", model: { body: M.Soldier, weapon: W.TwinAxes, head: H.Feather, tint: "#7d8f4a" } },
+       { id: "ash_slinger", name: "Slinger", role: R.Ranged, description: "Hits farther, but weaker.", attack: -1, model: { body: M.Soldier, weapon: W.Sling, head: H.Hood, tint: "#8a6a4a" } }],
+      [{ id: "ash_witchdoctor", name: "Witch Doctor", role: R.Caster, tags: [T.Shaman], description: "Heals and curses enemies.", model: { body: M.Robed, weapon: W.Staff, head: H.Skull, tint: "#6a4a7a" } },
+       { id: "ash_totemist", name: "Totemist", role: R.Caster, tags: [T.Shaman], description: "Places totems that empower allies.", model: { body: M.Robed, weapon: W.Totem, head: H.Antlers, tint: "#7a5a3a" } }],
+      [{ id: "ash_wolfrider", name: "Wolf Rider", role: R.Melee, tags: [T.Beast], description: "A fast rider that strikes and pulls back.", speed: 3, model: { body: M.Rider, weapon: W.Axe, head: H.Bare, tint: "#6b6f74" } },
+       { id: "ash_boarrider", name: "Boar Rider", role: R.Melee, tags: [T.Beast], description: "Slower, but breaks formations.", hp: 1.2, speed: 1, model: { body: M.Rider, weapon: W.Spear, head: H.Horns, tint: "#5a3a2a" } }],
+      [{ id: "ash_ogre", name: "Ogre Thug", role: R.Melee, description: "Huge, with lots of health.", hp: 1.3, model: { body: M.Giant, weapon: W.Hammer, head: H.Bare, tint: "#8a7a5a" } },
+       { id: "ash_ogremage", name: "Ogre Mage", role: R.Caster, tags: [T.Shaman], description: "An ogre who learned a couple of spells.", attack: 2, model: { body: M.Giant, weapon: W.Staff, head: H.Hood, tint: "#5a6a9a" } }],
+      [{ id: "ash_catapult", name: "Catapult", role: R.Siege, description: "Hurls rocks across the field.", model: { body: M.Siege, weapon: W.None, head: H.Bare, tint: "#6e4a2a" } },
+       { id: "ash_ram", name: "Battering Ram", role: R.Siege, description: "Rolls slowly and crushes everything in its way.", hp: 1.4, model: { body: M.Siege, weapon: W.Hammer, head: H.Horns, tint: "#5a3a22" } }],
+      [{ id: "ash_wyvern", name: "Wyvern", role: R.Flyer, description: "A flying lizard with a venomous tail.", model: { body: M.Dragon, weapon: W.Claws, head: H.Horns, wings: true, tint: "#7a3a2a" } },
+       { id: "ash_mammoth", name: "War Mammoth", role: R.Melee, description: "A living fortress with riders.", hp: 1.3, speed: 0, model: { body: M.Beast, weapon: W.None, head: H.Horns, tint: "#6a5040" } }],
     ]),
   },
   {
     id: FactionId.Rot,
-    name: "Ковен Тлена",
-    motto: "Смерть служит нам",
-    description: "Повелители нежити: дешёвые толпы, призраки и костяные драконы.",
+    name: "Coven of Rot",
+    motto: "Death Serves Us",
+    description: "Masters of the undead: cheap hordes, ghosts and bone dragons.",
     color: "#5b2f86",
     accent: "#7ee07a",
     heroes: [
-      { id: "rot_necromancer", classes: [{ id: "mage", spec: "mage_ice" }], name: "Некромант", title: "Собиратель душ", description: "Поднимает павших врагов в армию.",
-        relic: { name: "Череп Шёпотов", description: "После боя часть павших встаёт скелетами." }, armyBonus: "+10% к поднятию нежити", bonus: { tags: [] },
+      { id: "rot_necromancer", classes: [{ id: "mage", spec: "mage_ice" }], name: "Necromancer", title: "Soul Gatherer", description: "Raises fallen enemies into the army.",
+        relic: { name: "Skull of Whispers", description: "After battle some of the fallen rise as skeletons." }, armyBonus: "+10% undead raising", bonus: { tags: [] },
         model: { body: M.Robed, weapon: W.Staff, head: H.Hood, tint: "#2e2a3a" } },
-      { id: "rot_deathknight", classes: [{ id: "warrior", spec: "warrior_twohand" }, { id: "mage", spec: "mage_ice" }], name: "Рыцарь тлена", title: "Чёрный клинок", description: "Мёртвый рыцарь, ведёт конницу мертвецов.",
-        relic: { name: "Хладный меч", description: "Удар замедляет цель." }, armyBonus: "+2 к атаке всадников", bonus: { tags: [T.Rider], effect: { stat: "attack", value: 2 } },
+      { id: "rot_deathknight", classes: [{ id: "warrior", spec: "warrior_twohand" }, { id: "mage", spec: "mage_ice" }], name: "Rot Knight", title: "Black Blade", description: "A dead knight who leads the cavalry of the dead.",
+        relic: { name: "Frostbound Sword", description: "Its strike slows the target." }, armyBonus: "+2 rider attack", bonus: { tags: [T.Rider], effect: { stat: "attack", value: 2 } },
         model: { body: M.Knight, weapon: W.Sword, head: H.Horns, cape: true, tint: "#3c4250" } },
-      { id: "rot_lich", classes: [{ id: "mage", spec: "mage_earth" }], name: "Костяной лорд", title: "Неумирающий", description: "Древний маг, его проклятия ослабляют врага.",
-        relic: { name: "Филактерия", description: "Один раз за бой герой встаёт после смерти." }, armyBonus: "-1 к защите врагов", bonus: { tags: [], enemies: true, effect: { stat: "defense", value: -1 } },
+      { id: "rot_lich", classes: [{ id: "mage", spec: "mage_earth" }], name: "Bone Lord", title: "The Undying", description: "An ancient mage whose curses weaken the enemy.",
+        relic: { name: "Phylactery", description: "Once per battle the hero rises after death." }, armyBonus: "-1 enemy defense", bonus: { tags: [], enemies: true, effect: { stat: "defense", value: -1 } },
         model: { body: M.Spirit, weapon: W.Staff, head: H.Crown, tint: "#bfc8c0" } },
-      { id: "rot_vampire", classes: [{ id: "monk", spec: "monk_arts" }, { id: "mage", spec: "mage_fire" }], name: "Вампирша", title: "Госпожа крови", description: "Пьёт жизнь врагов и лечит свои отряды.",
-        relic: { name: "Кубок Алой Ночи", description: "Удары героя восстанавливают здоровье." }, armyBonus: "+5% вампиризма", bonus: { tags: [] },
+      { id: "rot_vampire", classes: [{ id: "monk", spec: "monk_arts" }, { id: "mage", spec: "mage_fire" }], name: "Vampiress", title: "Mistress of Blood", description: "Drains enemies' life and heals her stacks.",
+        relic: { name: "Chalice of the Crimson Night", description: "The hero's strikes restore health." }, armyBonus: "+5% life drain", bonus: { tags: [] },
         model: { body: M.Robed, weapon: W.Sword, head: H.Crown, cape: true, tint: "#6a1a2a" } },
     ],
     tiers: tiers(FactionId.Rot, [
-      [{ id: "rot_skeleton", name: "Скелет", role: R.Melee, description: "Дешёвый, не чувствует страха.", model: { body: M.Soldier, weapon: W.Sword, head: H.Skull, shield: true, tint: "#d8d2c0" } },
-       { id: "rot_ghoul", name: "Гуль", role: R.Melee, description: "Быстрый, раны заживают поеданием павших.", initiative: 2, model: { body: M.Soldier, weapon: W.Claws, head: H.Bare, tint: "#7a8a6a" } }],
-      [{ id: "rot_skelarcher", name: "Скелет-лучник", role: R.Ranged, description: "Стреляет костяными стрелами.", model: { body: M.Soldier, weapon: W.Bow, head: H.Skull, tint: "#d8d2c0" } },
-       { id: "rot_spitter", name: "Чумной плевун", role: R.Ranged, description: "Плюётся ядом, ослабляя броню.", attack: -1, model: { body: M.Beast, weapon: W.None, head: H.Bare, tint: "#6a8a3a" } }],
-      [{ id: "rot_wraith", name: "Призрак", role: R.Flyer, description: "Проходит сквозь врагов, трудно попасть.", hp: 0.9, model: { body: M.Spirit, weapon: W.Scythe, head: H.Hood, tint: "#8aa0b8" } },
-       { id: "rot_banshee", name: "Банши", role: R.Caster, description: "Крик снижает боевой дух врагов.", model: { body: M.Spirit, weapon: W.None, head: H.Bare, tint: "#b8c8d8" } }],
-      [{ id: "rot_gargoyle", name: "Горгулья", role: R.Flyer, description: "Каменная, почти не боится магии.", defense: 2, model: { body: M.Flyer, weapon: W.Claws, head: H.Horns, wings: true, tint: "#6a6a72" } },
-       { id: "rot_bat", name: "Нетопырь", role: R.Flyer, description: "Пьёт кровь и возвращается.", speed: 2, hp: 0.8, model: { body: M.Flyer, weapon: W.Claws, head: H.Bare, wings: true, tint: "#3a2a3a" } }],
-      [{ id: "rot_abomination", name: "Мясной голем", role: R.Melee, description: "Сшит из павших, огромный запас здоровья.", hp: 1.4, speed: -1, model: { body: M.Giant, weapon: W.Axe, head: H.Bare, tint: "#9a8a7a" } },
-       { id: "rot_deadrider", name: "Всадник-мертвец", role: R.Melee, description: "Конница мёртвых, вселяет ужас.", speed: 1, model: { body: M.Rider, weapon: W.Spear, head: H.Skull, cape: true, tint: "#3c4250" } }],
-      [{ id: "rot_bonecatapult", name: "Костемёт", role: R.Siege, description: "Метает черепа, заражая врагов.", model: { body: M.Siege, weapon: W.None, head: H.Skull, tint: "#5a4a5a" } },
-       { id: "rot_plaguecart", name: "Чумная телега", role: R.Siege, description: "Оставляет ядовитое облако.", model: { body: M.Siege, weapon: W.Scythe, head: H.Bare, tint: "#4a5a3a" } }],
-      [{ id: "rot_bonedragon", name: "Костяной дракон", role: R.Flyer, description: "Скелет древнего дракона.", model: { body: M.Dragon, weapon: W.Claws, head: H.Skull, wings: true, tint: "#d8d2c0" } },
-       { id: "rot_reaper", name: "Тёмный жнец", role: R.Melee, description: "Каждый удар может убить сразу несколько существ.", attack: 3, hp: 0.85, model: { body: M.Spirit, weapon: W.Scythe, head: H.Hood, tint: "#1e1a26" } }],
+      [{ id: "rot_skeleton", name: "Skeleton", role: R.Melee, description: "Cheap and fearless.", model: { body: M.Soldier, weapon: W.Sword, head: H.Skull, shield: true, tint: "#d8d2c0" } },
+       { id: "rot_ghoul", name: "Ghoul", role: R.Melee, description: "Fast; heals its wounds by feeding on the fallen.", initiative: 2, model: { body: M.Soldier, weapon: W.Claws, head: H.Bare, tint: "#7a8a6a" } }],
+      [{ id: "rot_skelarcher", name: "Skeleton Archer", role: R.Ranged, description: "Shoots bone arrows.", model: { body: M.Soldier, weapon: W.Bow, head: H.Skull, tint: "#d8d2c0" } },
+       { id: "rot_spitter", name: "Plague Spitter", role: R.Ranged, description: "Spits venom that weakens armor.", attack: -1, model: { body: M.Beast, weapon: W.None, head: H.Bare, tint: "#6a8a3a" } }],
+      [{ id: "rot_wraith", name: "Wraith", role: R.Flyer, description: "Passes through enemies, hard to hit.", hp: 0.9, model: { body: M.Spirit, weapon: W.Scythe, head: H.Hood, tint: "#8aa0b8" } },
+       { id: "rot_banshee", name: "Banshee", role: R.Caster, description: "Her scream lowers enemy morale.", model: { body: M.Spirit, weapon: W.None, head: H.Bare, tint: "#b8c8d8" } }],
+      [{ id: "rot_gargoyle", name: "Gargoyle", role: R.Flyer, description: "Made of stone, barely fears magic.", defense: 2, model: { body: M.Flyer, weapon: W.Claws, head: H.Horns, wings: true, tint: "#6a6a72" } },
+       { id: "rot_bat", name: "Vampire Bat", role: R.Flyer, description: "Drinks blood and flies back.", speed: 2, hp: 0.8, model: { body: M.Flyer, weapon: W.Claws, head: H.Bare, wings: true, tint: "#3a2a3a" } }],
+      [{ id: "rot_abomination", name: "Flesh Golem", role: R.Melee, description: "Stitched from the fallen, with a huge health pool.", hp: 1.4, speed: -1, model: { body: M.Giant, weapon: W.Axe, head: H.Bare, tint: "#9a8a7a" } },
+       { id: "rot_deadrider", name: "Dead Rider", role: R.Melee, description: "Cavalry of the dead that spreads terror.", speed: 1, model: { body: M.Rider, weapon: W.Spear, head: H.Skull, cape: true, tint: "#3c4250" } }],
+      [{ id: "rot_bonecatapult", name: "Bone Catapult", role: R.Siege, description: "Hurls skulls that infect enemies.", model: { body: M.Siege, weapon: W.None, head: H.Skull, tint: "#5a4a5a" } },
+       { id: "rot_plaguecart", name: "Plague Cart", role: R.Siege, description: "Leaves a poisonous cloud.", model: { body: M.Siege, weapon: W.Scythe, head: H.Bare, tint: "#4a5a3a" } }],
+      [{ id: "rot_bonedragon", name: "Bone Dragon", role: R.Flyer, description: "The skeleton of an ancient dragon.", model: { body: M.Dragon, weapon: W.Claws, head: H.Skull, wings: true, tint: "#d8d2c0" } },
+       { id: "rot_reaper", name: "Dark Reaper", role: R.Melee, description: "Each strike can kill several creatures at once.", attack: 3, hp: 0.85, model: { body: M.Spirit, weapon: W.Scythe, head: H.Hood, tint: "#1e1a26" } }],
     ]),
   },
   {
     id: FactionId.Grove,
-    name: "Лесной Круг",
-    motto: "Корни помнят",
-    description: "Хранители лесов: меткие стрелки, звери, феи и живые деревья.",
+    name: "Grove Circle",
+    motto: "The Roots Remember",
+    description: "Keepers of the forests: sharp shooters, beasts, fairies and living trees.",
     color: "#2f7a4a",
     accent: "#b8a0f0",
     heroes: [
-      { id: "grove_druid", classes: [{ id: "monk", spec: "monk_healing" }, { id: "mage", spec: "mage_earth" }], name: "Верховный друид", title: "Голос леса", description: "Превращается в зверя и лечит армию.",
-        relic: { name: "Посох Первого Дуба", description: "Отряды в начале хода лечатся." }, armyBonus: "+10% здоровья зверей", bonus: { tags: [T.Beast], effect: { stat: "hp", value: 0.1 } },
+      { id: "grove_druid", classes: [{ id: "monk", spec: "monk_healing" }, { id: "mage", spec: "mage_earth" }], name: "Archdruid", title: "Voice of the Forest", description: "Turns into a beast and heals the army.",
+        relic: { name: "Staff of the First Oak", description: "Stacks heal at the start of their turn." }, armyBonus: "+10% beast health", bonus: { tags: [T.Beast], effect: { stat: "hp", value: 0.1 } },
         model: { body: M.Robed, weapon: W.Staff, head: H.Antlers, tint: "#5a7a3a" } },
-      { id: "grove_huntress", classes: [{ id: "warrior", spec: "warrior_dual" }], name: "Охотница", title: "Тень опушки", description: "Лучшая лучница леса, ведёт стрелков.",
-        relic: { name: "Лук Лунного Серпа", description: "Выстрелы героя проходят сквозь цель." }, armyBonus: "+1 к атаке стрелков", bonus: { tags: [T.Shooter], effect: { stat: "attack", value: 1 } },
+      { id: "grove_huntress", classes: [{ id: "warrior", spec: "warrior_dual" }], name: "Huntress", title: "Shadow of the Glade", description: "The forest's best archer, leads the shooters.",
+        relic: { name: "Crescent Moon Bow", description: "The hero's shots pierce through the target." }, armyBonus: "+1 shooter attack", bonus: { tags: [T.Shooter], effect: { stat: "attack", value: 1 } },
         model: { body: M.Soldier, weapon: W.Bow, head: H.Hood, cape: true, tint: "#3a6a4a" } },
-      { id: "grove_warden", classes: [{ id: "warrior", spec: "warrior_shield" }, { id: "monk", spec: "monk_healing" }], name: "Страж рощи", title: "Шипы и кора", description: "Танк леса, отражает урон обратно.",
-        relic: { name: "Кора Древня", description: "Атакующие героя получают урон шипами." }, armyBonus: "+2 к защите древней", bonus: { tags: [T.Treant], effect: { stat: "defense", value: 2 } },
+      { id: "grove_warden", classes: [{ id: "warrior", spec: "warrior_shield" }, { id: "monk", spec: "monk_healing" }], name: "Grove Warden", title: "Thorns and Bark", description: "The forest's tank, reflects damage back.",
+        relic: { name: "Treant Bark", description: "Attackers of the hero take thorn damage." }, armyBonus: "+2 treant defense", bonus: { tags: [T.Treant], effect: { stat: "defense", value: 2 } },
         model: { body: M.Knight, weapon: W.Spear, head: H.Antlers, shield: true, tint: "#6a5a3a" } },
-      { id: "grove_moonpriestess", classes: [{ id: "monk", spec: "monk_light" }, { id: "mage", spec: "mage_air" }], name: "Жрица луны", title: "Серебряный свет", description: "Магия луны и звёзд, усиливает фей.",
-        relic: { name: "Лунный венец", description: "Ночью заклинания сильнее." }, armyBonus: "+15% урона заклинателей", bonus: { tags: [T.Caster], effect: { stat: "damage", value: 0.15 } },
+      { id: "grove_moonpriestess", classes: [{ id: "monk", spec: "monk_light" }, { id: "mage", spec: "mage_air" }], name: "Moon Priestess", title: "Silver Light", description: "Magic of the moon and stars, empowers fairies.",
+        relic: { name: "Lunar Crown", description: "Spells are stronger at night." }, armyBonus: "+15% caster damage", bonus: { tags: [T.Caster], effect: { stat: "damage", value: 0.15 } },
         model: { body: M.Robed, weapon: W.Staff, head: H.Crown, cape: true, tint: "#7a6ab8" } },
     ],
     tiers: tiers(FactionId.Grove, [
-      [{ id: "grove_tracker", name: "Следопыт", role: R.Melee, description: "Лёгкий боец с клинками, бьёт первым.", initiative: 3, model: { body: M.Soldier, weapon: W.Sword, head: H.Hood, tint: "#4a6a3a" } },
-       { id: "grove_sprite", name: "Лесной дух", role: R.Flyer, description: "Маленький, быстрый и хрупкий.", hp: 0.7, model: { body: M.Spirit, weapon: W.None, head: H.Bare, wings: true, tint: "#9ad08a" } }],
-      [{ id: "grove_archer", name: "Лучница", role: R.Ranged, description: "Два выстрела за ход.", model: { body: M.Soldier, weapon: W.Bow, head: H.Feather, tint: "#3a6a4a" } },
-       { id: "grove_panther", name: "Боевая пантера", role: R.Melee, description: "Прыгает к стрелкам врага.", speed: 2, model: { body: M.Beast, weapon: W.Claws, head: H.Bare, tint: "#2a2a3a" } }],
-      [{ id: "grove_dryad", name: "Дриада", role: R.Caster, description: "Опутывает врага корнями.", model: { body: M.Robed, weapon: W.None, head: H.Antlers, tint: "#6a9a4a" } },
-       { id: "grove_fairy", name: "Фея", role: R.Caster, description: "Лечит и усыпляет.", hp: 0.8, model: { body: M.Spirit, weapon: W.Staff, head: H.Crown, wings: true, tint: "#d0a0e0" } }],
-      [{ id: "grove_hippogryph", name: "Наездница гиппогрифа", role: R.Flyer, description: "Летает над полем и бьёт сверху.", model: { body: M.Flyer, weapon: W.Spear, head: H.Feather, wings: true, tint: "#c8b090" } },
-       { id: "grove_bear", name: "Медведь-оборотень", role: R.Melee, description: "Друид в облике медведя.", hp: 1.3, model: { body: M.Beast, weapon: W.Claws, head: H.Bare, tint: "#6a4a2a" } }],
-      [{ id: "grove_unicorn", name: "Единорог", role: R.Melee, description: "Слепит врага сиянием рога.", model: { body: M.Beast, weapon: W.Spear, head: H.Bare, tint: "#eeeaf4" } },
-       { id: "grove_stag", name: "Звёздный олень", role: R.Caster, description: "Рога светятся и лечат отряды рядом.", model: { body: M.Beast, weapon: W.None, head: H.Antlers, tint: "#8a6a4a" } }],
-      [{ id: "grove_treant", name: "Древень", role: R.Melee, description: "Живое дерево, держит удар.", hp: 1.4, speed: -1, model: { body: M.Tree, weapon: W.None, head: H.Bare, tint: "#6a4a2a" } },
-       { id: "grove_rootthrower", name: "Корнеплёт", role: R.Siege, description: "Метает валуны, опутанные корнями.", model: { body: M.Tree, weapon: W.Hammer, head: H.Antlers, tint: "#5a4a2a" } }],
-      [{ id: "grove_giant", name: "Лесной великан", role: R.Melee, description: "Каменная кожа и дубина-бревно.", hp: 1.1, model: { body: M.Giant, weapon: W.Hammer, head: H.Antlers, tint: "#7a8a8a" } },
-       { id: "grove_dragon", name: "Изумрудный дракон", role: R.Flyer, description: "Дыхание погружает врагов в сон.", model: { body: M.Dragon, weapon: W.Claws, head: H.Horns, wings: true, tint: "#3a8a5a" } }],
+      [{ id: "grove_tracker", name: "Tracker", role: R.Melee, description: "A light fighter with blades, strikes first.", initiative: 3, model: { body: M.Soldier, weapon: W.Sword, head: H.Hood, tint: "#4a6a3a" } },
+       { id: "grove_sprite", name: "Forest Sprite", role: R.Flyer, description: "Small, fast and fragile.", hp: 0.7, model: { body: M.Spirit, weapon: W.None, head: H.Bare, wings: true, tint: "#9ad08a" } }],
+      [{ id: "grove_archer", name: "Archer", role: R.Ranged, description: "Two shots per turn.", model: { body: M.Soldier, weapon: W.Bow, head: H.Feather, tint: "#3a6a4a" } },
+       { id: "grove_panther", name: "War Panther", role: R.Melee, description: "Leaps at enemy shooters.", speed: 2, model: { body: M.Beast, weapon: W.Claws, head: H.Bare, tint: "#2a2a3a" } }],
+      [{ id: "grove_dryad", name: "Dryad", role: R.Caster, description: "Entangles the enemy with roots.", model: { body: M.Robed, weapon: W.None, head: H.Antlers, tint: "#6a9a4a" } },
+       { id: "grove_fairy", name: "Fairy", role: R.Caster, description: "Heals and puts to sleep.", hp: 0.8, model: { body: M.Spirit, weapon: W.Staff, head: H.Crown, wings: true, tint: "#d0a0e0" } }],
+      [{ id: "grove_hippogryph", name: "Hippogryph Rider", role: R.Flyer, description: "Flies over the field and strikes from above.", model: { body: M.Flyer, weapon: W.Spear, head: H.Feather, wings: true, tint: "#c8b090" } },
+       { id: "grove_bear", name: "Werebear", role: R.Melee, description: "A druid in bear form.", hp: 1.3, model: { body: M.Beast, weapon: W.Claws, head: H.Bare, tint: "#6a4a2a" } }],
+      [{ id: "grove_unicorn", name: "Unicorn", role: R.Melee, description: "Blinds the enemy with the glow of its horn.", model: { body: M.Beast, weapon: W.Spear, head: H.Bare, tint: "#eeeaf4" } },
+       { id: "grove_stag", name: "Star Stag", role: R.Caster, description: "Its glowing antlers heal nearby stacks.", model: { body: M.Beast, weapon: W.None, head: H.Antlers, tint: "#8a6a4a" } }],
+      [{ id: "grove_treant", name: "Treant", role: R.Melee, description: "A living tree that takes a hit.", hp: 1.4, speed: -1, model: { body: M.Tree, weapon: W.None, head: H.Bare, tint: "#6a4a2a" } },
+       { id: "grove_rootthrower", name: "Root Hurler", role: R.Siege, description: "Hurls boulders wrapped in roots.", model: { body: M.Tree, weapon: W.Hammer, head: H.Antlers, tint: "#5a4a2a" } }],
+      [{ id: "grove_giant", name: "Forest Giant", role: R.Melee, description: "Stone skin and a log for a club.", hp: 1.1, model: { body: M.Giant, weapon: W.Hammer, head: H.Antlers, tint: "#7a8a8a" } },
+       { id: "grove_dragon", name: "Emerald Dragon", role: R.Flyer, description: "Its breath puts enemies to sleep.", model: { body: M.Dragon, weapon: W.Claws, head: H.Horns, wings: true, tint: "#3a8a5a" } }],
     ]),
   },
 ];
@@ -478,16 +478,16 @@ export const armyCost = (army: ArmyStack[]): number =>
 
 /** Returns an error message, or null if the army is legal for this faction and level. */
 export function validateArmy({ army, faction, level }: { army: ArmyStack[]; faction: FactionId; level: number }): string | null {
-  if (army.length > MAX_ARMY_STACKS) return `Не больше ${MAX_ARMY_STACKS} отрядов`;
+  if (army.length > MAX_ARMY_STACKS) return `At most ${MAX_ARMY_STACKS} stacks`;
   const ids = army.map((s) => s.unitId);
-  if (new Set(ids).size !== ids.length) return "Каждый вид войск можно взять только одним отрядом";
+  if (new Set(ids).size !== ids.length) return "Each kind of troop can be taken as only one stack";
   const bad = army.find((s) => !getUnit(s.unitId) || unitFaction.get(s.unitId) !== faction);
-  if (bad) return "В армии могут быть только войска своей фракции";
-  if (army.some((s) => s.count < 1)) return "В отряде должно быть хотя бы одно существо";
+  if (bad) return "The army can only have troops of your own faction";
+  if (army.some((s) => s.count < 1)) return "A stack must have at least one creature";
   const locked = army.find((s) => level < TIER_UNLOCK_LEVEL[(getUnit(s.unitId)?.tier ?? 1) - 1]);
-  if (locked) return `«${getUnit(locked.unitId)?.name}» откроется на ${TIER_UNLOCK_LEVEL[(getUnit(locked.unitId)?.tier ?? 1) - 1]} уровне`;
+  if (locked) return `"${getUnit(locked.unitId)?.name}" unlocks at level ${TIER_UNLOCK_LEVEL[(getUnit(locked.unitId)?.tier ?? 1) - 1]}`;
   const cost = armyCost(army);
-  if (cost > leadership(level)) return `Не хватает лидерства: нужно ${cost}, есть ${leadership(level)}`;
+  if (cost > leadership(level)) return `Not enough leadership: need ${cost}, have ${leadership(level)}`;
   return null;
 }
 

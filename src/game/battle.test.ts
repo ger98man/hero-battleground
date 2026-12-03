@@ -81,7 +81,7 @@ test("one action per turn: a move or a skill ends the turn", () => {
   assert.equal(state.turn, "player");
   applySideAction(state, "player", { type: "move", x: 2, y: 3 }, rng);
   assert.equal(state.turn, "bot", "moving ended the player's turn");
-  assert.throws(() => applySideAction(state, "player", { type: "skill", skillId: "mage_basic", x: state.units.bot.x, y: state.units.bot.y }, rng), /не ваш ход/);
+  assert.throws(() => applySideAction(state, "player", { type: "skill", skillId: "mage_basic", x: state.units.bot.x, y: state.units.bot.y }, rng), /not your turn/);
   applySideAction(state, "bot", { type: "end_turn" }, rng);
   assert.equal(state.turn, "player");
   const { player, bot } = state.units;
@@ -142,7 +142,7 @@ test("bot opening turn is played by startBattle", () => {
   assert.equal(state.turn, "player");
 });
 
-test("Оппортунист attacks an enemy leaving melee range", () => {
+test("Opportunist attacks an enemy leaving melee range", () => {
   const state = createBattle(fighter("P", MONK, 4, 1), fighter("B", build([["warrior", 1, "warrior_twohand"]], ["opportunist"]), 4));
   const { player, bot } = state.units;
   player.x = bot.x - 1;
@@ -162,7 +162,7 @@ test("obstacles block line of sight", () => {
   assert.equal(hasLineOfSight(state, 3, 1, 6, 4), true); // only touches the corner
   state.units.player.x = 2;
   state.units.bot.x = 6;
-  assert.throws(() => applyPlayerAction(state, { type: "skill", skillId: "mage_basic", x: 6, y: 3 }, simpleBot), /препятствием/);
+  assert.throws(() => applyPlayerAction(state, { type: "skill", skillId: "mage_basic", x: 6, y: 3 }, simpleBot), /obstacle/);
 });
 
 test("battles between random builds finish", () => {
@@ -188,8 +188,8 @@ test("pvp: sides alternate, nobody acts on the other's turn", () => {
   const state = createBattle(fighter("A", WARRIOR, 1, 3), fighter("B", WARRIOR), seeded(5), "pvp");
   assert.equal(state.mode, "pvp");
   assert.equal(state.turn, "player");
-  assert.ok(!state.log.some((l) => l.includes("Ваш ход")), "pvp log is neutral");
-  assert.throws(() => applySideAction(state, "bot", { type: "end_turn" }), /не ваш ход/);
+  assert.ok(!state.log.some((l) => l.includes("Your turn")), "pvp log is neutral");
+  assert.throws(() => applySideAction(state, "bot", { type: "end_turn" }), /not your turn/);
   applySideAction(state, "player", { type: "move", x: 2, y: 3 });
   assert.equal(state.turn, "bot");
   // The second player moves themselves: no AI turn was played.
@@ -202,10 +202,10 @@ test("pvp: timeout passes the turn, surrender works for either side", () => {
   const state = createBattle(fighter("A", WARRIOR, 1, 3), fighter("B", WARRIOR), seeded(6), "pvp");
   timeoutTurn(state);
   assert.equal(state.turn, "bot");
-  assert.ok(state.log.some((l) => l.includes("время хода вышло")));
+  assert.ok(state.log.some((l) => l.includes("turn time is up")));
   applySideAction(state, "bot", { type: "surrender" });
   assert.equal(state.status, "won");
-  assert.ok(state.log.at(-1)!.includes("Победил A"));
+  assert.ok(state.log.at(-1)!.includes("A wins"));
 });
 
 test("pvp: a stunned side's turn is skipped", () => {
@@ -213,7 +213,7 @@ test("pvp: a stunned side's turn is skipped", () => {
   state.units.bot.stunned = 1;
   applySideAction(state, "player", { type: "end_turn" });
   assert.equal(state.turn, "player");
-  assert.ok(state.log.some((l) => l.includes("B пропускает ход")));
+  assert.ok(state.log.some((l) => l.includes("B skips the turn")));
 });
 
 // ---------- Armies ----------
@@ -262,7 +262,7 @@ test("armies: melee attack on a stack gets one counter-attack, shooters do not p
   const firstHit = events.findIndex((e) => e.type === "stack-damage" && e.id === theirs.id);
   assert.ok(firstHit >= 0, "the target took damage");
   const counter = events[firstHit + 1];
-  assert.ok(theirs.count === 0 || (counter?.type === "reaction" && counter.name === "Ответный удар"), "the target strikes back");
+  assert.ok(theirs.count === 0 || (counter?.type === "reaction" && counter.name === "Counterattack"), "the target strikes back");
   const shooter = state.stacks!.find((s) => s.side === "player" && s.ranged && s.count > 0);
   if (shooter && state.status === "active") {
     state.turn = "player"; state.active = shooter.id; shooter.attacked = false; shooter.moved = false;
@@ -300,19 +300,19 @@ test("auto battle: the AI plays the player's hero and stacks until the battle en
   assert.notEqual(pvp.status, "active");
 });
 
-test("attacker's Мастерство cancels the defender's dodge and parry", () => {
+test("attacker's Mastery cancels the defender's dodge and parry", () => {
   const state = createBattle(fighter("A", WARRIOR, 1, 1), fighter("B", WARRIOR));
   const { player, bot } = state.units;
   player.x = bot.x - 1;
   player.y = bot.y;
   bot.dodge = 0.2;
   bot.parry = 0.2;
-  const rng = () => 0.1; // would be a dodge without Мастерство
+  const rng = () => 0.1; // would be a dodge without Mastery
   player.mastery = 0;
   const hp = bot.hp + bot.armor.physical.current;
   applyPlayerAction(state, { type: "skill", skillId: "warrior_basic", x: bot.x, y: bot.y }, simpleBot, rng);
   assert.equal(bot.hp + bot.armor.physical.current, hp, "dodged");
-  // Next own turn: with 20 Мастерство the 20% dodge and parry are gone.
+  // Next own turn: with 20 Mastery the 20% dodge and parry are gone.
   const state2 = createBattle(fighter("A", WARRIOR, 1, 1), fighter("B", WARRIOR));
   const a = state2.units.player;
   const b = state2.units.bot;

@@ -19,16 +19,16 @@ guildsRouter.get("/", async (req, res) => {
   });
 });
 
-/** Союз Наёмников: pick Сила, Ловкость or Интеллект for one earned guild level. Picks are final. */
+/** Mercenary Union: pick Strength, Dexterity or Intellect for one earned guild level. Picks are final. */
 guildsRouter.post("/:id/pick", async (req, res) => {
   const def = getGuild(req.params.id);
   const stat = String(req.body?.stat ?? "") as StatKey;
   if (!def?.statChoice) {
-    res.status(400).json({ error: "В этой гильдии нечего выбирать" });
+    res.status(400).json({ error: "There is nothing to pick in this guild" });
     return;
   }
   if (!def.statChoice.includes(stat)) {
-    res.status(400).json({ error: "Выберите Силу, Ловкость или Интеллект" });
+    res.status(400).json({ error: "Pick Strength, Dexterity or Intellect" });
     return;
   }
   const client = await pool.connect();
@@ -39,7 +39,7 @@ guildsRouter.post("/:id/pick", async (req, res) => {
     const g = hero.guilds.find((x) => x.guildId === def.id);
     if (!g || g.picks.length >= g.level) {
       await client.query("ROLLBACK");
-      res.status(400).json({ error: "Нет уровней гильдии для выбора" });
+      res.status(400).json({ error: "No guild levels to pick for" });
       return;
     }
     const picks = [...g.picks, stat];

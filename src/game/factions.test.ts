@@ -29,13 +29,13 @@ test("default army uses unlocked tiers and fits into leadership", () => {
 test("army validation: faction, duplicates, tier unlock, leadership, stack limit", () => {
   const ok = [{ unitId: "dawn_footman", count: 10 }];
   assert.equal(validateArmy({ army: ok, faction: FactionId.Dawn, level: 1 }), null);
-  assert.match(validateArmy({ army: [{ unitId: "rot_skeleton", count: 5 }], faction: FactionId.Dawn, level: 1 }) ?? "", /своей фракции/);
-  assert.match(validateArmy({ army: [...ok, ...ok], faction: FactionId.Dawn, level: 1 }) ?? "", /одним отрядом/);
-  assert.match(validateArmy({ army: [{ unitId: "dawn_footman", count: 0 }], faction: FactionId.Dawn, level: 1 }) ?? "", /хотя бы одно/);
-  assert.match(validateArmy({ army: [{ unitId: "dawn_guardian", count: 1 }], faction: FactionId.Dawn, level: 11 }) ?? "", /12 уровне/);
-  assert.match(validateArmy({ army: [{ unitId: "dawn_footman", count: leadership(1) + 1 }], faction: FactionId.Dawn, level: 1 }) ?? "", /лидерства/);
+  assert.match(validateArmy({ army: [{ unitId: "rot_skeleton", count: 5 }], faction: FactionId.Dawn, level: 1 }) ?? "", /own faction/);
+  assert.match(validateArmy({ army: [...ok, ...ok], faction: FactionId.Dawn, level: 1 }) ?? "", /only one stack/);
+  assert.match(validateArmy({ army: [{ unitId: "dawn_footman", count: 0 }], faction: FactionId.Dawn, level: 1 }) ?? "", /at least one/);
+  assert.match(validateArmy({ army: [{ unitId: "dawn_guardian", count: 1 }], faction: FactionId.Dawn, level: 11 }) ?? "", /level 12/);
+  assert.match(validateArmy({ army: [{ unitId: "dawn_footman", count: leadership(1) + 1 }], faction: FactionId.Dawn, level: 1 }) ?? "", /leadership/);
   const eight = FACTIONS[0].tiers.flatMap((t) => t.units).slice(0, MAX_ARMY_STACKS + 1).map((u) => ({ unitId: u.id, count: 1 }));
-  assert.match(validateArmy({ army: eight, faction: FactionId.Dawn, level: 30 }) ?? "", /отрядов/);
+  assert.match(validateArmy({ army: eight, faction: FactionId.Dawn, level: 30 }) ?? "", /stacks/);
 });
 
 test("parseArmy keeps only the expected shape", () => {
@@ -87,7 +87,7 @@ test("unit tags: every unit has a tag, every hero bonus names units that exist i
     for (const u of units) assert.ok(u.tags.length > 0, u.name);
     for (const h of f.heroes) {
       if (!h.bonus.effect || h.bonus.enemies || h.bonus.tags.length === 0) continue;
-      assert.ok(units.some((u) => bonusApplies(h.bonus, u)), `${h.name}: «${h.armyBonus}» без подходящих войск`);
+      assert.ok(units.some((u) => bonusApplies(h.bonus, u)), `${h.name}: "${h.armyBonus}" has no matching troops`);
     }
   }
   const shamans = FACTIONS.find((f) => f.id === FactionId.Ash)!.tiers.flatMap((t) => t.units).filter((u) => u.tags.includes(UnitTag.Shaman)).map((u) => u.id);

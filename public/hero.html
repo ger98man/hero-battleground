@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hero Battleground — герой</title>
+  <title>Hero Battleground — Hero</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
@@ -16,22 +16,22 @@
   <div class="home-grid">
     <div class="home-main">
       <section class="panel char-panel">
-        <h2 class="panel-title">Ваш персонаж</h2>
+        <h2 class="panel-title">Your character</h2>
         <div class="char-top">
           <div class="char-portrait">
             <div class="portrait" id="portrait"><span class="portrait-icon" id="portrait-icon">⚔️</span></div>
           </div>
           <div class="char-info">
             <h1 class="char-name">★ <span id="hero-name">…</span></h1>
-            <div class="info-row">Фракция: <span id="faction-line"></span></div>
-            <div class="info-row">Герой: <b id="class-title"></b></div>
-            <button type="button" class="btn-secondary change-btn" id="change-faction">⇄ Сменить фракцию или героя</button>
+            <div class="info-row">Faction: <span id="faction-line"></span></div>
+            <div class="info-row">Hero: <b id="class-title"></b></div>
+            <button type="button" class="btn-secondary change-btn" id="change-faction">⇄ Change faction or hero</button>
             <div class="info-row"><b id="level"></b> <span class="muted" id="xp-text"></span></div>
             <div class="xp"><div id="xp-bar" style="width:0"></div></div>
             <div class="info-row muted" id="class-line"></div>
             <div class="info-sep"></div>
-            <div class="info-row">⚔ PvP: <b id="pvp"></b> <span class="muted">победы / поражения</span></div>
-            <div class="info-row">🛡 Боты: <b id="bot"></b> <span class="muted">победы / поражения</span></div>
+            <div class="info-row">⚔ PvP: <b id="pvp"></b> <span class="muted">wins / losses</span></div>
+            <div class="info-row">🛡 Bots: <b id="bot"></b> <span class="muted">wins / losses</span></div>
           </div>
           <div class="char-stats">
             <div class="stat-list compact" id="stats"></div>
@@ -43,21 +43,21 @@
           <div class="derived" id="derived"></div>
         </div>
         <div class="char-army hidden" id="army-panel">
-          <div class="army-label">⚑ Армия:<br><b id="army-total"></b></div>
+          <div class="army-label">⚑ Army:<br><b id="army-total"></b></div>
           <div class="army-strip" id="army-strip"></div>
           <div class="army-links">
-            <a href="/army">Набор армии »</a>
-            <button type="button" class="link" id="change-hero">Сменить фракцию или героя »</button>
+            <a href="/army">Recruit army »</a>
+            <button type="button" class="link" id="change-hero">Change faction or hero »</button>
           </div>
         </div>
       </section>
 
       <section class="panel build-panel">
         <div class="tabs" id="tabs">
-          <button type="button" data-tab="classes" class="active">Направления</button>
-          <button type="button" data-tab="skills">Умения</button>
-          <button type="button" data-tab="talents">Таланты</button>
-          <button type="button" data-tab="relic">Реликвия</button>
+          <button type="button" data-tab="classes" class="active">Paths</button>
+          <button type="button" data-tab="skills">Skills</button>
+          <button type="button" data-tab="talents">Talents</button>
+          <button type="button" data-tab="relic">Relic</button>
         </div>
         <div id="tab-body"></div>
         <div class="error" id="build-error"></div>
@@ -67,25 +67,25 @@
 
     <aside class="home-side">
       <section class="panel side-panel">
-        <h2 class="panel-title">Сражения</h2>
-        <button type="button" id="fight" class="btn-fight">⚔ В бой с ботом</button>
+        <h2 class="panel-title">Battles</h2>
+        <button type="button" id="fight" class="btn-fight">⚔ Fight a bot</button>
         <div class="error" id="fight-error"></div>
       </section>
       <section class="panel side-panel">
-        <h2 class="panel-title">Сервисы</h2>
+        <h2 class="panel-title">Services</h2>
         <nav class="services">
-          <a href="/army"><span>⚑</span>Набор армии</a>
-          <button type="button" class="service-btn" id="side-change"><span>⇄</span>Сменить фракцию или героя</button>
-          <a href="/pvp"><span>⚔</span>Арена (PvP)</a>
-          <a href="/guilds"><span>🏛</span>Гильдии <b class="badge hidden" id="guild-badge"></b></a>
-          <a href="/wiki"><span>📜</span>Об игре</a>
-          <a href="/wiki/changelog"><span>📰</span>Изменения</a>
-          <a href="/wiki/factions"><span>🏰</span>Фракции и армия</a>
+          <a href="/army"><span>⚑</span>Recruit army</a>
+          <button type="button" class="service-btn" id="side-change"><span>⇄</span>Change faction or hero</button>
+          <a href="/pvp"><span>⚔</span>Arena (PvP)</a>
+          <a href="/guilds"><span>🏛</span>Guilds <b class="badge hidden" id="guild-badge"></b></a>
+          <a href="/wiki"><span>📜</span>About the game</a>
+          <a href="/wiki/changelog"><span>📰</span>Changelog</a>
+          <a href="/wiki/factions"><span>🏰</span>Factions and armies</a>
         </nav>
       </section>
       <section class="panel side-panel">
-        <h2 class="panel-title">Новости</h2>
-        <ul class="news" id="news"><li class="muted">Загрузка…</li></ul>
+        <h2 class="panel-title">News</h2>
+        <ul class="news" id="news"><li class="muted">Loading…</li></ul>
       </section>
       <section class="chat-slot" id="chat-slot"></section>
     </aside>
@@ -94,11 +94,11 @@
 
 <div class="modal hidden" id="faction-modal">
   <div class="modal-box wide-box">
-    <h2 class="panel-title" id="faction-modal-title">Выберите фракцию</h2>
-    <p class="muted" id="faction-modal-hint">От фракции зависят герой и войска. Фракцию и героя можно будет сменить позже.</p>
+    <h2 class="panel-title" id="faction-modal-title">Choose a faction</h2>
+    <p class="muted" id="faction-modal-hint">The faction decides your hero and troops. You can change the faction and hero later.</p>
     <div class="faction-tabs" id="faction-tabs"></div>
     <div id="faction-body"></div>
-    <div class="row gap"><button type="button" class="link hidden" id="faction-close">Закрыть</button></div>
+    <div class="row gap"><button type="button" class="link hidden" id="faction-close">Close</button></div>
     <div class="error" id="faction-error"></div>
   </div>
 </div>

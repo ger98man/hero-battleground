@@ -8,7 +8,7 @@ function setMode(next) {
   $("hero-field").classList.toggle("hidden", mode === "login");
   $("heroName").required = mode === "register";
   $("password").autocomplete = mode === "login" ? "current-password" : "new-password";
-  $("submit").textContent = mode === "login" ? "Войти" : "Создать героя";
+  $("submit").textContent = mode === "login" ? "Log in" : "Create hero";
   $("error").textContent = "";
 }
 $("tab-login").onclick = () => setMode("login");
@@ -28,9 +28,9 @@ $("form").onsubmit = async (e) => {
     });
     if (res.ok) return location.assign("/hero");
     const data = await res.json().catch(() => ({}));
-    $("error").textContent = data.error || "Ошибка";
+    $("error").textContent = data.error || "Error";
   } catch {
-    $("error").textContent = "Сервер недоступен";
+    $("error").textContent = "Server unavailable";
   } finally {
     $("submit").disabled = false;
   }

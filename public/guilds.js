@@ -7,7 +7,7 @@
     const res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
     if (res.status === 401) location.assign("/login");
     const out = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(out.error || "Ошибка");
+    if (!res.ok) throw new Error(out.error || "Error");
     return out;
   }
 
@@ -16,23 +16,23 @@
     const live = def.status === "live";
     const max = p.pointsToNext == null;
     const bar = `<div class="xp"><div style="width:${max ? 100 : Math.min(100, (p.points / p.pointsToNext) * 100)}%"></div></div>
-      <div class="muted">${max ? "Максимальный уровень" : `${p.points} / ${p.pointsToNext} очков до ${p.level + 1} уровня`}</div>`;
+      <div class="muted">${max ? "Max level" : `${p.points} / ${p.pointsToNext} points to level ${p.level + 1}`}</div>`;
     const picked = p.picks.length
-      ? `<div class="muted">Выбрано: ${Object.entries(p.picks.reduce((acc, k) => ((acc[k] = (acc[k] ?? 0) + 1), acc), {}))
+      ? `<div class="muted">Picked: ${Object.entries(p.picks.reduce((acc, k) => ((acc[k] = (acc[k] ?? 0) + 1), acc), {}))
           .map(([k, n]) => `${esc(data.statNames[k])} +${n * data.rules.statPerLevel}`).join(", ")}</div>`
       : "";
     const pick = p.pendingPicks
-      ? `<div><b>Выберите характеристику за уровень (${p.pendingPicks}):</b></div><div class="guild-picks">${def.statChoice
+      ? `<div><b>Pick a stat for each level (${p.pendingPicks}):</b></div><div class="guild-picks">${def.statChoice
           .map((k) => `<button type="button" class="btn-secondary" data-guild="${def.id}" data-stat="${k}">${esc(data.statNames[k])} +${data.rules.statPerLevel}</button>`).join("")}</div>`
       : "";
     return `<div class="guild-card ${live ? "" : "planned"}">
       <h3><span class="guild-icon">${def.icon}</span>${esc(def.name)}</h3>
       <div class="guild-kind">${esc(def.kind)}</div>
-      <div class="status">${live ? "✅ В игре" : "📝 В планах"} · Уровень ${p.level} / ${data.rules.maxLevel}</div>
+      <div class="status">${live ? "✅ In game" : "📝 Planned"} · Level ${p.level} / ${data.rules.maxLevel}</div>
       ${live ? bar : ""}
       <div>${esc(def.description)}</div>
-      <div><b>Очки за:</b> ${esc(def.activity)}</div>
-      <div><b>Даёт:</b> ${esc(def.reward)}</div>
+      <div><b>Points for:</b> ${esc(def.activity)}</div>
+      <div><b>Gives:</b> ${esc(def.reward)}</div>
       ${picked}${pick}
     </div>`;
   }

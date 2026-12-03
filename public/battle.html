@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hero Battleground — бой</title>
+  <title>Hero Battleground — Battle</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
@@ -16,7 +16,7 @@
   <header class="bf-top">
     <div class="side-card" id="panel-player"></div>
     <div class="bf-center">
-      <div class="queue" id="queue" title="Очередь ходов по инициативе"></div>
+      <div class="queue" id="queue" title="Turn order by initiative"></div>
       <div class="round" id="round"></div>
     </div>
     <div class="side-card right" id="panel-bot"></div>
@@ -26,8 +26,8 @@
     <div class="board" id="board"><div class="grid-wrap" id="grid-wrap"><div class="grid" id="grid"></div><div class="fx" id="fx"></div></div></div>
     <aside class="bf-side" id="bf-side">
       <div class="side-tabs">
-        <button type="button" data-pane="log" class="active">Журнал</button>
-        <button type="button" data-pane="chat">Боевой чат</button>
+        <button type="button" data-pane="log" class="active">Log</button>
+        <button type="button" data-pane="chat">Battle chat</button>
       </div>
       <div class="side-pane log" id="log"></div>
       <div class="side-pane chat-pane hidden" id="chat-slot"></div>
@@ -42,12 +42,12 @@
       <div class="hint-row"><span class="hint" id="hint"></span><span class="error" id="error"></span></div>
     </div>
     <div class="end-col">
-      <button type="button" id="end-turn" class="btn-end-turn"><span class="hourglass">⌛</span>Конец хода</button>
+      <button type="button" id="end-turn" class="btn-end-turn"><span class="hourglass">⌛</span>End turn</button>
       <div class="end-row">
-        <button type="button" class="small-btn" id="auto" aria-pressed="false" title="ИИ ходит за вашего героя и отряды, пока не выключите">⚙ Авто бой</button>
-        <button type="button" class="small-btn" id="speed" title="Скорость анимаций боя">▶ 1×</button>
-        <button type="button" class="small-btn" id="side-toggle" title="Журнал и боевой чат">📜</button>
-        <button type="button" class="small-btn" id="surrender" title="Сдаться">🏳</button>
+        <button type="button" class="small-btn" id="auto" aria-pressed="false" title="The AI moves your hero and stacks until you turn it off">⚙ Auto battle</button>
+        <button type="button" class="small-btn" id="speed" title="Battle animation speed">▶ 1×</button>
+        <button type="button" class="small-btn" id="side-toggle" title="Log and battle chat">📜</button>
+        <button type="button" class="small-btn" id="surrender" title="Surrender">🏳</button>
       </div>
     </div>
   </footer>
@@ -58,8 +58,8 @@
     <h2 class="panel-title" id="result-title"></h2>
     <div id="result-body"></div>
     <div class="row gap">
-      <button type="button" id="again" class="btn-primary">Ещё бой</button>
-      <button type="button" class="link" id="to-hero">На главную</button>
+      <button type="button" id="again" class="btn-primary">Fight again</button>
+      <button type="button" class="link" id="to-hero">To main page</button>
     </div>
   </div>
 </div>

@@ -12,7 +12,7 @@ import {
 } from "../services/pvp.js";
 import { pool } from "../db/pool.js";
 
-/** PvP challenges ("заявки на бой"): list, create, cancel, join. */
+/** PvP challenges: list, create, cancel, join. */
 export const challengesRouter = Router();
 challengesRouter.use(requireAuth);
 
@@ -28,7 +28,7 @@ function fail(res: Response, err: unknown) {
 challengesRouter.get("/", async (req, res) => {
   const hero = await getHeroByUser(req.session.userId!);
   if (!hero) {
-    res.status(404).json({ error: "Герой не найден" });
+    res.status(404).json({ error: "Hero not found" });
     return;
   }
   res.json({

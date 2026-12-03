@@ -11,7 +11,7 @@ heroRouter.use(requireAuth);
 heroRouter.get("/", async (req, res) => {
   const hero = await getHeroByUser(req.session.userId!);
   if (!hero) {
-    res.status(404).json({ error: "Герой не найден" });
+    res.status(404).json({ error: "Hero not found" });
     return;
   }
   const { rows } = await pool.query<{ username: string }>("SELECT username FROM users WHERE id = $1", [req.session.userId]);
@@ -32,8 +32,8 @@ heroRouter.post("/build", async (req, res) => {
     const build = { ...requested, classes: hero.build.classes };
     const { rowCount } = await client.query("SELECT 1 FROM battles WHERE hero_id = $1 AND status = 'active'", [hero.id]);
     const error = rowCount
-      ? "Во время боя менять билд нельзя"
-      : hero.faction_hero ? validateBuild(build, hero.level) : "Сначала выберите фракцию и героя";
+      ? "You can't change the build during a battle"
+      : hero.faction_hero ? validateBuild(build, hero.level) : "Choose a faction and a hero first";
     if (error) {
       await client.query("ROLLBACK");
       res.status(400).json({ error });
@@ -64,7 +64,7 @@ async function updateFactionState(userId: number, update: FactionUpdate): Promis
       "SELECT 1 FROM battles WHERE (hero_id = $1 OR opponent_hero_id = $1) AND status = 'active'",
       [hero.id],
     );
-    const result = rowCount ? { error: "Во время боя менять это нельзя" } : update(hero);
+    const result = rowCount ? { error: "You can't change this during a battle" } : update(hero);
     if ("error" in result) {
       await client.query("ROLLBACK");
       return { status: 400, body: { error: result.error } };
@@ -95,8 +95,8 @@ heroRouter.post("/faction", async (req, res) => {
   const heroId = String(req.body?.hero ?? "");
   const { status, body } = await updateFactionState(req.session.userId ?? 0, (hero) => {
     const faction = getFaction(factionId);
-    if (!faction) return { error: "Нет такой фракции" };
-    if (!getFactionHero(faction, heroId)) return { error: "У этой фракции нет такого героя" };
+    if (!faction) return { error: "No such faction" };
+    if (!getFactionHero(faction, heroId)) return { error: "This faction has no such hero" };
     const army = hero.faction === faction.id ? hero.army : defaultArmy({ faction: faction.id, level: hero.level });
     return { next: { faction: faction.id, faction_hero: heroId, army } };
   });
@@ -107,7 +107,7 @@ heroRouter.post("/faction", async (req, res) => {
 heroRouter.post("/army", async (req, res) => {
   const army = parseArmy(req.body?.army);
   const { status, body } = await updateFactionState(req.session.userId ?? 0, (hero) => {
-    if (!hero.faction || !isFactionId(hero.faction)) return { error: "Сначала выберите фракцию" };
+    if (!hero.faction || !isFactionId(hero.faction)) return { error: "Choose a faction first" };
     const error = validateArmy({ army, faction: hero.faction, level: hero.level });
     if (error) return { error };
     return { next: { faction: hero.faction, faction_hero: hero.faction_hero, army } };

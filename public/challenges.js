@@ -18,7 +18,7 @@
     const res = await fetch(path, { method });
     if (res.status === 401) location.assign("/login");
     const body = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(body.error || "Ошибка");
+    if (!res.ok) throw new Error(body.error || "Error");
     return body;
   }
 
@@ -37,17 +37,17 @@
     const others = live.filter((c) => !c.mine && (!onlyMine || c.level === data.myLevel));
 
     $("pvp-rules").textContent =
-      `Вступить может любой герой того же уровня. Заявка живёт ${data.rules.challengeLifetimeMinutes} минут, ` +
-      `потом удаляется. Пока ваша заявка открыта, бой с ботом недоступен. ` +
-      `На ход в бою даётся ${data.rules.turnSeconds} секунд.`;
+      `Any hero of the same level can join. A challenge lasts ${data.rules.challengeLifetimeMinutes} minutes, ` +
+      `then it is removed. While your challenge is open, bot battles are unavailable. ` +
+      `Each turn in battle lasts ${data.rules.turnSeconds} seconds.`;
     $("create-challenge").classList.toggle("hidden", Boolean(mine));
     $("create-challenge").disabled = busy || data.inBattle;
-    $("my-level").textContent = `Ваш уровень: ${data.myLevel}`;
+    $("my-level").textContent = `Your level: ${data.myLevel}`;
 
     $("my-challenge").innerHTML = mine
-      ? `<div class="challenge mine"><div class="who"><b>Ваша заявка</b>, уровень ${mine.level}.
-           <span class="muted">Ждём соперника… осталось <span class="timer" data-exp="${mine.expiresAt}">${left(mine.expiresAt)}</span></span></div>
-           <button type="button" class="link" data-cancel="${mine.id}" ${busy ? "disabled" : ""}>Отменить</button></div>`
+      ? `<div class="challenge mine"><div class="who"><b>Your challenge</b>, level ${mine.level}.
+           <span class="muted">Waiting for an opponent… <span class="timer" data-exp="${mine.expiresAt}">${left(mine.expiresAt)}</span> left</span></div>
+           <button type="button" class="link" data-cancel="${mine.id}" ${busy ? "disabled" : ""}>Cancel</button></div>`
       : "";
 
     $("challenge-list").innerHTML = others.length
@@ -56,11 +56,11 @@
           return `<li class="challenge ${same ? "" : "other-level"}">
             <span class="icon">⚔️</span>
             <div class="who"><a href="/heroes/${encodeURIComponent(c.heroName)}">${esc(c.heroName)} [${c.level}]</a>
-              <div class="muted">${c.className ? esc(c.className) + " · " : ""}осталось <span class="timer" data-exp="${c.expiresAt}">${left(c.expiresAt)}</span></div></div>
+              <div class="muted">${c.className ? esc(c.className) + " · " : ""}<span class="timer" data-exp="${c.expiresAt}">${left(c.expiresAt)}</span> left</div></div>
             <button type="button" data-join="${c.id}" ${same && !busy && !data.inBattle ? "" : "disabled"}
-              title="${same ? "" : `Только для героев ${c.level} уровня`}">Вступить</button></li>`;
+              title="${same ? "" : `Only for level ${c.level} heroes`}">Join</button></li>`;
         }).join("")
-      : `<li class="muted">${onlyMine ? `Нет заявок ${data.myLevel} уровня. Создайте свою, и её увидят все.` : "Заявок пока нет."}</li>`;
+      : `<li class="muted">${onlyMine ? `No level ${data.myLevel} challenges. Create one and everyone will see it.` : "No challenges yet."}</li>`;
   }
 
   async function load() {

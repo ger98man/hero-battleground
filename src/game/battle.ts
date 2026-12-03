@@ -51,7 +51,7 @@ export interface Unit {
   speedBonus: number;
   dodge: number;
   parry: number;
-  /** Мастерство: lowers the enemy's parry and dodge chance. Missing in battles saved before 0.10. */
+  /** Mastery: lowers the enemy's parry and dodge chance. Missing in battles saved before 0.10. */
   mastery?: number;
   x: number;
   y: number;
@@ -319,7 +319,7 @@ function makeUnit(side: Side, f: Fighter, x: number, y: number): Unit {
 const turnLength = (u: Unit) => TURN_TIME / (1 + u.speedBonus);
 
 /**
- * Creates the battle. Higher Инициатива acts first (a tie is random).
+ * Creates the battle. Higher Initiative acts first (a tie is random).
  * If the bot goes first, call `startBattle` to play its opening turn.
  */
 export function createBattle(player: Fighter, bot: Fighter, rng: Rng = Math.random, mode: BattleMode = "bot"): BattleState {
@@ -353,15 +353,15 @@ export function createBattle(player: Fighter, bot: Fighter, rng: Rng = Math.rand
     round: 1,
     status: "active",
     log: [
-      `Бой начался: ${player.name} (${player.profile.className}) против ${bot.name} (${bot.profile.className}).`,
+      `Battle started: ${player.name} (${player.profile.className}) vs ${bot.name} (${bot.profile.className}).`,
     ],
   };
   const firstActor = pickNextActor(state);
   state.active = firstActor;
   state.turn = actorSide(state, firstActor);
   const firstName = actorName(state, firstActor);
-  log(state, hasArmies ? `Первым ходит ${firstName} (самая высокая инициатива).` : `Инициатива ${pi} против ${bi}. Первым ходит ${firstName}.`);
-  log(state, state.turn === "player" && mode !== "pvp" && firstActor === "player" ? "Раунд 1. Ваш ход." : `Раунд 1. Ход: ${firstName}.`);
+  log(state, hasArmies ? `${firstName} moves first (highest initiative).` : `Initiative ${pi} vs ${bi}. ${firstName} moves first.`);
+  log(state, state.turn === "player" && mode !== "pvp" && firstActor === "player" ? "Round 1. Your turn." : `Round 1. Turn: ${firstName}.`);
   return state;
 }
 
@@ -527,7 +527,7 @@ export function reachableCells(state: BattleState, side: Side): Map<string, Cell
   return result;
 }
 
-/** Mana the unit can spend, counting HP for Магия крови (2 HP per missing mana, never lethal). */
+/** Mana the unit can spend, counting HP for Blood Magic (2 HP per missing mana, never lethal). */
 function canPay(unit: Unit, mana: number): boolean {
   if (unit.mana >= mana) return true;
   return unit.talents.includes("blood_magic") && unit.hp > (mana - unit.mana) * 2;
@@ -535,12 +535,12 @@ function canPay(unit: Unit, mana: number): boolean {
 
 /** Why the skill cannot be used right now (ignoring target position), or null if it can. */
 export function skillBlocker(unit: Unit, skill: Skill): string | null {
-  if (!unit.skills.includes(skill.id)) return "Этого умения нет в бою";
-  if (unit.stunned > 0) return "Вы оглушены";
-  if (skill.cost === "action" && unit.actionUsed) return "Действие уже использовано";
-  if (skill.cost === "bonus" && unit.bonusUsed) return "Бонусное действие уже использовано";
-  if ((unit.cooldowns[skill.id] ?? 0) > 0) return "Умение перезаряжается";
-  if (!canPay(unit, skill.mana)) return "Не хватает маны";
+  if (!unit.skills.includes(skill.id)) return "This skill is not in the battle";
+  if (unit.stunned > 0) return "You are stunned";
+  if (skill.cost === "action" && unit.actionUsed) return "Action already used";
+  if (skill.cost === "bonus" && unit.bonusUsed) return "Bonus action already used";
+  if ((unit.cooldowns[skill.id] ?? 0) > 0) return "The skill is on cooldown";
+  if (!canPay(unit, skill.mana)) return "Not enough mana";
   return null;
 }
 
@@ -551,15 +551,15 @@ function finish(state: BattleState, events: BattleEvent[]): boolean {
   state.status = bot.hp <= 0 ? "won" : "lost";
   if (state.mode === "pvp") {
     const [winner, loser] = state.status === "won" ? [player, bot] : [bot, player];
-    log(state, `${loser.name} повержен. Победил ${winner.name}!`);
+    log(state, `${loser.name} is defeated. ${winner.name} wins!`);
   } else {
-    log(state, state.status === "won" ? `${bot.name} повержен. Победа!` : `${player.name} пал. Поражение.`);
+    log(state, state.status === "won" ? `${bot.name} is defeated. Victory!` : `${player.name} has fallen. Defeat.`);
   }
   events.push({ type: "end", status: state.status });
   return true;
 }
 
-const ARMOR_NAMES: Record<ArmorType, string> = { physical: "физическая", magic: "магическая" };
+const ARMOR_NAMES: Record<ArmorType, string> = { physical: "physical", magic: "magic" };
 
 /** Damage goes into armor of its type first, then HP. Returns total absorbed + HP damage. */
 function dealDamage(state: BattleState, target: Unit, raw: number, damageType: DamageType, source: string, events: BattleEvent[]): number {
@@ -571,13 +571,13 @@ function dealDamage(state: BattleState, target: Unit, raw: number, damageType: D
   if (toHp >= target.hp && target.talents.includes("last_stand") && !target.lastStandUsed) {
     target.lastStandUsed = true;
     toHp = target.hp - 1;
-    log(state, `${target.name}: «Последний рубеж» — остаётся 1 здоровья.`);
+    log(state, `${target.name}: "Last Stand" leaves 1 health.`);
   }
   target.hp = Math.max(0, target.hp - toHp);
   events.push({ type: "damage", side: target.side, amount: toHp, armor: toArmor, damageType, source });
-  const parts = [toArmor ? `${toArmor} по броне (${ARMOR_NAMES[damageType]})` : "", toHp ? `${toHp} по здоровью` : ""].filter(Boolean);
-  log(state, `${target.name} получает урон: ${parts.join(", ") || "0"} — ${source}.`);
-  if (toArmor && armor.current === 0) log(state, `${target.name}: ${ARMOR_NAMES[damageType]} броня пробита.`);
+  const parts = [toArmor ? `${toArmor} to armor (${ARMOR_NAMES[damageType]})` : "", toHp ? `${toHp} to health` : ""].filter(Boolean);
+  log(state, `${target.name} takes damage: ${parts.join(", ") || "0"} (${source}).`);
+  if (toArmor && armor.current === 0) log(state, `${target.name}: ${ARMOR_NAMES[damageType]} armor is broken.`);
   return amount;
 }
 
@@ -587,7 +587,7 @@ function restoreArmor(state: BattleState, unit: Unit, type: ArmorType, amount: n
   if (add <= 0) return;
   a.current += add;
   events.push({ type: "armor", side: unit.side, armor: type, amount: add });
-  log(state, `${unit.name} восстанавливает ${add} брони (${ARMOR_NAMES[type]}).`);
+  log(state, `${unit.name} restores ${add} armor (${ARMOR_NAMES[type]}).`);
 }
 
 function payMana(state: BattleState, unit: Unit, mana: number) {
@@ -598,24 +598,24 @@ function payMana(state: BattleState, unit: Unit, mana: number) {
   const hpCost = (mana - unit.mana) * 2;
   unit.mana = 0;
   unit.hp -= hpCost;
-  log(state, `${unit.name}: «Магия крови» — ${hpCost} здоровья вместо маны.`);
+  log(state, `${unit.name}: "Blood Magic", ${hpCost} health instead of mana.`);
 }
 
 /** Damage effects of a skill against `target` (used by skills and reactions). */
 function resolveEffects(state: BattleState, caster: Unit, target: Unit, skill: Skill, rng: Rng, events: BattleEvent[]) {
   const enemy = state.units[other(caster.side)];
-  // Dodge / parry: only physical attacks; parry only in melee. The attacker's Мастерство lowers both.
+  // Dodge / parry: only physical attacks; parry only in melee. The attacker's Mastery lowers both.
   const firstDamage = skill.effects.find((e) => e.type === "damage");
   if (skill.target === "enemy" && firstDamage?.type === "damage" && firstDamage.damageType === "physical") {
     const mastery = caster.mastery ?? 0;
     if (rng() < effectiveDefense(enemy.dodge, mastery)) {
       events.push({ type: "miss", side: enemy.side, reason: "dodge" });
-      log(state, `${enemy.name} уклоняется от «${skill.name}».`);
+      log(state, `${enemy.name} dodges "${skill.name}".`);
       return;
     }
     if (distance(caster.x, caster.y, enemy.x, enemy.y) <= 1 && rng() < effectiveDefense(enemy.parry, mastery)) {
       events.push({ type: "miss", side: enemy.side, reason: "parry" });
-      log(state, `${enemy.name} парирует «${skill.name}».`);
+      log(state, `${enemy.name} parries "${skill.name}".`);
       return;
     }
   }
@@ -632,7 +632,7 @@ function resolveEffects(state: BattleState, caster: Unit, target: Unit, skill: S
           const dealt = dealDamage(state, target, raw, effect.damageType, skill.name, events);
           if (effect.damageType === "physical" && target !== caster) {
             if (caster.mods.armorOnHit) restoreArmor(state, caster, "physical", dealt * caster.mods.armorOnHit, events);
-            if (caster.mods.magicOnPhysicalHit) dealDamage(state, target, dealt * caster.mods.magicOnPhysicalHit, "magic", "Зачарование", events);
+            if (caster.mods.magicOnPhysicalHit) dealDamage(state, target, dealt * caster.mods.magicOnPhysicalHit, "magic", "Enchantment", events);
           }
           if (finish(state, events)) return;
         }
@@ -642,7 +642,7 @@ function resolveEffects(state: BattleState, caster: Unit, target: Unit, skill: S
         const amount = Math.min(target.maxHp - target.hp, Math.round(effect.power * caster.stats[effect.stat] * (1 + caster.mods.healing)));
         target.hp += amount;
         events.push({ type: "heal", side: target.side, amount });
-        log(state, `${target.name} восстанавливает ${amount} здоровья.`);
+        log(state, `${target.name} restores ${amount} health.`);
         break;
       }
       case "armor": {
@@ -654,18 +654,18 @@ function resolveEffects(state: BattleState, caster: Unit, target: Unit, skill: S
         const perTick = Math.max(1, Math.round(effect.power * DAMAGE_SCALE * caster.stats[effect.stat]));
         target.dots = target.dots.filter((d) => d.name !== effect.name);
         target.dots.push({ name: effect.name, perTick, damageType: effect.damageType, turns: effect.turns });
-        log(state, `${target.name}: «${effect.name}» на ${effect.turns} хода.`);
+        log(state, `${target.name}: "${effect.name}" for ${effect.turns} turns.`);
         break;
       }
       case "stun": {
         if (target.armor[effect.gate].current > 0) {
-          log(state, `${target.name}: ${ARMOR_NAMES[effect.gate]} броня защищает от эффекта «${effect.name}».`);
+          log(state, `${target.name}: ${ARMOR_NAMES[effect.gate]} armor protects from "${effect.name}".`);
         } else if (target.stunImmune > 0) {
-          log(state, `${target.name} ещё устойчив к контролю.`);
+          log(state, `${target.name} is still immune to control.`);
         } else {
           target.stunned = Math.max(target.stunned, effect.turns);
           events.push({ type: "stun", side: target.side });
-          log(state, `${target.name}: «${effect.name}» на ${effect.turns} ход.`);
+          log(state, `${target.name}: "${effect.name}" for ${effect.turns} ${effect.turns === 1 ? "turn" : "turns"}.`);
         }
         break;
       }
@@ -679,7 +679,7 @@ function applySkill(state: BattleState, caster: Unit, skill: Skill, rng: Rng, ev
   const target = skill.target === "self" ? caster : enemy;
   const cell: Cell = stackTarget ? [stackTarget.x, stackTarget.y] : [target.x, target.y];
   events.push({ type: "skill", side: caster.side, skillId: skill.id, target: cell });
-  log(state, `${caster.name} применяет «${skill.name}»${stackTarget ? ` по отряду «${stackTarget.name}»` : ""}.`);
+  log(state, `${caster.name} uses "${skill.name}"${stackTarget ? ` on stack "${stackTarget.name}"` : ""}.`);
   payMana(state, caster, skill.mana);
   if (skill.cooldown > 0) caster.cooldowns[skill.id] = skill.cooldown;
   if (skill.cost === "action") caster.actionUsed = true;
@@ -712,7 +712,7 @@ function damageStack(state: BattleState, st: Stack, raw: number, source: string,
   st.hpTop = total <= 0 ? 0 : total - (st.count - 1) * st.hpPer;
   const killed = before - st.count;
   events.push({ type: "stack-damage", side: st.side, id: st.id, amount, killed });
-  log(state, `«${st.name}» получает ${amount} урона (${source})${killed ? `, погибло: ${killed}` : ""}${st.count ? "" : ". Отряд уничтожен"}.`);
+  log(state, `"${st.name}" takes ${amount} damage (${source})${killed ? `, killed: ${killed}` : ""}${st.count ? "" : ". The stack is destroyed"}.`);
 }
 
 /** Damage of one stack strike: count × random damage, scaled by attack against defense. */
@@ -732,15 +732,15 @@ function strike(state: BattleState, attacker: Stack, target: StrikeTarget, rng: 
     return;
   }
   const hero = state.units[target.hero];
-  // The hero dodges stack attacks with Ловкость and parries melee ones with Сила (stacks have no Мастерство).
+  // The hero dodges stack attacks with Dexterity and parries melee ones with Strength (stacks have no Mastery).
   if (rng() < hero.dodge) {
     events.push({ type: "miss", side: hero.side, reason: "dodge" });
-    log(state, `${hero.name} уклоняется от атаки «${attacker.name}».`);
+    log(state, `${hero.name} dodges the attack of "${attacker.name}".`);
     return;
   }
   if (!attacker.ranged && distance(attacker.x, attacker.y, hero.x, hero.y) <= 1 && rng() < hero.parry) {
     events.push({ type: "miss", side: hero.side, reason: "parry" });
-    log(state, `${hero.name} парирует атаку «${attacker.name}».`);
+    log(state, `${hero.name} parries the attack of "${attacker.name}".`);
     return;
   }
   dealDamage(state, hero, stackStrike(attacker, 0, rng) * STACK_VS_HERO, "physical", label, events);
@@ -751,12 +751,12 @@ function strike(state: BattleState, attacker: Stack, target: StrikeTarget, rng: 
 function counterAttack(state: BattleState, defender: Stack, attacker: StrikeTarget, rng: Rng, events: BattleEvent[]) {
   if (state.status !== "active" || defender.count <= 0 || defender.retaliated) return;
   defender.retaliated = true;
-  events.push({ type: "reaction", side: defender.side, name: "Ответный удар", id: defender.id });
-  log(state, `«${defender.name}» наносит ответный удар.`);
-  strike(state, defender, attacker, rng, events, `ответный удар «${defender.name}»`);
+  events.push({ type: "reaction", side: defender.side, name: "Counterattack", id: defender.id });
+  log(state, `"${defender.name}" strikes back.`);
+  strike(state, defender, attacker, rng, events, `counterattack of "${defender.name}"`);
 }
 
-/** Оппортунист: an enemy leaving an adjacent cell takes a basic attack (reaction). */
+/** Opportunist: an enemy leaving an adjacent cell takes a basic attack (reaction). */
 function opportunityAttack(state: BattleState, mover: Unit, path: Cell[], from: Cell, rng: Rng, events: BattleEvent[]) {
   const reactor = state.units[other(mover.side)];
   if (!reactor.talents.includes("opportunist") || reactor.reactionUsed || reactor.stunned > 0) return;
@@ -767,8 +767,8 @@ function opportunityAttack(state: BattleState, mover: Unit, path: Cell[], from: 
     if (wasAdjacent && !isAdjacent) {
       reactor.reactionUsed = true;
       const basicSkill = unitSkill(reactor.skills[0]);
-      events.push({ type: "reaction", side: reactor.side, name: "Оппортунист" });
-      log(state, `${reactor.name}: реакция «Оппортунист» — атака по уходящему ${mover.name}.`);
+      events.push({ type: "reaction", side: reactor.side, name: "Opportunist" });
+      log(state, `${reactor.name}: "Opportunist" reaction, attacks the retreating ${mover.name}.`);
       resolveEffects(state, reactor, mover, basicSkill, rng, events);
       return;
     }
@@ -778,9 +778,9 @@ function opportunityAttack(state: BattleState, mover: Unit, path: Cell[], from: 
 
 function doMove(state: BattleState, side: Side, x: number, y: number, rng: Rng, events: BattleEvent[]) {
   const u = state.units[side];
-  if (u.stunned > 0) throw new BattleError("Вы оглушены");
+  if (u.stunned > 0) throw new BattleError("You are stunned");
   const path = reachableCells(state, side).get(`${x},${y}`);
-  if (!path) throw new BattleError("Туда нельзя пройти");
+  if (!path) throw new BattleError("You can't move there");
   const from: Cell = [u.x, u.y];
   u.x = x;
   u.y = y;
@@ -792,16 +792,16 @@ function doMove(state: BattleState, side: Side, x: number, y: number, rng: Rng, 
 function doSkill(state: BattleState, side: Side, skillId: string, x: number, y: number, rng: Rng, events: BattleEvent[]) {
   const u = state.units[side];
   const skill = skillById(skillId);
-  if (!skill) throw new BattleError("Нет такого умения");
+  if (!skill) throw new BattleError("No such skill");
   const blocker = skillBlocker(u, skill);
   if (blocker) throw new BattleError(blocker);
   if (skill.target === "enemy") {
     const body = bodyAt(state, x, y);
     const stackTarget = body && "stack" in body && body.stack.side !== side ? body.stack : undefined;
     const isEnemyHero = Boolean(body && "hero" in body && body.hero !== side);
-    if (!stackTarget && !isEnemyHero) throw new BattleError("Выберите противника как цель");
-    if (distance(u.x, u.y, x, y) > skill.range) throw new BattleError("Цель слишком далеко");
-    if (!hasLineOfSight(state, u.x, u.y, x, y)) throw new BattleError("Цель закрыта препятствием");
+    if (!stackTarget && !isEnemyHero) throw new BattleError("Choose an enemy as the target");
+    if (distance(u.x, u.y, x, y) > skill.range) throw new BattleError("The target is too far");
+    if (!hasLineOfSight(state, u.x, u.y, x, y)) throw new BattleError("The target is blocked by an obstacle");
     if (stackTarget) return applySkill(state, u, skill, rng, events, stackTarget);
   }
   applySkill(state, u, skill, rng, events);
@@ -817,8 +817,8 @@ function startTurn(state: BattleState, side: Side, events: BattleEvent[]): boole
   const newRound = round !== state.round;
   state.round = round;
   events.push({ type: "turn", side, round });
-  const roundText = newRound ? `Раунд ${round}. ` : "";
-  log(state, side === "player" && state.mode !== "pvp" ? `${roundText}Ваш ход.` : `${roundText}Ход: ${u.name}.`);
+  const roundText = newRound ? `Round ${round}. ` : "";
+  log(state, side === "player" && state.mode !== "pvp" ? `${roundText}Your turn.` : `${roundText}Turn: ${u.name}.`);
 
   u.movesLeft = u.moveRange;
   u.actionUsed = false;
@@ -842,7 +842,7 @@ function startTurn(state: BattleState, side: Side, events: BattleEvent[]): boole
     u.movesLeft = 0;
     u.actionUsed = true;
     u.bonusUsed = true;
-    log(state, `${u.name} пропускает ход.`);
+    log(state, `${u.name} skips the turn.`);
     return false;
   }
   return true;
@@ -856,7 +856,7 @@ function startStackTurn(state: BattleState, st: Stack, events: BattleEvent[]): b
   const newRound = round !== state.round;
   state.round = round;
   events.push({ type: "turn", side: st.side, round, actor: st.id });
-  log(state, `${newRound ? `Раунд ${round}. ` : ""}Ход отряда «${st.name}» (${st.count}).`);
+  log(state, `${newRound ? `Round ${round}. ` : ""}Turn of stack "${st.name}" (${st.count}).`);
   st.moved = false;
   st.attacked = false;
   st.retaliated = false;
@@ -930,7 +930,7 @@ export function stackTargets(state: BattleState, st: Stack): Cell[] {
 
 function doStackMove(state: BattleState, st: Stack, x: number, y: number, events: BattleEvent[]) {
   const path = stackReachable(state, st).get(`${x},${y}`);
-  if (!path) throw new BattleError("Отряд не может туда пройти");
+  if (!path) throw new BattleError("The stack can't move there");
   st.x = x;
   st.y = y;
   st.moved = true;
@@ -938,17 +938,17 @@ function doStackMove(state: BattleState, st: Stack, x: number, y: number, events
 }
 
 function doStackAttack(state: BattleState, st: Stack, x: number, y: number, rng: Rng, events: BattleEvent[]) {
-  if (st.attacked) throw new BattleError("Отряд уже атаковал в этот ход");
+  if (st.attacked) throw new BattleError("The stack has already attacked this turn");
   const target = enemyAt(state, st.side, x, y);
-  if (!target) throw new BattleError("Выберите вражеский отряд или героя");
+  if (!target) throw new BattleError("Choose an enemy stack or hero");
   if (!stackTargets(state, st).some(([tx, ty]) => tx === x && ty === y)) {
-    throw new BattleError(st.ranged ? "Цель закрыта препятствием" : "Цель должна стоять рядом");
+    throw new BattleError(st.ranged ? "The target is blocked by an obstacle" : "The target must be adjacent");
   }
   st.attacked = true;
   const melee = distance(st.x, st.y, x, y) <= 1;
   events.push({ type: "stack-attack", side: st.side, id: st.id, target: [x, y], ranged: !melee });
-  const label = `«${st.name}» (${st.count})`;
-  log(state, `${label} ${melee ? "атакует" : "стреляет"}.`);
+  const label = `"${st.name}" (${st.count})`;
+  log(state, `${label} ${melee ? "attacks" : "shoots"}.`);
   // Shooters strike at half power in melee.
   strike(state, melee && st.ranged ? { ...st, count: st.count / 2 } : st, target, rng, events, label);
   if (melee && "stack" in target) counterAttack(state, target.stack, { stack: st }, rng, events);
@@ -979,7 +979,7 @@ function applyStackAction(state: BattleState, st: Stack, action: BattleAction, r
     case "end_turn":
       return;
     default:
-      throw new BattleError("Сейчас ходит отряд: двигайте его или атакуйте");
+      throw new BattleError("A stack is moving now: move it or attack");
   }
 }
 
@@ -993,7 +993,7 @@ function applyHeroAction(state: BattleState, side: Side, action: BattleAction, r
     case "end_turn":
       return;
     default:
-      throw new BattleError("Неизвестное действие");
+      throw new BattleError("Unknown action");
   }
 }
 
@@ -1014,15 +1014,15 @@ export type BotTurn = (state: BattleState, act: (action: BattleAction) => void, 
  * (bot turns via `botTurn`) until the player can act again. Mutates `state`.
  */
 export function applyPlayerAction(state: BattleState, action: BattleAction, botTurn: BotTurn, rng: Rng = Math.random): BattleEvent[] {
-  if (state.status !== "active") throw new BattleError("Бой уже закончен");
+  if (state.status !== "active") throw new BattleError("The battle is already over");
   const events: BattleEvent[] = [];
   if (action.type === "surrender") {
     state.units.player.hp = 0;
-    log(state, `${state.units.player.name} сдаётся.`);
+    log(state, `${state.units.player.name} surrenders.`);
     finish(state, events);
     return events;
   }
-  if (state.turn !== "player") throw new BattleError("Сейчас не ваш ход");
+  if (state.turn !== "player") throw new BattleError("It's not your turn");
 
   let id = activeActor(state);
   if (action.type === "auto") autoPlay(state, "player", botTurn, rng, events);
@@ -1087,15 +1087,15 @@ function advance(state: BattleState, botTurn: BotTurn, rng: Rng, events: BattleE
  * timeline moves on to the next side that can act. Mutates `state`, returns what happened.
  */
 export function applySideAction(state: BattleState, side: Side, action: BattleAction, rng: Rng = Math.random, heroAi: BotTurn = () => {}): BattleEvent[] {
-  if (state.status !== "active") throw new BattleError("Бой уже закончен");
+  if (state.status !== "active") throw new BattleError("The battle is already over");
   const events: BattleEvent[] = [];
   if (action.type === "surrender") {
     state.units[side].hp = 0;
-    log(state, `${state.units[side].name} сдаётся.`);
+    log(state, `${state.units[side].name} surrenders.`);
     finish(state, events);
     return events;
   }
-  if (state.turn !== side) throw new BattleError("Сейчас не ваш ход");
+  if (state.turn !== side) throw new BattleError("It's not your turn");
   let id = activeActor(state);
   if (action.type === "auto") autoPlay(state, side, heroAi, rng, events);
   else id = takeAction(state, side, action, rng, events);
@@ -1111,7 +1111,7 @@ export function timeoutTurn(state: BattleState): BattleEvent[] {
   if (state.status !== "active") return [];
   const events: BattleEvent[] = [];
   const id = activeActor(state);
-  log(state, `${actorName(state, id)}: время хода вышло.`);
+  log(state, `${actorName(state, id)}: turn time is up.`);
   endTurn(state, id);
   advancePvp(state, events);
   return events;

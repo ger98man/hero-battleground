@@ -59,29 +59,29 @@ export function parseBuild(raw: unknown): HeroBuild {
 /** Returns an error message, or null if the build is legal for this level. */
 export function validateBuild(build: HeroBuild, level: number): string | null {
   const { classes, talents } = build;
-  if (classes.length === 0) return "Выберите класс";
-  if (classes.length > classSlots(level)) return `На ${level} уровне можно иметь классов: ${classSlots(level)}`;
+  if (classes.length === 0) return "Choose a class";
+  if (classes.length > classSlots(level)) return `Classes allowed at level ${level}: ${classSlots(level)}`;
   const seen = new Set<string>();
   let ranks = 0;
   for (const c of classes) {
     const def = getClass(c.id);
-    if (!def) return "Неизвестный класс";
-    if (!def.playable) return `Класс «${def.name}» пока недоступен`;
-    if (seen.has(c.id)) return "Класс выбран дважды";
+    if (!def) return "Unknown class";
+    if (!def.playable) return `Class "${def.name}" is not available yet`;
+    if (seen.has(c.id)) return "Class chosen twice";
     seen.add(c.id);
-    if (!Number.isInteger(c.rank) || c.rank < 1 || c.rank > MAX_CLASS_RANK) return `Ранг класса: от 1 до ${MAX_CLASS_RANK}`;
-    if (!def.specs.some((s) => s.id === c.spec)) return `Выберите специализацию для класса «${def.name}»`;
+    if (!Number.isInteger(c.rank) || c.rank < 1 || c.rank > MAX_CLASS_RANK) return `Class rank: 1 to ${MAX_CLASS_RANK}`;
+    if (!def.specs.some((s) => s.id === c.spec)) return `Choose a specialization for class "${def.name}"`;
     ranks += c.rank;
   }
-  if (ranks > classPoints(level)) return `Очков классов: ${classPoints(level)}, распределено: ${ranks}`;
-  if (talents.length > talentSlots(level)) return `Талантов на ${level} уровне: ${talentSlots(level)}`;
+  if (ranks > classPoints(level)) return `Class points: ${classPoints(level)}, spent: ${ranks}`;
+  if (talents.length > talentSlots(level)) return `Talents at level ${level}: ${talentSlots(level)}`;
   const groups = new Set<string>();
   for (const id of talents) {
     const t = getTalent(id);
-    if (!t) return "Неизвестный талант";
-    if (talents.indexOf(id) !== talents.lastIndexOf(id)) return "Талант выбран дважды";
+    if (!t) return "Unknown talent";
+    if (talents.indexOf(id) !== talents.lastIndexOf(id)) return "Talent chosen twice";
     if (t.group) {
-      if (groups.has(t.group)) return `«${t.name}» нельзя взять вместе с похожим талантом`;
+      if (groups.has(t.group)) return `"${t.name}" can't be taken together with a similar talent`;
       groups.add(t.group);
     }
   }
@@ -96,7 +96,7 @@ export function rankedClasses(build: HeroBuild): BuildClass[] {
 /** Overall class name: the class itself, or the hybrid of the two highest-ranked classes. */
 export function overallClass(build: HeroBuild): { name: string; hybrid: boolean; classIds: string[] } {
   const ranked = rankedClasses(build);
-  if (ranked.length === 0) return { name: "Без класса", hybrid: false, classIds: [] };
+  if (ranked.length === 0) return { name: "No class", hybrid: false, classIds: [] };
   if (ranked.length === 1) return { name: getClass(ranked[0].id)?.name ?? ranked[0].id, hybrid: false, classIds: [ranked[0].id] };
   return { name: getHybrid(ranked[0].id, ranked[1].id).name, hybrid: true, classIds: [ranked[0].id, ranked[1].id] };
 }
@@ -109,7 +109,7 @@ export function heroStats(level: number, build: HeroBuild, bonus: Partial<Stats>
     dexterity: base,
     intellect: base,
     mastery: 0,
-    // Hero level: +1 Здоровье every level, +1 Инициатива every 2nd level.
+    // Hero level: +1 Health every level, +1 Initiative every 2nd level.
     initiative: base + Math.floor((level - 1) / STAT_RULES.initiativeLevels),
     health: base + (level - 1),
     craft: 0,
@@ -127,23 +127,23 @@ export function heroStats(level: number, build: HeroBuild, bonus: Partial<Stats>
 export function statSources(level: number, build: HeroBuild, guildBonus: Partial<Stats> = {}): Record<StatKey, [string, number][]> {
   const base = STAT_RULES.base;
   const out: Record<StatKey, [string, number][]> = {
-    strength: [["Основа", base]],
-    dexterity: [["Основа", base]],
-    intellect: [["Основа", base]],
+    strength: [["Base", base]],
+    dexterity: [["Base", base]],
+    intellect: [["Base", base]],
     mastery: [],
-    initiative: [["Основа", base]],
-    health: [["Основа", base]],
+    initiative: [["Base", base]],
+    health: [["Base", base]],
     craft: [],
   };
   const lvlInit = Math.floor((level - 1) / STAT_RULES.initiativeLevels);
-  if (lvlInit) out.initiative.push([`Уровень ${level}`, lvlInit]);
-  if (level > 1) out.health.push([`Уровень ${level}`, level - 1]);
+  if (lvlInit) out.initiative.push([`Level ${level}`, lvlInit]);
+  if (level > 1) out.health.push([`Level ${level}`, level - 1]);
   for (const c of build.classes) {
     const def = getClass(c.id);
     if (!def) continue;
-    for (const [k, v] of Object.entries(def.perRank) as [StatKey, number][]) if (v) out[k].push([`${def.name}, ранг ${c.rank}`, v * c.rank]);
+    for (const [k, v] of Object.entries(def.perRank) as [StatKey, number][]) if (v) out[k].push([`${def.name}, rank ${c.rank}`, v * c.rank]);
   }
-  for (const [k, v] of Object.entries(guildBonus) as [StatKey, number][]) if (v && out[k]) out[k].push(["Гильдии", v]);
+  for (const [k, v] of Object.entries(guildBonus) as [StatKey, number][]) if (v && out[k]) out[k].push(["Guilds", v]);
   return out;
 }
 
@@ -182,19 +182,19 @@ export function relicFor(build: HeroBuild): { view: RelicView; mods: Partial<Pas
   const top = overallClass(build);
   const key = top.classIds.slice().sort().join("+");
   const byClass: Record<string, [string, Partial<PassiveMods>]> = {
-    warrior: ["+10% физического урона.", { physicalDamage: 0.1 }],
-    mage: ["+10% магического урона.", { magicDamage: 0.1 }],
-    monk: ["+20% лечения.", { healing: 0.2 }],
-    "monk+warrior": ["Световая метка: 20% нанесённого физического урона восстанавливает вашу физическую броню.", { armorOnHit: 0.2 }],
-    "mage+warrior": ["Зачарование: физические удары наносят ещё 25% урона магией.", { magicOnPhysicalHit: 0.25 }],
+    warrior: ["+10% physical damage.", { physicalDamage: 0.1 }],
+    mage: ["+10% magic damage.", { magicDamage: 0.1 }],
+    monk: ["+20% healing.", { healing: 0.2 }],
+    "monk+warrior": ["Mark of Light: 20% of physical damage dealt restores your physical armor.", { armorOnHit: 0.2 }],
+    "mage+warrior": ["Enchantment: physical hits deal another 25% damage as magic.", { magicOnPhysicalHit: 0.25 }],
   };
-  const [effect, mods] = byClass[key] ?? ["+5% физического и магического урона.", { physicalDamage: 0.05, magicDamage: 0.05 }];
+  const [effect, mods] = byClass[key] ?? ["+5% physical and magic damage.", { physicalDamage: 0.05, magicDamage: 0.05 }];
   return {
     view: {
-      name: "Реликвия героя",
+      name: "Hero's Relic",
       tier: 1,
       effect: `${top.name}: ${effect}`,
-      nextTiers: ["Ступень 2 (уровень 10): активная способность — в планах", "Ступень 3 (уровень 20): усиление гибрида — в планах"],
+      nextTiers: ["Tier 2 (level 10): active ability, planned", "Tier 3 (level 20): hybrid boost, planned"],
     },
     mods,
   };
@@ -216,13 +216,13 @@ export interface CombatProfile {
   physicalArmor: number;
   magicArmor: number;
   moveRange: number;
-  /** Extra turn speed from Инициатива, capped at 15%. */
+  /** Extra turn speed from Initiative, capped at 15%. */
   speedBonus: number;
   dodge: number;
   parry: number;
-  /** Мастерство: taken off the enemy's parry and dodge chance. */
+  /** Mastery: taken off the enemy's parry and dodge chance. */
   masteryVsDefense: number;
-  /** Мастерство: extra chance of special effects. */
+  /** Mastery: extra chance of special effects. */
   procBonus: number;
   /** Damage multiplier of the hero's army units by their attribute. */
   unitDamage: Record<UnitAttribute, number>;
@@ -236,7 +236,7 @@ export interface CombatProfile {
 export function combatProfile(level: number, build: HeroBuild, bonus: Partial<Stats> = {}): CombatProfile {
   const stats = heroStats(level, build, bonus);
   const mods: PassiveMods = { physicalDamage: 0, magicDamage: 0, healing: 0, physicalArmor: 0, magicArmor: 0, armorOnHit: 0, magicOnPhysicalHit: 0 };
-  // Armor no longer comes from a stat (Стойкость is gone): base armor grows with the level.
+  // Armor no longer comes from a stat (Toughness is gone): base armor grows with the level.
   const armorBase = STAT_RULES.base + (level - 1);
   let physArmor = 3 * armorBase;
   let magArmor = 2 * armorBase + stats.intellect;

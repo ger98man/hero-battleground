@@ -1,9 +1,9 @@
 /**
  * Characteristics system v2 (design of 24.11.2026): seven stats and how they meet in combat.
  *
- * Сила — damage + parry. Ловкость — damage + dodge. Интеллект — mana (and spell damage).
- * Мастерство — beats parry and dodge, raises the chance of special effects.
- * Инициатива — turn order. Здоровье — hit points. Ремесло — crafting (economy, later).
+ * Strength: damage + parry. Dexterity: damage + dodge. Intellect: mana (and spell damage).
+ * Mastery: beats parry and dodge, raises the chance of special effects.
+ * Initiative: turn order. Health: hit points. Craft: crafting (economy, later).
  *
  * EVERY NUMBER HERE IS A PLACEHOLDER until the balance pass. Keep all coefficients in
  * STAT_RULES so balancing touches one place.
@@ -11,34 +11,34 @@
 import type { StatKey } from "./classes.js";
 
 export const STAT_RULES = {
-  /** Base value of Сила, Ловкость, Интеллект, Инициатива and Здоровье at level 1. */
+  /** Base value of Strength, Dexterity, Intellect, Initiative and Health at level 1. */
   base: 10,
-  /** Hit points: hpBase + hpPerHealth × Здоровье. */
+  /** Hit points: hpBase + hpPerHealth × Health. */
   hpBase: 40,
   hpPerHealth: 6,
-  /** Mana: manaBase + manaPerIntellect × Интеллект. */
+  /** Mana: manaBase + manaPerIntellect × Intellect. */
   manaBase: 40,
   manaPerIntellect: 4,
-  /** Parry chance per point of Сила above base. */
+  /** Parry chance per point of Strength above base. */
   parryPerStrength: 0.01,
-  /** Dodge chance per point of Ловкость above base. */
+  /** Dodge chance per point of Dexterity above base. */
   dodgePerDexterity: 0.01,
-  /** Parry and dodge never go above this (before the attacker's Мастерство). */
+  /** Parry and dodge never go above this (before the attacker's Mastery). */
   defenseCap: 0.25,
-  /** Each point of the attacker's Мастерство takes this much off the defender's parry and off dodge. */
+  /** Each point of the attacker's Mastery takes this much off the defender's parry and off dodge. */
   masteryVsDefense: 0.01,
-  /** Each point of Мастерство adds this much to the chance of special effects. */
+  /** Each point of Mastery adds this much to the chance of special effects. */
   procPerMastery: 0.01,
   /** Army units gain this much damage per point of the hero's matching stat above base. */
   unitDamagePerStat: 0.01,
-  /** Movement: moveBase cells + 1 per initiativePerMove Инициатива above base, at most moveMaxBonus. */
+  /** Movement: moveBase cells + 1 per initiativePerMove Initiative above base, at most moveMaxBonus. */
   moveBase: 4,
   initiativePerMove: 10,
   moveMaxBonus: 2,
-  /** Turn frequency: +speedPerInitiative per Инициатива above base, at most speedCap. */
+  /** Turn frequency: +speedPerInitiative per Initiative above base, at most speedCap. */
   speedPerInitiative: 0.01,
   speedCap: 0.15,
-  /** Hero level: +1 Здоровье every level, +1 Инициатива every initiativeLevels levels. */
+  /** Hero level: +1 Health every level, +1 Initiative every initiativeLevels levels. */
   initiativeLevels: 2,
 } as const;
 
@@ -46,9 +46,9 @@ export const STAT_RULES = {
 export type UnitAttribute = "strength" | "dexterity" | "intellect";
 
 export const UNIT_ATTRIBUTE_NAMES: Record<UnitAttribute, string> = {
-  strength: "Сила",
-  dexterity: "Ловкость",
-  intellect: "Интеллект",
+  strength: "Strength",
+  dexterity: "Dexterity",
+  intellect: "Intellect",
 };
 
 const over = (v: number) => Math.max(0, v - STAT_RULES.base);
@@ -61,7 +61,7 @@ export const speedBonusFor = (initiative: number) => Math.min(STAT_RULES.speedCa
 export const parryFor = (strength: number) => Math.min(STAT_RULES.defenseCap, over(strength) * STAT_RULES.parryPerStrength);
 export const dodgeFor = (dexterity: number) => Math.min(STAT_RULES.defenseCap, over(dexterity) * STAT_RULES.dodgePerDexterity);
 
-/** The defender's parry or dodge chance after the attacker's Мастерство. */
+/** The defender's parry or dodge chance after the attacker's Mastery. */
 export const effectiveDefense = (chance: number, attackerMastery: number) =>
   Math.max(0, chance - Math.max(0, attackerMastery) * STAT_RULES.masteryVsDefense);
 

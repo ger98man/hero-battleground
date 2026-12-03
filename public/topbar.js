@@ -7,14 +7,14 @@
   const page = bar.dataset.page;
   const isPublic = "public" in bar.dataset;
   const links = [
-    ["hero", "/hero", "Герой"],
-    ["army", "/army", "Армия"],
-    ["pvp", "/pvp", "Арена (PvP)"],
-    ["guilds", "/guilds", "Гильдии"],
-    ["wiki", "/wiki", "Об игре"],
+    ["hero", "/hero", "Hero"],
+    ["army", "/army", "Army"],
+    ["pvp", "/pvp", "Arena (PvP)"],
+    ["guilds", "/guilds", "Guilds"],
+    ["wiki", "/wiki", "About"],
   ];
   bar.innerHTML = `
-    <a class="brand" href="/" aria-label="Hero Battleground — в игру">
+    <a class="brand" href="/" aria-label="Hero Battleground — to the game">
       <span class="brand-crest">⚜</span>
       <span class="brand-name"><b>Hero</b><small>Battleground</small></span>
     </a>
@@ -23,7 +23,7 @@
       .join("")}</nav>
     <div class="topbar-right">
       <span id="topbar-online"></span>
-      ${isPublic ? "" : '<button type="button" class="icon-btn" id="logout" title="Выйти">⏻</button>'}
+      ${isPublic ? "" : '<button type="button" class="icon-btn" id="logout" title="Log out">⏻</button>'}
     </div>`;
   const logout = document.getElementById("logout");
   if (logout) {

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hero Battleground — вход</title>
+  <title>Hero Battleground — Log in</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
@@ -15,27 +15,27 @@
   <div class="logo">
     <span class="logo-crest">⚜</span>
     <h1><span>Hero</span><small>Battleground</small></h1>
-    <p class="tagline">Пошаговые бои героев 1×1, 2×2 и 3×3</p>
+    <p class="tagline">Turn-based hero battles: 1×1, 2×2 and 3×3</p>
   </div>
   <div class="panel">
     <div class="tabs">
-      <button type="button" id="tab-login" class="active">Вход</button>
-      <button type="button" id="tab-register">Регистрация</button>
+      <button type="button" id="tab-login" class="active">Log in</button>
+      <button type="button" id="tab-register">Sign up</button>
     </div>
     <form id="form">
-      <label for="username">Логин</label>
+      <label for="username">Username</label>
       <input id="username" name="username" autocomplete="username" required>
-      <label for="password">Пароль</label>
+      <label for="password">Password</label>
       <input id="password" name="password" type="password" autocomplete="current-password" required>
       <div id="hero-field" class="hidden">
-        <label for="heroName">Имя героя</label>
+        <label for="heroName">Hero name</label>
         <input id="heroName" name="heroName">
       </div>
-      <button type="submit" id="submit" class="btn-primary">Войти</button>
+      <button type="submit" id="submit" class="btn-primary">Log in</button>
       <div class="error" id="error"></div>
     </form>
   </div>
-  <p class="footer-links"><a href="/wiki">Об игре</a> · <a href="/wiki/changelog">Изменения</a></p>
+  <p class="footer-links"><a href="/wiki">About the game</a> · <a href="/wiki/changelog">Changelog</a></p>
 </main>
 <script src="/login.js"></script>
 <script src="/online.js"></script>

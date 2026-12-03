@@ -1,5 +1,5 @@
-# Тяжёлые исходники дизайнера храним через Git LFS (только в папке design/).
-# Готовые картинки для игры (public/img) остаются обычными файлами git.
+# Heavy designer sources are stored via Git LFS (only in the design/ folder).
+# Final game images (public/img) stay as regular git files.
 design/**/*.psd   filter=lfs diff=lfs merge=lfs -text
 design/**/*.psb   filter=lfs diff=lfs merge=lfs -text
 design/**/*.kra   filter=lfs diff=lfs merge=lfs -text

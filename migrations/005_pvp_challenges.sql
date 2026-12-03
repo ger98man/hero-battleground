@@ -9,7 +9,7 @@ ALTER TABLE battles ADD CONSTRAINT battles_pvp_opponent CHECK ((mode = 'pvp') = 
 CREATE UNIQUE INDEX battles_one_active_per_opponent ON battles (opponent_hero_id) WHERE status = 'active';
 CREATE INDEX battles_pvp_deadline_idx ON battles (turn_deadline) WHERE status = 'active' AND mode = 'pvp';
 
--- Open challenges ("заявки"): anyone of the same hero level can join; the battle starts at once.
+-- Open challenges: anyone of the same hero level can join; the battle starts at once.
 CREATE TABLE battle_challenges (
   id               BIGSERIAL PRIMARY KEY,
   hero_id          BIGINT NOT NULL REFERENCES heroes(id) ON DELETE CASCADE,

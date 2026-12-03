@@ -1,5 +1,5 @@
 /**
- * PvP 1x1: challenges ("заявки") and the shared rules for battles between two heroes.
+ * PvP 1x1: challenges and the shared rules for battles between two heroes.
  * The battle engine is the same as for bot battles (src/game/battle.ts); the creator of the
  * challenge plays the "player" side and the opponent plays the "bot" side.
  */
@@ -40,7 +40,7 @@ export class PvpError extends Error {
 export interface Rewards {
   experience: number;
   levelsGained: number;
-  /** Guild points for the battle (Арена for PvP, Союз Наёмников for bot battles). */
+  /** Guild points for the battle (Arena for PvP, Mercenary Union for bot battles). */
   guild?: { id: string; name: string; points: number; levelsGained: number };
 }
 
@@ -162,10 +162,10 @@ export async function createChallenge(userId: number): Promise<number> {
   const created = await withTransaction(async (client) => {
     // Locking the hero row serializes this with starting a bot battle and joining challenges.
     const hero = await getHeroByUser(userId, client, true);
-    if (!hero) throw new PvpError("Герой не найден", 404);
-    if (!hero.build.classes.length) throw new PvpError("Сначала выберите фракцию и героя");
-    if (await heroInBattle(client, hero.id)) throw new PvpError("Вы уже в бою", 409);
-    if (await openChallengeOf(client, hero.id)) throw new PvpError("У вас уже есть заявка", 409);
+    if (!hero) throw new PvpError("Hero not found", 404);
+    if (!hero.build.classes.length) throw new PvpError("Choose a faction and a hero first");
+    if (await heroInBattle(client, hero.id)) throw new PvpError("You are already in a battle", 409);
+    if (await openChallengeOf(client, hero.id)) throw new PvpError("You already have a challenge", 409);
     await expireOld(client);
     const { rows } = await client.query<{ id: number }>(
       `INSERT INTO battle_challenges (hero_id, level, expires_at)
@@ -175,7 +175,7 @@ export async function createChallenge(userId: number): Promise<number> {
     return { id: rows[0].id, name: hero.name, level: hero.level };
   });
   challengesChanged();
-  void postSystemMessage(`${created.name} [${created.level}] ищет соперника для PvP 1×1`);
+  void postSystemMessage(`${created.name} [${created.level}] is looking for a PvP 1×1 opponent`);
   return created.id;
 }
 
@@ -187,9 +187,9 @@ export async function cancelChallenge(userId: number, challengeId: number): Prom
       [challengeId],
     );
     const c = rows[0];
-    if (!hero || !c || c.hero_id !== hero.id) throw new PvpError("Заявка не найдена", 404);
-    if (c.status === "started") throw new PvpError("Соперник уже вступил, бой начался", 409);
-    if (c.status !== "open" || c.expired) throw new PvpError("Заявка уже закрыта", 409);
+    if (!hero || !c || c.hero_id !== hero.id) throw new PvpError("Challenge not found", 404);
+    if (c.status === "started") throw new PvpError("An opponent already joined, the battle has started", 409);
+    if (c.status !== "open" || c.expired) throw new PvpError("The challenge is already closed", 409);
     await client.query("UPDATE battle_challenges SET status = 'cancelled', closed_at = now() WHERE id = $1", [challengeId]);
   });
   challengesChanged();
@@ -203,29 +203,29 @@ export async function joinChallenge(userId: number, challengeId: number): Promis
       [challengeId],
     );
     const c = rows[0];
-    if (!c || c.status !== "open" || c.expired) throw new PvpError("Заявка уже закрыта", 409);
+    if (!c || c.status !== "open" || c.expired) throw new PvpError("The challenge is already closed", 409);
 
     const joiner = await getHeroByUser(userId, client, false);
-    if (!joiner) throw new PvpError("Герой не найден", 404);
-    if (joiner.id === c.hero_id) throw new PvpError("Нельзя вступить в свою заявку");
+    if (!joiner) throw new PvpError("Hero not found", 404);
+    if (joiner.id === c.hero_id) throw new PvpError("You can't join your own challenge");
     // Lock both heroes in id order so two joins can never deadlock.
     const [first, second] = [joiner.id, c.hero_id].sort((a, b) => a - b);
     await client.query("SELECT id FROM heroes WHERE id = ANY($1) ORDER BY id FOR UPDATE", [[first, second]]);
     // Re-read after locking: levels or builds may have changed meanwhile.
     const me = (await getHeroById(joiner.id, client))!;
     const creator = await getHeroById(c.hero_id, client);
-    if (!creator) throw new PvpError("Заявка уже закрыта", 409);
+    if (!creator) throw new PvpError("The challenge is already closed", 409);
 
     if (me.level !== c.level || creator.level !== c.level) {
-      throw new PvpError(`Вступить могут только герои ${c.level} уровня`);
+      throw new PvpError(`Only level ${c.level} heroes can join`);
     }
-    if (await heroInBattle(client, me.id)) throw new PvpError("Вы уже в бою", 409);
-    if (await heroInBattle(client, creator.id)) throw new PvpError("Создатель заявки сейчас в бою", 409);
+    if (await heroInBattle(client, me.id)) throw new PvpError("You are already in a battle", 409);
+    if (await heroInBattle(client, creator.id)) throw new PvpError("The challenge creator is in a battle now", 409);
 
     const meStats = fighterOf(me);
     const creatorStats = fighterOf(creator);
-    if (!meStats) throw new PvpError("Сначала выберите класс");
-    if (!creatorStats) throw new PvpError("У создателя заявки нет класса", 409);
+    if (!meStats) throw new PvpError("Choose a class first");
+    if (!creatorStats) throw new PvpError("The challenge creator has no class", 409);
 
     // Your own open challenge is closed when you join someone else's.
     await client.query(
@@ -306,7 +306,7 @@ export async function savePvp(client: PoolClient, row: BattleRow, newTurn: boole
 export function announcePvpResult(row: BattleRow) {
   const { player, bot } = row.state.units;
   const [winner, loser] = row.state.status === "won" ? [player, bot] : [bot, player];
-  void postSystemMessage(`${winner.name} победил ${loser.name} (PvP 1×1)`);
+  void postSystemMessage(`${winner.name} defeated ${loser.name} (PvP 1×1)`);
 }
 
 /**

@@ -115,12 +115,12 @@ async function activeBattleOf(userId: number): Promise<{ channel: string; userId
 async function postMessage(player: Player, raw: unknown, toBattle = false): Promise<string | undefined> {
   // Collapse whitespace so nobody can post walls of empty lines.
   const text = String(raw ?? "").replace(/\s+/g, " ").trim();
-  if (!text) return "Пустое сообщение";
-  if (text.length > CHAT_LIMITS.maxLength) return `Не длиннее ${CHAT_LIMITS.maxLength} символов`;
+  if (!text) return "Empty message";
+  if (text.length > CHAT_LIMITS.maxLength) return `At most ${CHAT_LIMITS.maxLength} characters`;
 
   const now = Date.now();
   const last = lastSentAt.get(player.userId) ?? 0;
-  if (now - last < CHAT_LIMITS.minIntervalMs) return "Слишком часто, подождите немного";
+  if (now - last < CHAT_LIMITS.minIntervalMs) return "Too fast, please wait a moment";
   lastSentAt.set(player.userId, now);
 
   // Refresh the level in case the hero levelled up since connecting.
@@ -133,7 +133,7 @@ async function postMessage(player: Player, raw: unknown, toBattle = false): Prom
   }
   // Battle chat: only the participants of the player's current battle see it.
   const battle = await activeBattleOf(player.userId);
-  if (!battle) return "Боевой чат доступен только во время боя";
+  if (!battle) return "Battle chat is only available during a battle";
   const message = await insertMessage(battle.channel, player.userId, text, player.heroName, player.level);
   for (const userId of battle.userIds) sendToUser(userId, { type: "battle-message", message });
   return undefined;
@@ -169,7 +169,7 @@ async function insertMessage(
 }
 
 /**
- * Posts a system line to the global chat, e.g. "Торин победил Арвен".
+ * Posts a system line to the global chat, e.g. "Thorin defeated Arwen".
  * Never throws: chat problems must not break the caller (registration, battles).
  */
 export async function postSystemMessage(text: string): Promise<void> {
@@ -263,7 +263,7 @@ async function onConnection(ws: Client, player: Player) {
       if (error) send(ws, { type: "error", error });
     } catch (err) {
       console.error("chat post failed", err);
-      send(ws, { type: "error", error: "Не удалось отправить" });
+      send(ws, { type: "error", error: "Could not send" });
     }
   });
 

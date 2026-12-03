@@ -22,7 +22,7 @@ playersRouter.get("/heroes/:name", requireAuth, async (req, res) => {
     [req.params.name],
   );
   if (!rows[0]) {
-    res.status(404).json({ error: "Герой не найден" });
+    res.status(404).json({ error: "Hero not found" });
     return;
   }
   const { build, ...hero } = rows[0];

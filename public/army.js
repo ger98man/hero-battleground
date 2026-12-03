@@ -5,17 +5,17 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   // Stat icons with names and what they mean; shown as labelled cells with a tooltip.
   const STATS = [
-    { key: "hp", icon: "❤️", name: "Здоровье", hint: "Здоровье одного существа. Отряд теряет существ, когда урон съедает их здоровье." },
-    { key: "attack", icon: "⚔️", name: "Атака", hint: "Чем выше атака над защитой цели, тем больше урон: +5% за каждое очко разницы (до ×3)." },
-    { key: "defense", icon: "🛡️", name: "Защита", hint: "Снижает урон от атак: каждое очко защиты сверх атаки врага — меньше урона." },
-    { key: "damage", icon: "💥", name: "Урон", hint: "Урон одного существа за удар. Отряд бьёт: число существ × урон." },
-    { key: "initiative", icon: "⏳", name: "Инициатива", hint: "Кто ходит раньше в очереди ходов: чем больше, тем чаще ход." },
-    { key: "speed", icon: "👣", name: "Скорость", hint: "На сколько клеток отряд двигается за ход." },
+    { key: "hp", icon: "❤️", name: "Health", hint: "Health of one creature. A stack loses creatures as damage eats through their health." },
+    { key: "attack", icon: "⚔️", name: "Attack", hint: "The more attack exceeds the target's defense, the more damage: +5% per point of difference (up to ×3)." },
+    { key: "defense", icon: "🛡️", name: "Defense", hint: "Reduces damage from attacks: each point of defense above the enemy's attack means less damage." },
+    { key: "damage", icon: "💥", name: "Damage", hint: "Damage of one creature per hit. A stack hits for: number of creatures × damage." },
+    { key: "initiative", icon: "⏳", name: "Initiative", hint: "Who moves earlier in the turn queue: the higher, the more often it moves." },
+    { key: "speed", icon: "👣", name: "Speed", hint: "How many cells the stack moves per turn." },
   ];
   const ATTRIBUTE = {
-    strength: { icon: "✊", name: "Сила" },
-    dexterity: { icon: "🪶", name: "Ловкость" },
-    intellect: { icon: "📖", name: "Интеллект" },
+    strength: { icon: "✊", name: "Strength" },
+    dexterity: { icon: "🪶", name: "Dexterity" },
+    intellect: { icon: "📖", name: "Intellect" },
   };
   const ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII"];
 
@@ -38,7 +38,7 @@
     const res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
     if (res.status === 401) location.assign("/login");
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || "Ошибка");
+    if (!res.ok) throw new Error(data.error || "Error");
     return data;
   }
 
@@ -47,7 +47,7 @@
     const n = Math.max(0, Math.floor(Number(count) || 0));
     const others = draft.filter((s) => s.unitId !== unitId);
     if (n > 0 && others.length >= rules.MAX_ARMY_STACKS) {
-      $("army-error").textContent = `Не больше ${rules.MAX_ARMY_STACKS} отрядов`;
+      $("army-error").textContent = `At most ${rules.MAX_ARMY_STACKS} stacks`;
       return render();
     }
     const order = units().map((u) => u.id);
@@ -101,7 +101,7 @@
       if (s.key === "hp") value = Math.round(u.hp * (1 + fx.value));
       else if (s.key !== "damage") value = u[s.key] + fx.value;
     }
-    const tip = `${s.name}: ${s.hint}${plus ? ` Бонус героя: ${plus}.` : ""}`;
+    const tip = `${s.name}: ${s.hint}${plus ? ` Hero bonus: ${plus}.` : ""}`;
     return `<div class="ustat ${plus ? "up" : ""}" tabindex="0" data-tip="${esc(tip)}">
       <span class="stat-icon">${s.icon}</span><span class="stat-val">${value}${plus ? `<small>${plus}</small>` : ""}</span><span class="stat-name">${s.name}</span></div>`;
   }
@@ -115,13 +115,13 @@
     const b = h.bonus;
     const fits = units().filter(boosted);
     let who;
-    if (b.enemies) who = "Действует на все отряды врага.";
-    else if (!b.tags.length) who = "Действует на всю армию.";
-    else who = `Подходят: ${fits.map((u) => `<button type="button" class="link unit-link" data-jump="${u.id}">${esc(u.name)} <small>${ROMAN[u.tier]}</small></button>`).join(", ") || "нет"}`;
+    if (b.enemies) who = "Works on all enemy stacks.";
+    else if (!b.tags.length) who = "Works on the whole army.";
+    else who = `Applies to: ${fits.map((u) => `<button type="button" class="link unit-link" data-jump="${u.id}">${esc(u.name)} <small>${ROMAN[u.tier]}</small></button>`).join(", ") || "none"}`;
     return `<div class="hero-bonus ${b.effect ? "" : "inactive"}">
-      <div class="hero-bonus-title">★ Бонус героя: <b>${esc(h.armyBonus)}</b>${b.tags.map((t) => tagChip(t)).join("")}</div>
+      <div class="hero-bonus-title">★ Hero bonus: <b>${esc(h.armyBonus)}</b>${b.tags.map((t) => tagChip(t)).join("")}</div>
       <div class="hero-bonus-who">${who}</div>
-      ${b.effect ? "" : `<div class="muted small">Этот бонус пока только показывается, в бою начнёт работать позже.</div>`}
+      ${b.effect ? "" : `<div class="muted small">This bonus is shown only for now; it will start working in battle later.</div>`}
     </div>`;
   }
 
@@ -133,50 +133,50 @@
     $("army-summary").innerHTML = `
       <div class="army-hero">${h ? `<div class="token big">${hbFigure(h, faction)}</div>` : ""}
         <div class="army-hero-text"><div class="faction-name" style="--fc:${faction.color}">${esc(faction.name)}</div>
-          <div><b>${esc(h?.name ?? "")}</b> <span class="muted">${esc(hero.name)}, ур. ${hero.level}</span></div>
+          <div><b>${esc(h?.name ?? "")}</b> <span class="muted">${esc(hero.name)}, lv. ${hero.level}</span></div>
           ${h ? bonusBox(h) : ""}</div></div>
       <div class="leadership">
-        <div class="row"><span data-tip="Сколько войск может вести герой: 60 + 30 за уровень. Каждое существо тратит лидерство своей ступени." tabindex="0">👑 Лидерство</span><b class="${over ? "over" : ""}">${used} / ${lead()}</b></div>
+        <div class="row"><span data-tip="How many troops the hero can lead: 60 + 30 per level. Each creature costs the leadership of its tier." tabindex="0">👑 Leadership</span><b class="${over ? "over" : ""}">${used} / ${lead()}</b></div>
         <div class="xp lead-bar"><div style="width:${pct}%" class="${over ? "over" : ""}"></div></div>
-        <div class="muted">Отрядов: ${draft.length} / ${rules.MAX_ARMY_STACKS} · существ: ${draft.reduce((s, x) => s + x.count, 0)}${lead() - used > 0 ? ` · свободно: ${lead() - used}` : ""}</div>
+        <div class="muted">Stacks: ${draft.length} / ${rules.MAX_ARMY_STACKS} · creatures: ${draft.reduce((s, x) => s + x.count, 0)}${lead() - used > 0 ? ` · free: ${lead() - used}` : ""}</div>
       </div>`;
 
     const slots = Array.from({ length: rules.MAX_ARMY_STACKS }, (_, i) => draft[i]);
     $("army-slots").innerHTML = slots.map((s) => {
-      if (!s) return `<div class="slot empty"><span>пусто</span></div>`;
+      if (!s) return `<div class="slot empty"><span>empty</span></div>`;
       const u = unitOf(s.unitId);
-      return `<button type="button" class="slot ${boosted(u) ? "boosted" : ""}" data-jump="${u.id}" title="${esc(u.name)}">${hbFigure(u, faction)}<span class="slot-count">${s.count}</span><span class="slot-tier">${ROMAN[u.tier]}</span>${boosted(u) ? `<span class="slot-star" title="Бонус героя">★</span>` : ""}<span class="slot-name">${esc(u.name)}</span></button>`;
+      return `<button type="button" class="slot ${boosted(u) ? "boosted" : ""}" data-jump="${u.id}" title="${esc(u.name)}">${hbFigure(u, faction)}<span class="slot-count">${s.count}</span><span class="slot-tier">${ROMAN[u.tier]}</span>${boosted(u) ? `<span class="slot-star" title="Hero bonus">★</span>` : ""}<span class="slot-name">${esc(u.name)}</span></button>`;
     }).join("");
 
-    $("roster-title").textContent = `Войска фракции «${faction.name}»`;
+    $("roster-title").textContent = `${faction.name} troops`;
     const present = [...new Set(units().flatMap((u) => u.tags))];
-    $("roster-filter").innerHTML = `<span class="muted">Показать:</span>
-      <button type="button" class="tag tag-all ${filter ? "" : "active"}" data-filter="">Все</button>
+    $("roster-filter").innerHTML = `<span class="muted">Show:</span>
+      <button type="button" class="tag tag-all ${filter ? "" : "active"}" data-filter="">All</button>
       ${present.map((t) => tagChip(t, { active: filter === t, button: true })).join("")}`;
     $("roster").innerHTML = faction.tiers.map((t) => `
       <div class="tier ${isOpen(t) ? "" : "locked"}">
-        <div class="tier-label" style="grid-row: span ${Math.ceil(t.units.length / 2)}"><span class="tier-num">${ROMAN[t.tier]}</span><small>${isOpen(t) ? "ступень" : `с ${t.unlockLevel} ур.`}</small></div>
+        <div class="tier-label" style="grid-row: span ${Math.ceil(t.units.length / 2)}"><span class="tier-num">${ROMAN[t.tier]}</span><small>${isOpen(t) ? "tier" : `from lv. ${t.unlockLevel}`}</small></div>
         ${t.units.map((u) => {
           const n = countOf(u.id);
           const dim = filter && !u.tags.includes(filter);
           const attr = ATTRIBUTE[u.attribute];
           return `<article class="unit-card ${n ? "in-army" : ""} ${boosted(u) ? "boosted" : ""} ${dim ? "dim" : ""}" id="unit-${u.id}">
-            ${boosted(u) ? `<div class="bonus-ribbon" data-tip="${esc(`Бонус вашего героя: ${heroDef().armyBonus}`)}" tabindex="0">★ ${esc(heroDef().armyBonus)}</div>` : ""}
+            ${boosted(u) ? `<div class="bonus-ribbon" data-tip="${esc(`Your hero's bonus: ${heroDef().armyBonus}`)}" tabindex="0">★ ${esc(heroDef().armyBonus)}</div>` : ""}
             <div class="unit-art"><div class="token big">${hbFigure(u, faction)}</div>
-              <div class="unit-cost" data-tip="Лидерство за одно существо" tabindex="0">👑 ${u.cost}</div></div>
+              <div class="unit-cost" data-tip="Leadership per creature" tabindex="0">👑 ${u.cost}</div></div>
             <div class="unit-body">
-              <div class="unit-name"><b>${esc(u.name)}</b>${n ? `<span class="in-army-mark">в армии: ${n}</span>` : ""}</div>
+              <div class="unit-name"><b>${esc(u.name)}</b>${n ? `<span class="in-army-mark">in army: ${n}</span>` : ""}</div>
               <div class="tags">${u.tags.map((tg) => tagChip(tg)).join("")}</div>
               <div class="unit-desc">${esc(u.description)}</div>
               ${unitStats(u)}
-              ${attr ? `<div class="unit-attr" tabindex="0" data-tip="Урон отряда растёт на 1% за каждое очко этой характеристики героя сверх 10.">Урон растёт от: ${attr.icon} ${attr.name} героя</div>` : ""}
+              ${attr ? `<div class="unit-attr" tabindex="0" data-tip="The stack's damage grows by 1% for each point of this hero stat above 10.">Damage scales with hero's ${attr.icon} ${attr.name}</div>` : ""}
               ${isOpen(t) ? `<div class="count-row">
                 <button type="button" data-step="${u.id}" data-delta="-10">−10</button>
-                <input type="number" min="0" inputmode="numeric" value="${n}" data-count="${u.id}" aria-label="Сколько: ${esc(u.name)}">
+                <input type="number" min="0" inputmode="numeric" value="${n}" data-count="${u.id}" aria-label="How many: ${esc(u.name)}">
                 <button type="button" data-step="${u.id}" data-delta="10">+10</button>
-                <button type="button" class="link" data-max="${u.id}">макс.</button>
+                <button type="button" class="link" data-max="${u.id}">max</button>
                 ${n ? `<span class="muted small">= ${n * u.cost} 👑</span>` : ""}
-              </div>` : `<div class="muted">🔒 Откроется на ${t.unlockLevel} уровне</div>`}
+              </div>` : `<div class="muted">🔒 Unlocks at level ${t.unlockLevel}</div>`}
             </div></article>`;
         }).join("")}
       </div>`).join("");

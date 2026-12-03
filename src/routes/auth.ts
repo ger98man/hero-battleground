@@ -19,15 +19,15 @@ authRouter.post("/register", async (req, res) => {
   const heroName = String(req.body?.heroName ?? "").trim();
 
   if (!USERNAME_RE.test(username)) {
-    res.status(400).json({ error: "Логин: 3–20 символов, латиница, цифры или _" });
+    res.status(400).json({ error: "Username: 3–20 characters, Latin letters, digits or _" });
     return;
   }
   if (password.length < 8 || password.length > 72) {
-    res.status(400).json({ error: "Пароль: от 8 до 72 символов" });
+    res.status(400).json({ error: "Password: 8 to 72 characters" });
     return;
   }
   if (!HERO_NAME_RE.test(heroName)) {
-    res.status(400).json({ error: "Имя героя: 3–20 символов, буквы, цифры, пробел, _ или -" });
+    res.status(400).json({ error: "Hero name: 3–20 characters, letters, digits, space, _ or -" });
     return;
   }
 
@@ -46,12 +46,12 @@ authRouter.post("/register", async (req, res) => {
     await regenerate(req);
     req.session.userId = userId;
     res.status(201).json({ ok: true });
-    void postSystemMessage(`Новый игрок: ${heroName}`);
+    void postSystemMessage(`New player: ${heroName}`);
   } catch (err: unknown) {
     await client.query("ROLLBACK").catch(() => {});
     const e = err as { code?: string; constraint?: string };
     if (e.code === "23505") {
-      const msg = e.constraint?.startsWith("heroes") ? "Имя героя уже занято" : "Логин уже занят";
+      const msg = e.constraint?.startsWith("heroes") ? "Hero name is already taken" : "Username is already taken";
       res.status(409).json({ error: msg });
       return;
     }
@@ -72,7 +72,7 @@ authRouter.post("/login", async (req, res) => {
   const user = rows[0];
   const ok = user ? await bcrypt.compare(password, user.password_hash) : false;
   if (!user || !ok) {
-    res.status(401).json({ error: "Неверный логин или пароль" });
+    res.status(401).json({ error: "Wrong username or password" });
     return;
   }
 
