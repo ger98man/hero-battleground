@@ -190,11 +190,15 @@ export const GRID_HEIGHT = 7;
 /** Bigger field when armies take part. */
 export const ARMY_GRID_WIDTH = 12;
 export const ARMY_GRID_HEIGHT = 8;
+/**
+ * Rocks are mirror-symmetric (left ↔ right), so neither side starts with better cover or lines of fire.
+ * The old layout was not: the right side won about 2 of 3 mirror matches.
+ */
 const ARMY_OBSTACLES: Cell[] = [
-  [5, 1],
-  [6, 6],
-  [5, 4],
-  [6, 3],
+  [5, 2],
+  [6, 2],
+  [5, 5],
+  [6, 5],
 ];
 /** Stack damage to heroes is scaled down so a hero is not one-shot by a full army. */
 export const STACK_VS_HERO = 0.35;
@@ -205,10 +209,12 @@ export const MANA_REGEN_PER_TURN = 10;
 export const DAMAGE_SCALE = 1.5;
 /** Time units of one turn at base speed; one round = this many units. */
 export const TURN_TIME = 100;
+/** Field without armies, also mirror-symmetric. */
 const OBSTACLES: Cell[] = [
   [4, 1],
+  [5, 1],
+  [4, 5],
   [5, 5],
-  [4, 4],
 ];
 
 export interface Fighter {

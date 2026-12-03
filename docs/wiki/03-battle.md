@@ -16,6 +16,7 @@
 - The field is 12 × 8 cells if the heroes have armies (10 × 7 without an army). You start on the left, the opponent on the right.
 - The battle screen always fits in one window, with no scrolling.
 - There are rocks on the field. You can't walk through a rock.
+- ✅ The rocks are placed **mirror-symmetrically**, so both sides get the same cover and lines of fire.
 - Distance is counted in cells; **a diagonal = 1 cell**.
 
 ## Army in battle ✅ In game

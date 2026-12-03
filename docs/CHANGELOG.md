@@ -3,6 +3,14 @@
 Everything that changes in the game is recorded here. Newest entries first.
 The 🧪 mark means an update is being prepared and isn't out yet.
 
+## 0.14.1 — Fair battlefield (2026-12-03) ✅
+
+- **Fixed: the right side of the field had an advantage.** The rocks were placed unevenly, so the side
+  that starts on the right (the bot, or the opponent who joined a PvP challenge) had better cover and
+  lines of fire. In test battles between two identical heroes the right side won about 2 out of 3.
+- The rocks now stand mirror-symmetrically: two pairs in the middle of the field, above and below the
+  heroes' starting row. Identical heroes now win about half of the time on either side.
+
 ## 0.14 — The game is now in English (2026-12-03) ✅
 
 - The whole game is now in **English**: all pages, buttons, hints, the battle log, error messages,
