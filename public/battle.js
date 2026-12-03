@@ -110,6 +110,9 @@ function renderGrid() {
   const obstacles = new Set(s.obstacles.map(([x, y]) => `${x},${y}`));
   const visible = new Set(battle.visible.map(([x, y]) => `${x},${y}`));
   const skill = selectedSkill && battle.skills.find((k) => k.id === selectedSkill);
+  // Hero turn: enemies the selected skill (or the basic attack) can hit, walking up first if needed.
+  const heroSkill = skill?.target === "enemy" ? skill : !skill ? battle.skills[0] : null;
+  const heroTargets = new Set((heroSkill && battle.skillTargets?.[heroSkill.id] || []).map(([x, y]) => `${x},${y}`));
   const bodies = new Map();
   for (const side of ["player", "bot"]) bodies.set(`${s.units[side].x},${s.units[side].y}`, { side, hero: true, id: side });
   for (const x of stacks()) bodies.set(`${x.x},${x.y}`, { side: x.side, hero: false, id: x.id, st: x });
@@ -129,7 +132,8 @@ function renderGrid() {
       if (obstacles.has(key)) cls.push("rock-cell");
       if (body) cls.push("unit", body.side, body.hero ? "hero" : "stack");
       if (body && body.id === battle.active) cls.push("acting");
-      if (mine && !st && skill?.target === "enemy" && dist(me.x, me.y, x, y) <= skill.range && visible.has(key) && !obstacles.has(key)) cls.push("in-range");
+      if (mine && !st && heroTargets.has(key)) cls.push("target");
+      else if (mine && !st && skill?.target === "enemy" && dist(me.x, me.y, x, y) <= skill.range && visible.has(key) && !obstacles.has(key)) cls.push("in-range");
       else if (mine && st && targets.has(key)) cls.push("target");
       else if (mine && !skill && reachable.has(key)) cls.push("reach");
       cells.push(`<div class="${cls.join(" ")}" data-x="${x}" data-y="${y}">${content}</div>`);
@@ -147,9 +151,9 @@ function renderBottom() {
     $("actor-card").innerHTML = `<div class="actor-figure">${figureOfStack(st)}<span class="count">${st.count}</span></div>
       <div class="actor-info"><b>${esc(st.name)}</b><div class="muted">stack's turn · ${st.ranged ? "shooter" : st.flyer ? "flyer" : "melee"}</div>
       <div class="stack-stats"><span title="Attack">⚔ ${st.attack}</span><span title="Defense">🛡 ${st.defense}</span><span title="Damage">🗡 ${st.damage[0]}–${st.damage[1]}</span><span title="Speed">👣 ${st.speed}</span><span title="Health of the top creature">❤ ${st.hpTop}/${st.hpPer}</span></div></div>`;
-    $("economy").innerHTML = `<span title="One action per turn: move or attack. Either one ends the turn.">🟢 1 action: 👣 move or ⚔ attack</span>${st.retaliated ? "" : `<span title="Strikes back at the first melee attack">↩ Counter-attack</span>`}`;
+    $("economy").innerHTML = `<span title="One action per turn: move, or attack (walking up to the target first if needed). Either one ends the turn.">🟢 1 action: 👣 move or ⚔ attack</span>${st.retaliated ? "" : `<span title="Strikes back at the first melee attack">↩ Counter-attack</span>`}`;
     $("skillbar").innerHTML = stacks().filter((x) => x.side === "player").map((x) => `<div class="army-card ${x.id === st.id ? "selected" : ""}" title="${esc(x.name)}">${figureOfStack(x)}<span class="count">${x.count}</span></div>`).join("");
-    $("hint").textContent = `Blue cells: move there. Red cells: attack${st.ranged ? " (shot)" : ""}. One action per turn: a move or an attack ends the stack's turn.`;
+    $("hint").textContent = `Blue cells: move there. Red enemies: attack${st.ranged ? " (shot)" : ", walking up first if needed"}. One action per turn: a move or an attack ends the stack's turn.`;
   } else {
     $("actor-card").innerHTML = `<div class="actor-figure">${figureOfHero("player")}</div>
       <div class="actor-info"><b>${esc(me.name)}</b><div class="muted">${esc(me.className)} · lv. ${me.level}</div>
@@ -168,8 +172,8 @@ function renderBottom() {
     const skill = selectedSkill && battle.skills.find((k) => k.id === selectedSkill);
     $("hint").textContent = !mine
       ? (s.status === "active" ? (isPvp() ? "Opponent's turn…" : "Enemy is moving…") : "")
-      : skill ? `"${skill.name}": click an enemy (hero or stack) in the red zone. Esc to cancel.`
-        : `One action per turn: move (blue cells) or use a skill 1–${battle.skills.length} on the hero or a stack.`;
+      : skill ? `"${skill.name}": click a highlighted enemy (hero or stack); the hero walks up first if needed. Esc to cancel.`
+        : `One action per turn: move (blue cells), click a red enemy for a basic attack (walking up if needed), or use a skill 1–${battle.skills.length}.`;
   }
   if (playing) $("hint").textContent = "Battle in progress… Click the field to skip the animation.";
   $("end-turn").disabled = !mine || busy || auto;
@@ -456,7 +460,7 @@ async function playEvent(s, e, next) {
 async function playEvents(from, events) {
   if (!events?.length || !speed || document.hidden) return;
   const copy = JSON.parse(JSON.stringify(from));
-  battle = { ...copy, reachable: [], targets: [], visible: [] };
+  battle = { ...copy, reachable: [], targets: [], visible: [], skillTargets: {} };
   selectedSkill = null;
   playing = true;
   skipping = false;
@@ -550,10 +554,13 @@ $("grid").onclick = (e) => {
     return;
   }
   if (selectedSkill) {
-    if (cell.classList.contains("in-range") && cell.classList.contains("unit") && !cell.classList.contains("player")) act({ type: "skill", skillId: selectedSkill, x, y });
+    // A red enemy: walk up if needed and use the skill, all in one action.
+    if (cell.classList.contains("target")) act({ type: "skill", skillId: selectedSkill, x, y });
     else { selectedSkill = null; render(); }
     return;
   }
+  // No skill chosen: clicking a red enemy makes a walk-up basic attack.
+  if (cell.classList.contains("target")) return act({ type: "skill", skillId: battle.skills[0].id, x, y });
   if (cell.classList.contains("reach")) act({ type: "move", x, y });
 };
 

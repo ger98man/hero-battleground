@@ -20,6 +20,7 @@ import {
   stackTargets,
   unitSkill,
   visibleCells,
+  heroSkillTargets,
   type BattleAction,
   type BattleEvent,
   type BattleState,
@@ -122,6 +123,8 @@ function battleView(row: BattleRow, heroId: number) {
       : stackTurn ? [...stackReachable(s, stackTurn).keys()].map((k) => k.split(",").map(Number)) : [],
     /** Cells the player can target from the current position (line of sight). */
     visible: heroTurn ? visibleCells(s, "player") : [],
+    /** Hero turn: for each enemy skill, enemy cells it can hit now (walking up first if needed). */
+    skillTargets: heroTurn ? heroSkillTargets(s, "player") : {},
     /** Stack turn: enemy cells the active stack can attack now. */
     targets: stackTurn ? stackTargets(s, stackTurn) : [],
   };

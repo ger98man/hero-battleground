@@ -162,7 +162,39 @@ test("obstacles block line of sight", () => {
   assert.equal(hasLineOfSight(state, 3, 1, 6, 4), true); // only touches the corner
   state.units.player.x = 2;
   state.units.bot.x = 6;
+  state.units.player.movesLeft = 0; // no walk-up possible
   assert.throws(() => applyPlayerAction(state, { type: "skill", skillId: "mage_basic", x: 6, y: 3 }, simpleBot), /obstacle/);
+});
+
+test("walk-up attack: a hero steps into range and uses the skill in one action", () => {
+  const rng = () => 0.99;
+  const state = createBattle(fighter("A", WARRIOR, 1, 3), fighter("B", MAGE), rng, "pvp");
+  const { player, bot } = state.units;
+  assert.equal(state.turn, "player");
+  bot.x = player.x + 3;
+  bot.y = player.y;
+  const events = applySideAction(state, "player", { type: "skill", skillId: player.skills[0], x: bot.x, y: bot.y }, rng);
+  assert.ok(events.some((e) => e.type === "move" && e.side === "player"), "walked up");
+  assert.ok(events.some((e) => e.type === "skill" && e.side === "player"), "then struck");
+  assert.equal(distance(player.x, player.y, bot.x, bot.y), 1);
+  assert.equal(state.turn, "bot", "the walk and the strike were one action");
+});
+
+test("walk-up attack: a melee stack walks next to the target and strikes in one action", () => {
+  const army = [{ unitId: "dawn_footman", count: 10 }];
+  const a = { ...fighter("A", WARRIOR, 1, 3), army };
+  const b = { ...fighter("B", WARRIOR), army };
+  const state = createBattle(a, b, () => 0.99, "pvp");
+  const mine = state.stacks!.find((st) => st.side === "player")!;
+  const foe = state.stacks!.find((st) => st.side === "bot")!;
+  state.active = mine.id;
+  state.turn = "player";
+  foe.x = mine.x + 3;
+  foe.y = mine.y;
+  const events = applySideAction(state, "player", { type: "attack", x: foe.x, y: foe.y }, () => 0.99);
+  assert.ok(events.some((e) => e.type === "stack-move" && e.id === mine.id));
+  assert.ok(events.some((e) => e.type === "stack-attack" && e.id === mine.id));
+  assert.equal(distance(mine.x, mine.y, foe.x, foe.y), 1);
 });
 
 test("battles between random builds finish", () => {

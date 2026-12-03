@@ -5,7 +5,8 @@
  *
  * - Turn order comes from an initiative timeline: every turn costs 100 / (1 + speedBonus)
  *   time units, so a faster hero sometimes gets an extra turn (speed bonus is capped at 15%).
- * - One turn = one action: move, attack or use a skill, and the turn ends. Several turns in a row
+ * - One turn = one action: move, attack or use a skill, and the turn ends. An attack on an enemy out of
+ *   reach walks up to it first (walk-up attack), and that still counts as the one action. Several turns in a row
  *   happen only when the initiative timeline gives them (a fast actor can act again before others).
  *   Reactions (counter-attacks, Opportunist) happen on the other side's turn and do not count.
  * - Two armor types (physical, magic) absorb damage of their type before HP;
@@ -795,6 +796,41 @@ function doMove(state: BattleState, side: Side, x: number, y: number, rng: Rng, 
   opportunityAttack(state, u, path, from, rng, events);
 }
 
+/**
+ * Walk-up attack: the shortest path to a cell from which the hero can use `skill` on the enemy at (x, y).
+ * [] = already in range with line of sight; null = not reachable this turn.
+ */
+export function heroApproach(state: BattleState, side: Side, skill: Skill, x: number, y: number): Cell[] | null {
+  const u = state.units[side];
+  const hits = (cx: number, cy: number) => distance(cx, cy, x, y) <= skill.range && hasLineOfSight(state, cx, cy, x, y);
+  if (hits(u.x, u.y)) return [];
+  if (u.stunned > 0) return null;
+  let best: Cell[] | null = null;
+  for (const [key, path] of reachableCells(state, side)) {
+    const [cx, cy] = key.split(",").map(Number);
+    if (hits(cx, cy) && (!best || path.length < best.length)) best = path;
+  }
+  return best;
+}
+
+/** Enemy cells (hero and stacks) of the other side. */
+function enemyCells(state: BattleState, side: Side): Cell[] {
+  const foe = state.units[other(side)];
+  return [[foe.x, foe.y], ...livingStacks(state).filter((o) => o.side !== side).map((o): Cell => [o.x, o.y])];
+}
+
+/** For each enemy skill the hero can use now: enemy cells it can hit, walking up first if needed. */
+export function heroSkillTargets(state: BattleState, side: Side): Record<string, Cell[]> {
+  const u = state.units[side];
+  const result: Record<string, Cell[]> = {};
+  for (const id of u.skills) {
+    const skill = unitSkill(id);
+    if (skill.target !== "enemy" || skillBlocker(u, skill)) continue;
+    result[id] = enemyCells(state, side).filter(([x, y]) => heroApproach(state, side, skill, x, y) !== null);
+  }
+  return result;
+}
+
 function doSkill(state: BattleState, side: Side, skillId: string, x: number, y: number, rng: Rng, events: BattleEvent[]) {
   const u = state.units[side];
   const skill = skillById(skillId);
@@ -806,8 +842,16 @@ function doSkill(state: BattleState, side: Side, skillId: string, x: number, y: 
     const stackTarget = body && "stack" in body && body.stack.side !== side ? body.stack : undefined;
     const isEnemyHero = Boolean(body && "hero" in body && body.hero !== side);
     if (!stackTarget && !isEnemyHero) throw new BattleError("Choose an enemy as the target");
-    if (distance(u.x, u.y, x, y) > skill.range) throw new BattleError("The target is too far");
-    if (!hasLineOfSight(state, u.x, u.y, x, y)) throw new BattleError("The target is blocked by an obstacle");
+    const path = heroApproach(state, side, skill, x, y);
+    if (!path) {
+      throw new BattleError(distance(u.x, u.y, x, y) > skill.range ? "The target is too far to reach this turn" : "The target is blocked by an obstacle");
+    }
+    // Walk-up attack: the walk and the skill together are the turn's one action.
+    if (path.length) {
+      const [tx, ty] = path[path.length - 1];
+      doMove(state, side, tx, ty, rng, events);
+      if (state.status !== "active" || u.hp <= 0) return;
+    }
     if (stackTarget) return applySkill(state, u, skill, rng, events, stackTarget);
   }
   applySkill(state, u, skill, rng, events);
@@ -924,14 +968,28 @@ const enemyAt = (state: BattleState, side: Side, x: number, y: number): StrikeTa
   return body.stack.side !== side ? body : null;
 };
 
-/** Enemy cells the stack can attack right now: anyone for shooters (line of sight), adjacent for melee. */
+/** Whether the stack standing on (cx, cy) can hit (x, y): anyone in sight for shooters, adjacent for melee. */
+const stackHits = (state: BattleState, st: Stack, cx: number, cy: number, x: number, y: number) =>
+  st.ranged ? hasLineOfSight(state, cx, cy, x, y) : distance(cx, cy, x, y) <= 1;
+
+/**
+ * Walk-up attack: the shortest path to a cell from which the stack can hit (x, y).
+ * [] = can hit from where it stands; null = not reachable this turn.
+ */
+export function stackApproach(state: BattleState, st: Stack, x: number, y: number): Cell[] | null {
+  if (stackHits(state, st, st.x, st.y, x, y)) return [];
+  let best: Cell[] | null = null;
+  for (const [key, path] of stackReachable(state, st)) {
+    const [cx, cy] = key.split(",").map(Number);
+    if (stackHits(state, st, cx, cy, x, y) && (!best || path.length < best.length)) best = path;
+  }
+  return best;
+}
+
+/** Enemy cells the stack can attack this turn, from where it stands or after walking up. */
 export function stackTargets(state: BattleState, st: Stack): Cell[] {
   if (st.attacked) return [];
-  const enemies: Cell[] = [
-    [state.units[other(st.side)].x, state.units[other(st.side)].y],
-    ...livingStacks(state).filter((o) => o.side !== st.side).map((o): Cell => [o.x, o.y]),
-  ];
-  return enemies.filter(([x, y]) => (st.ranged ? hasLineOfSight(state, st.x, st.y, x, y) : distance(st.x, st.y, x, y) <= 1));
+  return enemyCells(state, st.side).filter(([x, y]) => stackApproach(state, st, x, y) !== null);
 }
 
 function doStackMove(state: BattleState, st: Stack, x: number, y: number, events: BattleEvent[]) {
@@ -947,8 +1005,12 @@ function doStackAttack(state: BattleState, st: Stack, x: number, y: number, rng:
   if (st.attacked) throw new BattleError("The stack has already attacked this turn");
   const target = enemyAt(state, st.side, x, y);
   if (!target) throw new BattleError("Choose an enemy stack or hero");
-  if (!stackTargets(state, st).some(([tx, ty]) => tx === x && ty === y)) {
-    throw new BattleError(st.ranged ? "The target is blocked by an obstacle" : "The target must be adjacent");
+  const path = stackApproach(state, st, x, y);
+  if (!path) throw new BattleError(st.ranged ? "The target is blocked by an obstacle" : "The stack can't reach the target this turn");
+  // Walk-up attack: the walk and the strike together are the turn's one action.
+  if (path.length) {
+    const [tx, ty] = path[path.length - 1];
+    doStackMove(state, st, tx, ty, events);
   }
   st.attacked = true;
   const melee = distance(st.x, st.y, x, y) <= 1;
@@ -960,18 +1022,17 @@ function doStackAttack(state: BattleState, st: Stack, x: number, y: number, rng:
   if (melee && "stack" in target) counterAttack(state, target.stack, { stack: st }, rng, events);
 }
 
-/** Simple AI for a stack (one action): shoot or hit, the enemy hero first, otherwise walk towards the nearest enemy. */
+/** Simple AI for a stack (one action): shoot or hit (walking up if needed), the enemy hero first, otherwise walk towards the nearest enemy. */
 export function stackAi(state: BattleState, st: Stack, rng: Rng, events: BattleEvent[]) {
   const foeHero = state.units[other(st.side)];
   const score = ([x, y]: Cell) => (x === foeHero.x && y === foeHero.y ? 0 : 1);
-  const pickTarget = () => [...stackTargets(state, st)].sort((a, b) => score(a) - score(b))[0];
-  const now = pickTarget();
+  const now = [...stackTargets(state, st)].sort((a, b) => score(a) - score(b))[0];
   if (now) return doStackAttack(state, st, now[0], now[1], rng, events);
   const enemies: Cell[] = [[foeHero.x, foeHero.y], ...livingStacks(state).filter((o) => o.side !== st.side).map((o): Cell => [o.x, o.y])];
   const nearest = (x: number, y: number) => Math.min(...enemies.map(([ex, ey]) => distance(x, y, ex, ey) + (ex === foeHero.x && ey === foeHero.y ? -0.5 : 0)));
   const options = [...stackReachable(state, st).keys()].map((k) => k.split(",").map(Number));
   const best = options.sort((a, b) => nearest(a[0], a[1]) - nearest(b[0], b[1]))[0];
-  // One action per turn: walking up is the whole turn, the attack comes on the next one.
+  // Nothing to hit this turn: walking closer is the whole turn.
   if (best && nearest(best[0], best[1]) < nearest(st.x, st.y)) doStackMove(state, st, best[0], best[1], events);
 }
 

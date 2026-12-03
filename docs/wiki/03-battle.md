@@ -28,7 +28,8 @@
 - Stacks move **on their own** on the same initiative queue as the heroes. A stack's turn lasts 1000 / initiative
   time units (initiative 10 → 100, like a hero with no bonuses). On a tie, the one with higher initiative moves first.
 - ✅ **One action per turn:** a stack either **moves** up to its speed (blue cells) **or attacks** one target
-  (red cells). Either one ends the stack's turn, so a melee stack walks up on one turn and strikes on the next.
+  (red enemies). Either one ends the stack's turn. ✅ **Walk-up attack:** a red enemy can also be out of reach
+  right now: the stack walks next to it (up to its speed) and strikes, and that is still one action.
 - **Melee** only hits an adjacent cell. **Shooters and siege engines** shoot any visible target;
   next to an enemy they hit at half power. **Flyers** fly over obstacles and others.
 - **Stack damage** = number of creatures × random damage of one creature × attack vs defense modifier:
@@ -90,12 +91,18 @@ Every turn of a hero or a stack is exactly **one action**, and that action ends 
 | --- | --- |
 | Move | the hero walks up to N cells (see [Hero](/wiki/hero)), a stack up to its speed |
 | Attack / skill | the hero uses one skill (basic attack included), a stack attacks one target |
+| Walk-up attack ✅ (since 0.14.2) | an attack or skill on an enemy out of reach: walk until it is in range and visible, then strike, all in one action |
 | End turn | skip the action |
 | Reaction | not an action: it happens on the enemy's turn, only from talents (1 between own turns) |
 
 - The basic class attack is always in the skill list (key 1). Every skill, including the ones that used
   to be "bonus actions", now takes the turn's single action.
-- The bot and auto battle follow the same rule.
+- **Walk-up attack:** enemies you can hit this turn are shown in red, including the ones you have to walk to.
+  The hero or stack takes the shortest path to a cell from which the target is in range and visible.
+  The walk can still trigger the enemy's reactions (for example, **Opportunist**).
+- On the hero's turn with no skill chosen, clicking a red enemy makes a walk-up **basic attack**.
+- A plain **move** (to a blue cell) is a whole action too: the turn ends after it.
+- The bot and auto battle follow the same rules.
 - **Several turns in a row** happen only through the initiative timeline: a fast hero or a high-initiative
   stack can come up again before the others (see the turn queue above the field).
 - The reaction comes back at the start of your turn. Right now it comes from the

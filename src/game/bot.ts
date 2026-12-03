@@ -4,6 +4,7 @@ import { classPoints, classSlots, talentSlots, validateBuild, type HeroBuild } f
 import {
   distance,
   hasLineOfSight,
+  heroApproach,
   reachableCells,
   skillBlocker,
   unitSkill,
@@ -68,7 +69,7 @@ function defensiveNeed(skill: Skill, me: Unit): boolean {
 
 /**
  * Simple bot, one action per turn: restore armor / heal when low, otherwise use the strongest
- * skill in range; if nothing reaches, walk towards the enemy hero instead (the attack comes next turn).
+ * skill it can reach (walking up first if needed); if nothing reaches this turn, walk towards the enemy hero.
  */
 /** Plays the hero of the side whose turn it is: the bot, or the player's hero in auto battle. */
 export const simpleBot: BotTurn = (state: BattleState, act: (a: BattleAction) => void) => heroAi(state, state.turn, act);
@@ -82,15 +83,16 @@ export function heroAi(state: BattleState, side: Side, act: (a: BattleAction) =>
   const skills = me.skills.map(unitSkill);
 
   const usable = (s: Skill) => skillBlocker(me, s) === null;
-  const inRange = (s: Skill) =>
-    s.target === "self" || (distance(me.x, me.y, foe.x, foe.y) <= s.range && hasLineOfSight(state, me.x, me.y, foe.x, foe.y));
+  // Steps needed to use the skill on the enemy hero (walk-up attack); null = out of reach this turn.
+  const walk = (s: Skill) => (s.target === "self" ? 0 : heroApproach(state, side, s, foe.x, foe.y)?.length ?? null);
+  const inRange = (s: Skill) => walk(s) !== null;
 
   const pick = skills
     .filter((s) => usable(s) && inRange(s))
     .filter((s) => s.target === "enemy" || defensiveNeed(s, me))
     .sort((a, b) => {
       if ((a.target === "self") !== (b.target === "self")) return a.target === "self" ? -1 : 1;
-      return offensiveValue(b, foe) - offensiveValue(a, foe);
+      return offensiveValue(b, foe) - offensiveValue(a, foe) || (walk(a) ?? 0) - (walk(b) ?? 0);
     })[0];
   if (pick) {
     act({ type: "skill", skillId: pick.id, x: pick.target === "self" ? me.x : foe.x, y: pick.target === "self" ? me.y : foe.y });

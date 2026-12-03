@@ -3,6 +3,18 @@
 Everything that changes in the game is recorded here. Newest entries first.
 The 🧪 mark means an update is being prepared and isn't out yet.
 
+## 0.14.2 — Walk-up attacks (2026-12-03) ✅
+
+- **Walking up to an enemy and hitting it is now one action.** Click a red enemy that is out of reach:
+  your hero or stack walks to the nearest spot from which it can hit, and strikes in the same turn.
+  A plain move to a blue cell still ends the turn.
+- On your hero's turn you can click a red enemy without choosing a skill: that's a walk-up basic attack.
+  With a skill selected, the red enemies are the ones that skill can reach this turn.
+- The bot and auto battle use walk-up attacks too.
+- Why: with strictly one action, whoever stepped into range first always took the first hit, and lost
+  about 3 battles out of 4. Now the side that moves first has a small edge instead (about 6 wins in 10
+  between identical heroes), and battles are a bit shorter again.
+
 ## 0.14.1 — Fair battlefield (2026-12-03) ✅
 
 - **Fixed: the right side of the field had an advantage.** The rocks were placed unevenly, so the side
