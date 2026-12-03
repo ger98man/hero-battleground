@@ -5,11 +5,13 @@
  *
  * - Turn order comes from an initiative timeline: every turn costs 100 / (1 + speedBonus)
  *   time units, so a faster hero sometimes gets an extra turn (speed bonus is capped at 15%).
- * - Each turn: movement, one action, one bonus action; one reaction per own turn cycle.
+ * - One turn = one action: move, attack or use a skill, and the turn ends. Several turns in a row
+ *   happen only when the initiative timeline gives them (a fast actor can act again before others).
+ *   Reactions (counter-attacks, Opportunist) happen on the other side's turn and do not count.
  * - Two armor types (physical, magic) absorb damage of their type before HP;
  *   control effects only land when the matching armor is broken.
  * - Armies: each hero brings up to 7 stacks of creatures. Stacks take their own turns on the same
- *   initiative timeline (move + one attack), melee attacks on a stack get one counter-attack per turn cycle.
+ *   initiative timeline (one action per turn: move or attack), melee attacks on a stack get one counter-attack per turn cycle.
  *   The battle is decided by the heroes: it ends when a hero falls.
  */
 import type { CombatProfile } from "./build.js";
@@ -952,7 +954,7 @@ function doStackAttack(state: BattleState, st: Stack, x: number, y: number, rng:
   if (melee && "stack" in target) counterAttack(state, target.stack, { stack: st }, rng, events);
 }
 
-/** Simple AI for a stack: shoot or hit the enemy hero when possible, otherwise walk towards the nearest enemy. */
+/** Simple AI for a stack (one action): shoot or hit, the enemy hero first, otherwise walk towards the nearest enemy. */
 export function stackAi(state: BattleState, st: Stack, rng: Rng, events: BattleEvent[]) {
   const foeHero = state.units[other(st.side)];
   const score = ([x, y]: Cell) => (x === foeHero.x && y === foeHero.y ? 0 : 1);
@@ -963,26 +965,45 @@ export function stackAi(state: BattleState, st: Stack, rng: Rng, events: BattleE
   const nearest = (x: number, y: number) => Math.min(...enemies.map(([ex, ey]) => distance(x, y, ex, ey) + (ex === foeHero.x && ey === foeHero.y ? -0.5 : 0)));
   const options = [...stackReachable(state, st).keys()].map((k) => k.split(",").map(Number));
   const best = options.sort((a, b) => nearest(a[0], a[1]) - nearest(b[0], b[1]))[0];
+  // One action per turn: walking up is the whole turn, the attack comes on the next one.
   if (best && nearest(best[0], best[1]) < nearest(st.x, st.y)) doStackMove(state, st, best[0], best[1], events);
-  const after = pickTarget();
-  if (after && state.status === "active") doStackAttack(state, st, after[0], after[1], rng, events);
 }
 
-function applyStackAction(state: BattleState, st: Stack, action: BattleAction, rng: Rng, events: BattleEvent[]): boolean {
+/** One stack action: a move or an attack. Either one ends the stack's turn. */
+function applyStackAction(state: BattleState, st: Stack, action: BattleAction, rng: Rng, events: BattleEvent[]) {
   switch (action.type) {
     case "move":
-      doStackMove(state, st, action.x, action.y, events);
-      // Nothing to hit after the move: the stack's turn ends by itself.
-      return stackTargets(state, st).length === 0;
+      return doStackMove(state, st, action.x, action.y, events);
     case "attack":
-      doStackAttack(state, st, action.x, action.y, rng, events);
-      // An attack ends the stack's turn.
-      return true;
+      return doStackAttack(state, st, action.x, action.y, rng, events);
     case "end_turn":
-      return true;
+      return;
     default:
       throw new BattleError("Сейчас ходит отряд: двигайте его или атакуйте");
   }
+}
+
+/** One hero action: a move or a skill. Either one ends the hero's turn. */
+function applyHeroAction(state: BattleState, side: Side, action: BattleAction, rng: Rng, events: BattleEvent[]) {
+  switch (action.type) {
+    case "move":
+      return doMove(state, side, action.x, action.y, rng, events);
+    case "skill":
+      return doSkill(state, side, action.skillId, action.x, action.y, rng, events);
+    case "end_turn":
+      return;
+    default:
+      throw new BattleError("Неизвестное действие");
+  }
+}
+
+/** The current actor of `state.turn` takes its one action (or passes); returns the actor id. */
+function takeAction(state: BattleState, side: Side, action: BattleAction, rng: Rng, events: BattleEvent[]): string {
+  const id = activeActor(state);
+  const st = activeStack(state);
+  if (st) applyStackAction(state, st, action, rng, events);
+  else applyHeroAction(state, side, action, rng, events);
+  return id;
 }
 
 /** Plays one hero turn for the side whose turn it is (`state.turn`). */
@@ -1003,34 +1024,12 @@ export function applyPlayerAction(state: BattleState, action: BattleAction, botT
   }
   if (state.turn !== "player") throw new BattleError("Сейчас не ваш ход");
 
-  if (action.type === "auto") {
-    const id = activeActor(state);
-    autoPlay(state, "player", botTurn, rng, events);
-    if (state.status !== "active") return events;
-    endTurn(state, id);
-    advance(state, botTurn, rng, events);
-    return events;
-  }
-  const st = activeStack(state);
-  if (st) {
-    if (!applyStackAction(state, st, action, rng, events)) return events;
-    endTurn(state, st.id);
-    advance(state, botTurn, rng, events);
-    return events;
-  }
-  switch (action.type) {
-    case "move":
-      doMove(state, "player", action.x, action.y, rng, events);
-      return events;
-    case "skill":
-      doSkill(state, "player", action.skillId, action.x, action.y, rng, events);
-      return events;
-    case "end_turn":
-      break;
-    default:
-      throw new BattleError("Неизвестное действие");
-  }
-  endTurn(state, "player");
+  let id = activeActor(state);
+  if (action.type === "auto") autoPlay(state, "player", botTurn, rng, events);
+  else id = takeAction(state, "player", action, rng, events);
+  // One action per turn: whatever the actor did, its turn is over.
+  if (state.status !== "active") return events;
+  endTurn(state, id);
   advance(state, botTurn, rng, events);
   return events;
 }
@@ -1097,35 +1096,14 @@ export function applySideAction(state: BattleState, side: Side, action: BattleAc
     return events;
   }
   if (state.turn !== side) throw new BattleError("Сейчас не ваш ход");
-  if (action.type === "auto") {
-    const id = activeActor(state);
-    autoPlay(state, side, heroAi, rng, events);
-    if (state.status !== "active") return events;
-    endTurn(state, id);
-    advancePvp(state, events);
-    return events;
-  }
-  const st = activeStack(state);
-  if (st) {
-    if (!applyStackAction(state, st, action, rng, events)) return events;
-    endTurn(state, st.id);
-    advancePvp(state, events);
-    return events;
-  }
-  switch (action.type) {
-    case "move":
-      doMove(state, side, action.x, action.y, rng, events);
-      return events;
-    case "skill":
-      doSkill(state, side, action.skillId, action.x, action.y, rng, events);
-      return events;
-    case "end_turn":
-      endTurn(state, side);
-      advancePvp(state, events);
-      return events;
-    default:
-      throw new BattleError("Неизвестное действие");
-  }
+  let id = activeActor(state);
+  if (action.type === "auto") autoPlay(state, side, heroAi, rng, events);
+  else id = takeAction(state, side, action, rng, events);
+  // One action per turn: whatever the actor did, its turn is over.
+  if (state.status !== "active") return events;
+  endTurn(state, id);
+  advancePvp(state, events);
+  return events;
 }
 
 /** PvP: the side to move ran out of time, its turn ends automatically. */

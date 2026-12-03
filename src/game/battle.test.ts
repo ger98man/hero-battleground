@@ -44,35 +44,9 @@ const WARRIOR = build([["warrior", 1, "warrior_shield"]]);
 const MAGE = build([["mage", 1, "mage_fire"]]);
 const MONK = build([["monk", 1, "monk_arts"]]);
 
-/** Naive player: walk towards the bot, use the strongest skill that reaches, end turn. */
+/** The player's turn played by the same AI as the bot (one action). */
 function playRound(state: BattleState, rng: () => number) {
-  const me = state.units.player;
-  const foe = state.units.bot;
-  const tryAttack = () => {
-    for (const id of [...me.skills].reverse()) {
-      const s = unitSkill(id);
-      if (state.status !== "active" || state.turn !== "player") return;
-      if (s.target === "enemy" && distance(me.x, me.y, foe.x, foe.y) > s.range) continue;
-      try {
-        applyPlayerAction(state, { type: "skill", skillId: s.id, x: s.target === "self" ? me.x : foe.x, y: s.target === "self" ? me.y : foe.y }, simpleBot, rng);
-      } catch (e) {
-        if (!(e instanceof BattleError)) throw e;
-      }
-    }
-  };
-  tryAttack();
-  if (state.status === "active" && me.movesLeft > 0 && me.stunned === 0) {
-    let best: [number, number] | null = null;
-    let bestD = distance(me.x, me.y, foe.x, foe.y);
-    for (const key of reachableCells(state, "player").keys()) {
-      const [x, y] = key.split(",").map(Number);
-      const d = distance(x, y, foe.x, foe.y);
-      if (d < bestD) [best, bestD] = [[x, y], d];
-    }
-    if (best) applyPlayerAction(state, { type: "move", x: best[0], y: best[1] }, simpleBot, rng);
-    tryAttack();
-  }
-  if (state.status === "active") applyPlayerAction(state, { type: "end_turn" }, simpleBot, rng);
+  applyPlayerAction(state, { type: "auto" }, simpleBot, rng);
 }
 
 test("movement respects range and obstacles", () => {
@@ -87,7 +61,8 @@ test("damage hits armor of its type first, then HP", () => {
   const rng = seeded(1);
   const state = createBattle(fighter("A", MAGE, 1, 1), fighter("B", WARRIOR));
   const { player, bot } = state.units;
-  applyPlayerAction(state, { type: "move", x: 4, y: 3 }, simpleBot, rng);
+  player.x = 4;
+  player.y = 3;
   bot.armor.magic = { current: 200, max: 200 }; // enough armor to soak the whole hit
   const magic = bot.armor.magic.current;
   const phys = bot.armor.physical.current;
@@ -96,8 +71,34 @@ test("damage hits armor of its type first, then HP", () => {
   assert.ok(bot.armor.magic.current < magic, "magic armor took damage");
   assert.equal(bot.armor.physical.current, phys, "physical armor untouched");
   assert.equal(bot.hp, hp, "HP untouched while magic armor holds");
-  assert.equal(player.mana, player.maxMana - 25);
-  assert.throws(() => applyPlayerAction(state, { type: "skill", skillId: "mage_basic", x: bot.x, y: bot.y }, simpleBot, rng), /Действие/);
+  // Mana was spent, then the next own turn regenerated some of it.
+  assert.ok(player.mana < player.maxMana);
+});
+
+test("one action per turn: a move or a skill ends the turn", () => {
+  const rng = () => 0.99;
+  const state = createBattle(fighter("A", MAGE, 1, 1), fighter("B", WARRIOR), rng, "pvp");
+  assert.equal(state.turn, "player");
+  applySideAction(state, "player", { type: "move", x: 2, y: 3 }, rng);
+  assert.equal(state.turn, "bot", "moving ended the player's turn");
+  assert.throws(() => applySideAction(state, "player", { type: "skill", skillId: "mage_basic", x: state.units.bot.x, y: state.units.bot.y }, rng), /не ваш ход/);
+  applySideAction(state, "bot", { type: "end_turn" }, rng);
+  assert.equal(state.turn, "player");
+  const { player, bot } = state.units;
+  player.x = bot.x - 2;
+  player.y = bot.y;
+  applySideAction(state, "player", { type: "skill", skillId: "mage_basic", x: bot.x, y: bot.y }, rng);
+  assert.equal(state.turn, "bot", "a skill ended the player's turn");
+});
+
+test("bot AI takes one action per turn", () => {
+  const state = createBattle(fighter("P", WARRIOR, 1, 3), fighter("B", WARRIOR), seeded(4));
+  assert.equal(state.turn, "player");
+  const events = applyPlayerAction(state, { type: "end_turn" }, simpleBot, seeded(4));
+  const botActions = events.filter((e) => (e.type === "move" || e.type === "skill") && e.side === "bot");
+  const botTurns = events.filter((e) => e.type === "turn" && e.side === "bot").length;
+  assert.ok(botTurns >= 1);
+  assert.ok(botActions.length <= botTurns, `${botActions.length} actions in ${botTurns} turns`);
 });
 
 test("stun only lands when the matching armor is broken, then gives immunity", () => {
@@ -108,13 +109,15 @@ test("stun only lands when the matching armor is broken, then gives immunity", (
   player.y = bot.y;
   applyPlayerAction(state, { type: "skill", skillId: "warrior_bash", x: bot.x, y: bot.y }, simpleBot, rng);
   if (bot.armor.physical.current > 0) assert.equal(bot.stunned, 0);
-  // Break physical armor and try again on the next turn.
+  // The bash ended the turn; the bot played one. Break physical armor and try again.
+  assert.equal(state.turn, "player");
   bot.armor.physical.current = 0;
+  bot.stunned = 0;
+  bot.stunImmune = 0;
+  player.x = bot.x - 1;
+  player.y = bot.y;
   delete player.cooldowns.warrior_bash;
-  player.actionUsed = false;
   applyPlayerAction(state, { type: "skill", skillId: "warrior_bash", x: bot.x, y: bot.y }, simpleBot, rng);
-  assert.equal(bot.stunned, 1);
-  applyPlayerAction(state, { type: "end_turn" }, simpleBot, rng);
   // Bot skipped its turn and is now immune.
   assert.equal(state.turn, "player");
   assert.equal(bot.stunned, 0);
@@ -148,7 +151,7 @@ test("Оппортунист attacks an enemy leaving melee range", () => {
   const events = applyPlayerAction(state, { type: "move", x: player.x - 2, y: player.y }, simpleBot, () => 0.99);
   assert.ok(events.some((e) => e.type === "reaction"));
   assert.ok(player.hp + player.armor.physical.current < hpBefore);
-  assert.ok(bot.reactionUsed);
+  // The move ended the turn, so the bot has already started its own (its reaction is fresh again).
 });
 
 test("obstacles block line of sight", () => {
@@ -188,12 +191,10 @@ test("pvp: sides alternate, nobody acts on the other's turn", () => {
   assert.ok(!state.log.some((l) => l.includes("Ваш ход")), "pvp log is neutral");
   assert.throws(() => applySideAction(state, "bot", { type: "end_turn" }), /не ваш ход/);
   applySideAction(state, "player", { type: "move", x: 2, y: 3 });
-  applySideAction(state, "player", { type: "end_turn" });
   assert.equal(state.turn, "bot");
   // The second player moves themselves: no AI turn was played.
   assert.equal(state.units.bot.x, 8);
   applySideAction(state, "bot", { type: "move", x: 7, y: 3 });
-  applySideAction(state, "bot", { type: "end_turn" });
   assert.equal(state.turn, "player");
 });
 

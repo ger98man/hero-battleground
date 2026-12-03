@@ -67,39 +67,36 @@ function defensiveNeed(skill: Skill, me: Unit): boolean {
 }
 
 /**
- * Simple bot: restore armor / heal when low, otherwise use the strongest skill in range,
- * walking towards the player first if nothing reaches.
+ * Simple bot, one action per turn: restore armor / heal when low, otherwise use the strongest
+ * skill in range; if nothing reaches, walk towards the enemy hero instead (the attack comes next turn).
  */
 /** Plays the hero of the side whose turn it is: the bot, or the player's hero in auto battle. */
 export const simpleBot: BotTurn = (state: BattleState, act: (a: BattleAction) => void) => heroAi(state, state.turn, act);
 
-/** The same simple tactics for any side (the bot, or the player's hero in auto battle). */
+/** The same simple tactics for any side (the bot, or the player's hero in auto battle). Calls `act` at most once. */
 export function heroAi(state: BattleState, side: Side, act: (a: BattleAction) => void): void {
+  if (state.status !== "active") return;
   const me = state.units[side];
   const foe = state.units[side === "bot" ? "player" : "bot"];
+  if (me.stunned > 0) return;
   const skills = me.skills.map(unitSkill);
 
   const usable = (s: Skill) => skillBlocker(me, s) === null;
   const inRange = (s: Skill) =>
     s.target === "self" || (distance(me.x, me.y, foe.x, foe.y) <= s.range && hasLineOfSight(state, me.x, me.y, foe.x, foe.y));
 
-  const useBest = () => {
-    for (let i = 0; i < 4 && state.status === "active"; i++) {
-      const candidates = skills
-        .filter((s) => usable(s) && inRange(s))
-        .filter((s) => s.target === "enemy" || defensiveNeed(s, me))
-        .sort((a, b) => {
-          if ((a.target === "self") !== (b.target === "self")) return a.target === "self" ? -1 : 1;
-          return offensiveValue(b, foe) - offensiveValue(a, foe);
-        });
-      const pick = candidates[0];
-      if (!pick) return;
-      act({ type: "skill", skillId: pick.id, x: pick.target === "self" ? me.x : foe.x, y: pick.target === "self" ? me.y : foe.y });
-    }
-  };
-
-  useBest();
-  if (state.status !== "active" || me.movesLeft <= 0 || me.stunned > 0) return;
+  const pick = skills
+    .filter((s) => usable(s) && inRange(s))
+    .filter((s) => s.target === "enemy" || defensiveNeed(s, me))
+    .sort((a, b) => {
+      if ((a.target === "self") !== (b.target === "self")) return a.target === "self" ? -1 : 1;
+      return offensiveValue(b, foe) - offensiveValue(a, foe);
+    })[0];
+  if (pick) {
+    act({ type: "skill", skillId: pick.id, x: pick.target === "self" ? me.x : foe.x, y: pick.target === "self" ? me.y : foe.y });
+    return;
+  }
+  if (me.movesLeft <= 0) return;
 
   const offensive = skills.filter((s) => s.target === "enemy" && usable(s));
   if (!offensive.length) return;
@@ -115,6 +112,4 @@ export function heroAi(state: BattleState, side: Side, act: (a: BattleAction) =>
   }
   const stayScore = reaches(me.x, me.y) ? 0 : 100 + current;
   if (best && best.score < stayScore) act({ type: "move", x: best.x, y: best.y });
-  useBest();
 }
-

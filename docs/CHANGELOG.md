@@ -3,6 +3,21 @@
 Здесь записано всё, что меняется в игре. Новые записи сверху.
 Отметка 🧪 значит, что обновление готовится и ещё не вышло.
 
+## 0.13.1 — One action per turn, cleaner battle screen (03.12.2026) ✅
+
+- **One turn = one action.** On its turn a hero or a stack does exactly one thing: moves, attacks
+  or uses a skill, and the turn ends right away. There is no separate bonus action any more, and a stack
+  can no longer walk up and strike in the same turn. The "End turn" button skips the action.
+- Several turns in a row are still possible, but only from initiative: a faster hero or stack can come
+  up again before the others. The bot, auto battle and PvP all follow the same rule.
+- Battles last a bit longer because of this (about 10 rounds instead of 7 on average against the bot).
+- Battle screen fixes for the new painted creatures:
+  - the field no longer stretches and spills over the side panels when painted figures are on it;
+  - the Footman no longer flashes a white box when hit, and keeps the same size in every animation
+    instead of shrinking or getting squashed;
+  - a fallen stack stays down after its death animation instead of standing up again for a moment;
+  - animations are preloaded for "Fight again" too, so the first moves no longer stall.
+
 ## 0.13 — Альянс получил настоящих бойцов (03.12.2026) ✅
 
 - Первые три ступени **Ордена Рассвета** переделаны под новую графику: вместо заглушек — нарисованные существа.

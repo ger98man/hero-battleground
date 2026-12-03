@@ -69,7 +69,8 @@ body.battle-page { background: radial-gradient(1400px 800px at 50% 45%, #2d251b,
   position: relative; aspect-ratio: 1; display: grid; place-items: center; overflow: visible;
   background: linear-gradient(145deg, #57503f, #463f33 60%, #3a342a); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), inset 0 -2px 3px rgba(0, 0, 0, .35);
 }
-.cell .model, .cell img.figure { width: 118%; height: 118%; position: relative; top: -10%; pointer-events: none; z-index: 1; }
+/* Figures are taken out of the layout so big painted images (and GIF clips swapped in) never stretch grid rows. */
+.cell .model, .cell img.figure { position: absolute; left: -9%; top: -19%; width: 118%; height: 118%; object-fit: contain; pointer-events: none; z-index: 1; }
 .cell .glyph { font-size: clamp(14px, 3cqw, 30px); z-index: 1; }
 .cell .rock { width: 80%; height: 70%; border-radius: 40% 45% 35% 50%; background: radial-gradient(circle at 35% 30%, #8a8378, #4a453d 60%, #2a2620); box-shadow: 0 4px 6px rgba(0, 0, 0, .6); }
 .cell.rock-cell { background: linear-gradient(145deg, #3a342b, #29241e); }
@@ -94,7 +95,7 @@ body.battle-page { background: radial-gradient(1400px 800px at 50% 45%, #2d251b,
 .fx { position: absolute; inset: 0; pointer-events: none; z-index: 6; }
 .fx-el { position: absolute; display: grid; place-items: center; pointer-events: none; }
 .fx-el.ghost { z-index: 2; }
-.fx-el.ghost .model, .fx-el.ghost img.figure { width: 118%; height: 118%; position: relative; top: -10%; }
+.fx-el.ghost .model, .fx-el.ghost img.figure { position: absolute; left: -9%; top: -19%; width: 118%; height: 118%; object-fit: contain; }
 /* Painted figures look right; the bot side faces its enemies on the left. */
 .cell.bot img.figure, .fx-el.ghost.bot img.figure { transform: scaleX(-1); }
 .fx-el.ghost .glyph { font-size: clamp(14px, 3cqw, 30px); }

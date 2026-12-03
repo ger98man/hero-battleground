@@ -26,8 +26,8 @@
   здоровье верхнего существа, потом следующих; погибшие уходят из стопки.
 - Отряды ходят **сами по себе** на той же шкале инициативы, что и герои. Ход отряда длится 1000 / инициатива
   единиц времени (инициатива 10 → 100, как у героя без бонусов). При равенстве первым ходит тот, у кого инициатива выше.
-- За ход отряд может **пройти** до своей скорости и **атаковать** одну цель: синие клетки — куда пройти,
-  красные — кого атаковать. Атака заканчивает ход отряда. Если после движения бить некого, ход заканчивается сам.
+- ✅ **One action per turn:** a stack either **moves** up to its speed (blue cells) **or attacks** one target
+  (red cells). Either one ends the stack's turn, so a melee stack walks up on one turn and strikes on the next.
 - **Ближний бой** — только по соседней клетке. **Стрелки и осадные орудия** стреляют по любой видимой цели;
   вплотную к врагу они бьют вполсилы. **Летающие** перелетают препятствия и других.
 - **Урон отряда** = число существ × случайный урон одного существа × поправка за атаку и защиту:
@@ -81,18 +81,22 @@
 - Раунд — каждые 100 единиц времени. Ближайшие ходы показаны в блоке раунда над полем.
 - Если первым ходит бот, его ход проходит сразу.
 
-## Что можно сделать за ход
+## One turn = one action ✅ In game (since 0.13.1)
 
-| Что | Сколько за ход |
+Every turn of a hero or a stack is exactly **one action**, and that action ends the turn:
+
+| Action | What it does |
 | --- | --- |
-| Перемещение | до N клеток (см. [Героя](/wiki/hero)), можно делить на части |
-| Действие | 1 |
-| Бонусное действие | 1 |
-| Реакция | 1 между своими ходами, только от талантов |
+| Move | the hero walks up to N cells (see [Hero](/wiki/hero)), a stack up to its speed |
+| Attack / skill | the hero uses one skill (basic attack included), a stack attacks one target |
+| End turn | skip the action |
+| Reaction | not an action: it happens on the enemy's turn, only from talents (1 between own turns) |
 
-- Обычная атака класса тратит действие и всегда есть в списке умений (клавиша 1).
-- Каждое умение тратит либо действие, либо бонусное действие (написано в описании умения).
-- Ход заканчивается кнопкой «Конец хода».
+- The basic class attack is always in the skill list (key 1). Every skill, including the ones that used
+  to be "bonus actions", now takes the turn's single action.
+- The bot and auto battle follow the same rule.
+- **Several turns in a row** happen only through the initiative timeline: a fast hero or a high-initiative
+  stack can come up again before the others (see the turn queue above the field).
 - Реакция восстанавливается в начале вашего хода. Сейчас её даёт талант
   **Оппортунист**: если противник уходит с соседней с вами клетки, вы бьёте его обычной атакой.
 - 📝 Зелья — в планах.

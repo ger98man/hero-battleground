@@ -114,7 +114,8 @@ function renderGrid() {
   for (const side of ["player", "bot"]) bodies.set(`${s.units[side].x},${s.units[side].y}`, { side, hero: true, id: side });
   for (const x of stacks()) bodies.set(`${x.x},${x.y}`, { side: x.side, hero: false, id: x.id, st: x });
   const grid = $("grid");
-  grid.style.gridTemplateColumns = `repeat(${s.width}, 1fr)`;
+  grid.style.gridTemplateColumns = `repeat(${s.width}, minmax(0, 1fr))`;
+  grid.style.gridTemplateRows = `repeat(${s.height}, minmax(0, 1fr))`;
   $("grid-wrap").style.width = `min(100cqw, calc(100cqh * ${s.width / s.height}))`;
   const cells = [];
   for (let y = 0; y < s.height; y++) {
@@ -146,21 +147,20 @@ function renderBottom() {
     $("actor-card").innerHTML = `<div class="actor-figure">${figureOfStack(st)}<span class="count">${st.count}</span></div>
       <div class="actor-info"><b>${esc(st.name)}</b><div class="muted">ходит отряд · ${st.ranged ? "стрелок" : st.flyer ? "летает" : "ближний бой"}</div>
       <div class="stack-stats"><span title="Атака">⚔ ${st.attack}</span><span title="Защита">🛡 ${st.defense}</span><span title="Урон">🗡 ${st.damage[0]}–${st.damage[1]}</span><span title="Скорость">👣 ${st.speed}</span><span title="Здоровье верхнего">❤ ${st.hpTop}/${st.hpPer}</span></div></div>`;
-    $("economy").innerHTML = `<span class="${st.moved ? "used" : ""}">👣 Движение</span><span class="${st.attacked ? "used" : ""}">⚔ Атака</span>${st.retaliated ? "" : `<span title="Ответит на первую атаку в ближнем бою">↩ Ответный удар</span>`}`;
+    $("economy").innerHTML = `<span title="One action per turn: move or attack. Either one ends the turn.">🟢 1 action: 👣 move or ⚔ attack</span>${st.retaliated ? "" : `<span title="Strikes back at the first melee attack">↩ Counter-attack</span>`}`;
     $("skillbar").innerHTML = stacks().filter((x) => x.side === "player").map((x) => `<div class="army-card ${x.id === st.id ? "selected" : ""}" title="${esc(x.name)}">${figureOfStack(x)}<span class="count">${x.count}</span></div>`).join("");
-    $("hint").textContent = `Синие клетки — куда пойти, красные — кого атаковать${st.ranged ? " (стрельба)" : ""}. После атаки ход отряда заканчивается.`;
+    $("hint").textContent = `Blue cells: move there. Red cells: attack${st.ranged ? " (shot)" : ""}. One action per turn: a move or an attack ends the stack's turn.`;
   } else {
     $("actor-card").innerHTML = `<div class="actor-figure">${figureOfHero("player")}</div>
       <div class="actor-info"><b>${esc(me.name)}</b><div class="muted">${esc(me.className)} · ур. ${me.level}</div>
       ${bar(me.hp, me.maxHp, "hp")}${bar(me.mana, me.maxMana, "mana")}</div>`;
     $("economy").innerHTML = [
-      `<span class="${me.actionUsed ? "used" : ""}">🟢 Действие ${me.actionUsed ? 0 : 1}/1</span>`,
-      `<span class="${me.bonusUsed ? "used" : ""}">🔷 Бонус ${me.bonusUsed ? 0 : 1}/1</span>`,
-      `<span class="${me.reactionUsed ? "used" : ""}">🟣 Реакция ${me.reactionUsed ? 0 : 1}/1</span>`,
-      `<span>👣 ${me.movesLeft}/${me.moveRange}</span>`,
+      `<span title="One action per turn: move, attack or use a skill. Either one ends the turn.">🟢 1 action: move or skill</span>`,
+      `<span class="${me.reactionUsed ? "used" : ""}" title="Reaction on the enemy's turn (talents)">🟣 Reaction ${me.reactionUsed ? 0 : 1}/1</span>`,
+      `<span title="Move range">👣 ${me.moveRange}</span>`,
     ].join("");
     $("skillbar").innerHTML = battle.skills.map((k, i) => {
-      const title = `${k.name}${k.basic ? " (обычная атака)" : ""}: ${k.description}\n${k.cost === "bonus" ? "Бонусное действие" : "Действие"}, ${k.target === "self" ? "на себя" : `дальность ${k.range}`}, мана ${k.mana}${k.cooldown ? `, перезарядка ${k.cooldown}` : ""}${k.blocker ? `\n${k.blocker}` : ""}`;
+      const title = `${k.name}${k.basic ? " (обычная атака)" : ""}: ${k.description}\nTakes the turn's action, ${k.target === "self" ? "на себя" : `дальность ${k.range}`}, мана ${k.mana}${k.cooldown ? `, перезарядка ${k.cooldown}` : ""}${k.blocker ? `\n${k.blocker}` : ""}`;
       return `<button type="button" class="skill ${selectedSkill === k.id ? "selected" : ""} ${k.blocker ? "off" : ""} ${k.cost}" data-skill="${k.id}" title="${esc(title)}">
         <span class="icon">${k.icon}</span><span class="key">${i + 1}</span>
         ${k.cooldownLeft ? `<span class="cd">${k.cooldownLeft}</span>` : ""}${k.mana ? `<span class="cost">${k.mana}</span>` : ""}</button>`;
@@ -169,7 +169,7 @@ function renderBottom() {
     $("hint").textContent = !mine
       ? (s.status === "active" ? (isPvp() ? "Ход соперника…" : "Ходит противник…") : "")
       : skill ? `«${skill.name}»: кликните по врагу (герою или отряду) в красной зоне. Esc — отмена.`
-        : `${me.movesLeft ? "Синие клетки — куда пойти. " : ""}Умения 1–${battle.skills.length} бьют героя или отряды.`;
+        : `One action per turn: move (blue cells) or use a skill 1–${battle.skills.length} on the hero or a stack.`;
   }
   if (playing) $("hint").textContent = "Идёт бой… Нажмите на поле, чтобы пропустить анимацию.";
   $("end-turn").disabled = !mine || busy || auto;
@@ -256,7 +256,10 @@ async function playClip(id, kind, el) {
   const clip = await hbAnimate(el, st.unitId, kind);
   if (!clip) return false;
   await new Promise((r) => setTimeout(r, skipping ? 0 : Math.min(clip.ms, 2000)));
-  clip.done();
+  // A death clip keeps its last frame (the fallen figure) until the cell is redrawn empty;
+  // switching back to the standing portrait first made dead stacks flash back to life.
+  if (kind === "death") clip.release();
+  else clip.done();
   return true;
 }
 const hasClip = (id, kind) => !isHeroId(id) && !!stackById(id) && hbHasAnim(stackById(id).unitId, kind);
@@ -594,6 +597,7 @@ $("again").onclick = async () => {
   try {
     const data = await api("/api/battle", {});
     setBattle(data.battle);
+    hbPreloadAnims((data.battle.state.stacks ?? []).map((st) => st.unitId));
     lastSeq = data.battle.eventSeq ?? 0;
     $("result").classList.add("hidden");
     render();

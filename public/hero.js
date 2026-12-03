@@ -40,7 +40,7 @@ function effectText(e) {
 
 function skillHtml(s, extra = "") {
   const meta = [
-    s.cost === "bonus" ? "бонус" : "действие",
+    // One action per turn: every skill takes the turn's action (the old bonus cost no longer matters).
     s.target === "self" ? "на себя" : `дальность ${s.range}`,
     s.mana ? `${s.mana} маны` : null,
     s.cooldown ? `перезарядка ${s.cooldown}` : null,

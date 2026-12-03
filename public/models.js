@@ -568,6 +568,12 @@
     // A fresh object URL makes the GIF start from its first frame every time.
     const src = URL.createObjectURL(clip.blob);
     img.src = src;
-    return { ms: clip.ms, done: () => { if (img.getAttribute("src") === src) img.src = still; URL.revokeObjectURL(src); } };
+    // done(): back to the still portrait. release(): keep the last frame shown (the image is decoded,
+    // so the object URL can go).
+    return {
+      ms: clip.ms,
+      done: () => { if (img.getAttribute("src") === src) img.src = still; URL.revokeObjectURL(src); },
+      release: () => setTimeout(() => URL.revokeObjectURL(src), 1000),
+    };
   };
 })();
