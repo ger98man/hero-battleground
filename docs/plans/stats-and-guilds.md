@@ -1,83 +1,83 @@
-# План разработки: характеристики и гильдии
+# Development plan: stats and guilds
 
-Источник: дизайн-документ владельца игры «Система характеристик и гильдий», редакция от 24.11.2026.
-Игровое описание — в вики: `docs/wiki/025-stats.md`, `docs/wiki/055-guilds.md`, этапы — в `docs/wiki/06-plans.md`.
+Source: the game owner's design document "Stats and guilds system", revision of 2026-11-24.
+The player-facing description is in the wiki: `docs/wiki/025-stats.md`, `docs/wiki/055-guilds.md`; the stages are in `docs/wiki/06-plans.md`.
 
-Все коэффициенты временные. Они собраны в одном месте: `STAT_RULES` (`src/game/stats.ts`)
-и `GUILD_RULES` (`src/game/guilds.ts`).
+All coefficients are temporary. They are kept in one place: `STAT_RULES` (`src/game/stats.ts`)
+and `GUILD_RULES` (`src/game/guilds.ts`).
 
-## Этап 1. Семь характеристик ✅ (0.10)
+## Stage 1. Seven stats ✅ (0.10)
 
-- `StatKey`: `strength`, `dexterity` (Ловкость), `intellect`, `mastery`, `initiative`, `health`, `craft`.
-  `stamina` удалена, классы дают `health`.
-- `src/game/stats.ts`: очки жизни, мана, парирование, уклонение, `effectiveDefense` (Мастерство
-  против защиты), `procBonusFor` (особые эффекты), `unitDamageMultiplier`.
-- `heroStats(level, build, bonus)` и `combatProfile(level, build, bonus)` принимают бонус гильдий.
-  `heroProfile(hero)` в `src/services/heroes.ts` — единая точка для боя и страницы героя.
-- Слоты умений от уровня (`LEVELS_PER_SLOT`), броня от уровня.
-- Бой: `Unit.mastery` снижает уклонение и парирование цели; герой уклоняется/парирует атаки отрядов;
-  `Stack.damageMult` от основного атрибута отряда (`UnitDef.attribute`, пока по роли).
-- Старые бои без новых полей продолжают работать (поля необязательные).
+- `StatKey`: `strength`, `dexterity`, `intellect`, `mastery`, `initiative`, `health`, `craft`.
+  `stamina` was removed; classes give `health`.
+- `src/game/stats.ts`: hit points, mana, parry, dodge, `effectiveDefense` (Mastery
+  vs defense), `procBonusFor` (special effects), `unitDamageMultiplier`.
+- `heroStats(level, build, bonus)` and `combatProfile(level, build, bonus)` take the guild bonus.
+  `heroProfile(hero)` in `src/services/heroes.ts` is the single entry point for battle and the hero page.
+- Skill slots from level (`LEVELS_PER_SLOT`), armor from level.
+- Battle: `Unit.mastery` lowers the target's dodge and parry; the hero dodges/parries stack attacks;
+  `Stack.damageMult` from the stack's main attribute (`UnitDef.attribute`, by role for now).
+- Old battles without the new fields keep working (the fields are optional).
 
-## Этап 2. Каркас гильдий ✅ (0.10)
+## Stage 2. Guild framework ✅ (0.10)
 
-- Таблица `hero_guilds (hero_id, guild_id, level, points, picks)`, миграция `007_guilds.sql`.
-- Каталог шести гильдий в коде, статус `live` / `planned`.
-- Очки: бой с ботом → Союз Наёмников, PvP → Арена (`GUILD_RULES.winPoints / lossPoints`).
-- Характеристики за уровни: Синдикат и Охота → Инициатива, Ремесленники → Ремесло,
-  Наёмники → выбор Сила/Ловкость/Интеллект (`POST /api/guilds/:id/pick`, выбор окончательный).
-- Страница `/guilds`, ссылка в шапке, отметка о невыбранных уровнях на странице героя,
-  очки гильдии в окне результата боя.
+- Table `hero_guilds (hero_id, guild_id, level, points, picks)`, migration `007_guilds.sql`.
+- A catalog of the six guilds in code, status `live` / `planned`.
+- Points: bot battle → Mercenary Union, PvP → Arena (`GUILD_RULES.winPoints / lossPoints`).
+- Stats for levels: Syndicate and Bounty Hunters → Initiative, Craftsmen → Craft,
+  Mercenaries → choice of Strength/Dexterity/Intellect (`POST /api/guilds/:id/pick`, the choice is final).
+- The `/guilds` page, a link in the header, a mark for unpicked levels on the hero page,
+  guild points in the battle result window.
 
-## Этап 3. Нейтральные армии (Союз Наёмников)
+## Stage 3. Neutral armies (Mercenary Union)
 
-- Каталог нейтральных существ и заданий; бой «герой + армия против армии без героя» под ИИ.
-- Движок: сторона без героя (условие победы — уничтожить все отряды).
-- Перевести очки Наёмников с боя с ботом на задания.
+- A catalog of neutral creatures and missions; an AI battle "hero + army vs an army without a hero".
+- Engine: a side without a hero (win condition: destroy all stacks).
+- Move Mercenary points from the bot battle to missions.
 
-## Этап 4. Золото и экипировка
+## Stage 4. Gold and equipment
 
-- Валюта героя (`heroes.gold`), награды золотом за бои.
-- Экипировка артефактов (слоты), бонусы к характеристикам через тот же `bonus` в `heroStats`.
-  Нужна для наказания Синдиката («потеря случайного артефакта»).
+- Hero currency (`heroes.gold`), gold rewards for battles.
+- Artifact equipment (slots), stat bonuses through the same `bonus` in `heroStats`.
+  Needed for the Syndicate penalty ("losing a random artifact").
 
-## Этап 5. База игрока
+## Stage 5. Player base
 
-- Таблица базы и защитных строений; оборонительная армия.
-- Бой на базе: защитник — герой, армия и строения; ИИ ведёт защитника, если он не в сети.
+- A table for the base and defensive buildings; a defensive army.
+- Battle at a base: the defender is the hero, army and buildings; the AI leads the defender if they are offline.
 
-## Этап 6. Преступный синдикат
+## Stage 6. Criminal Syndicate
 
-- Налёт на базу выбранного игрока, награда — золото жертвы.
-- Поражение: потеря случайного артефакта; если надет только один — тюрьма 24 часа
-  (`heroes.jailed_until`, блокирует бои).
-- Статус «преступник» и уровень розыска для Охоты за головами. Чёрный рынок.
+- A raid on a chosen player's base; the reward is the victim's gold.
+- Defeat: losing a random artifact; if only one is equipped, 24 hours in jail
+  (`heroes.jailed_until`, blocks battles).
+- "Criminal" status and a wanted level for Bounty Hunters. The Black Market.
 
-## Этап 7. Охота за головами
+## Stage 7. Bounty Hunters
 
-- Список розыска с наградой, поручения шерифа, нападение на базу преступника.
+- The wanted list with bounties, the sheriff's orders, attacking a criminal's base.
 
-## Этап 8. Гильдия ремесленников
+## Stage 8. Craftsmen's Guild
 
-- Покупка/продажа (рынок), изготовление и починка; очки за каждое действие; влияние Ремесла на цены,
-  качество и стоимость починки.
+- Buying/selling (market), crafting and repair; points for each action; the effect of Craft on prices,
+  quality and repair cost.
 
-## Этап 9. Консорциум магов
+## Stage 9. Mages' Consortium
 
-- Испытания-головоломки (заданные поле, отряды и умения, одно верное решение), новые заклинания за уровни.
+- Puzzle trials (a set field, stacks and skills, one right solution), new spells for levels.
 
-## Этап 10. Арена 2×2 и 3×3
+## Stage 10. Arena 2×2 and 3×3
 
-- Командные бои, правило одного героя, рейтинг и награды Арены.
+- Team battles, the one hero rule, Arena rating and rewards.
 
-## Этап 11. Балансировка
+## Stage 11. Balancing
 
-- Окончательные формулы `STAT_RULES` и `GUILD_RULES`, список особых эффектов с шансами для Мастерства.
+- Final `STAT_RULES` and `GUILD_RULES` formulas, a list of special effects with chances for Mastery.
 
-## Открытые вопросы к владельцу игры
+## Open questions for the game owner
 
-1. Сколько уровней у гильдии и сколько характеристики за уровень (сейчас 10 уровней, +1 за уровень)?
-2. Можно ли быть одновременно в Синдикате и Охоте за головами?
-3. Что даёт уровень Арены?
-4. Что считать «нейтральными противниками»: отдельные фракции существ или войска существующих фракций?
-5. Основной атрибут отрядов: оставить по роли или задать каждому виду войск отдельно?
+1. How many levels does a guild have and how much of a stat per level (now 10 levels, +1 per level)?
+2. Can you be in the Syndicate and Bounty Hunters at the same time?
+3. What does an Arena level give?
+4. What counts as "neutral enemies": separate creature factions or troops of the existing factions?
+5. The main attribute of stacks: keep it by role or set it for each kind of troop?

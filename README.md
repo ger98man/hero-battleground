@@ -1,87 +1,87 @@
 # Hero Battleground
 
-Браузерная PvP-игра (в планах режимы 1×1, 2×2, 3×3). Сейчас есть: регистрация и вход,
-страница героя, артефакты (класс героя) и пошаговый бой против бота на клеточном поле.
+A browser PvP game (1×1, 2×2 and 3×3 modes are planned). Right now there is: sign up and login,
+the hero page, artifacts (the hero's class) and a turn-based battle against a bot on a grid field.
 
-**Стек:** TypeScript, Node.js 22, Express 5, PostgreSQL, деплой на Render.
+**Stack:** TypeScript, Node.js 22, Express 5, PostgreSQL, deployed on Render.
 
-## Что внутри
+## What's inside
 
-- `src/server.ts` — точка входа: применяет миграции и запускает сервер.
-- `src/routes/auth.ts` — `POST /api/auth/register`, `/login`, `/logout`, `GET /api/auth/me`.
-- `src/routes/hero.ts` — `GET /api/hero`, герой текущего игрока.
-- `src/routes/artifacts.ts` — `GET /api/artifacts`, `POST /api/artifacts/starter` (выбор первого), `POST /api/artifacts/equip` (смена на свой).
-- `src/routes/battle.ts` — `POST /api/battle` (начать бой с ботом), `GET /api/battle/current`, `GET /api/battle/:id`, `POST /api/battle/:id/action`.
-- `src/game/artifacts.ts` — каталог артефактов и умений (названия и цифры меняются здесь).
-- `src/game/battle.ts` — логика боя (сервер решает всё, клиент присылает только намерения), `src/game/bot.ts` — ИИ бота.
-- `src/db/migrate.ts` — простой мигратор: применяет файлы `migrations/*.sql` по порядку и запоминает их в таблице `schema_migrations`.
-- `src/realtime/chat.ts` — WebSocket `/ws`: счётчик онлайна и общий чат (таблица `chat_messages`, хранятся последние 200 сообщений канала, при входе показываются 20). `postSystemMessage()` пишет системные строки вроде «Новый игрок: …». Онлайн считается в памяти процесса, поэтому рассчитано на один инстанс сервера.
-- `src/routes/challenges.ts` и `src/services/pvp.ts` — PvP 1×1 по заявкам: `GET /api/challenges`, `POST /api/challenges` (создать), `POST /api/challenges/:id/cancel`, `POST /api/challenges/:id/join` (бой начинается сразу). Страница `/pvp`. Создатель заявки играет сторону `player`, соперник — сторону `bot` (`battles.opponent_hero_id`), каждому бой показывается от его лица. Таймер хода 30 с (`battles.turn_deadline`), фоновая проверка каждые 2 с завершает просроченные ходы и удаляет заявки старше 10 минут. Обновления приходят через WebSocket чата (`challenges`, `battle`, `battle-start`). Цифры в `PVP_RULES`.
-- `src/routes/players.ts` — `GET /api/online` (число игроков онлайн, без входа) и `GET /api/heroes/:name` (профиль чужого героя, страница `/heroes/:name`).
-- `docs/wiki/*.md` и `docs/CHANGELOG.md` — описание игры и журнал изменений для игроков, страница `/wiki` (открыта без входа, API `GET /api/wiki`, `GET /api/wiki/:slug`). Правила обновления — в `CLAUDE.md`.
-- `design/` — графика от дизайнера: исходники, 3D, шрифты и готовые картинки в `design/export/` (в игру копируются в `public/img/`). Что куда класть — в `design/README.md`. Тяжёлые исходники (`.psd`, `.blend` и т.п.) идут через Git LFS, см. `.gitattributes`.
-- `public/` — страницы `/login`, `/hero` и `/battle` (обычный HTML + JS, без фреймворка).
+- `src/server.ts`: entry point; applies migrations and starts the server.
+- `src/routes/auth.ts`: `POST /api/auth/register`, `/login`, `/logout`, `GET /api/auth/me`.
+- `src/routes/hero.ts`: `GET /api/hero`, the current player's hero.
+- `src/routes/artifacts.ts`: `GET /api/artifacts`, `POST /api/artifacts/starter` (pick the first one), `POST /api/artifacts/equip` (switch to one you own).
+- `src/routes/battle.ts`: `POST /api/battle` (start a bot battle), `GET /api/battle/current`, `GET /api/battle/:id`, `POST /api/battle/:id/action`.
+- `src/game/artifacts.ts`: the catalog of artifacts and skills (names and numbers are changed here).
+- `src/game/battle.ts`: battle logic (the server decides everything, the client only sends intents); `src/game/bot.ts`: the bot AI.
+- `src/db/migrate.ts`: a simple migrator; applies `migrations/*.sql` files in order and records them in the `schema_migrations` table.
+- `src/realtime/chat.ts`: WebSocket `/ws`: online counter and general chat (table `chat_messages`; the last 200 messages of a channel are kept, 20 are shown on login). `postSystemMessage()` writes system lines like "New player: …". Online players are counted in process memory, so it is designed for a single server instance.
+- `src/routes/challenges.ts` and `src/services/pvp.ts`: PvP 1×1 challenges: `GET /api/challenges`, `POST /api/challenges` (create), `POST /api/challenges/:id/cancel`, `POST /api/challenges/:id/join` (the battle starts right away). Page `/pvp`. The challenge creator plays the `player` side, the opponent plays the `bot` side (`battles.opponent_hero_id`); each sees the battle from their own side. Turn timer 30 s (`battles.turn_deadline`); a background check every 2 s ends overdue turns and removes challenges older than 10 minutes. Updates arrive over the chat WebSocket (`challenges`, `battle`, `battle-start`). The numbers are in `PVP_RULES`.
+- `src/routes/players.ts`: `GET /api/online` (number of players online, no login needed) and `GET /api/heroes/:name` (another hero's profile, page `/heroes/:name`).
+- `docs/wiki/*.md` and `docs/CHANGELOG.md`: the game description and changelog for players, page `/wiki` (open without login, API `GET /api/wiki`, `GET /api/wiki/:slug`). Update rules are in `CLAUDE.md`.
+- `design/`: art from the designer: sources, 3D, fonts and final images in `design/export/` (copied into the game at `public/img/`). What goes where is in `design/README.md`. Heavy sources (`.psd`, `.blend` and so on) go through Git LFS, see `.gitattributes`.
+- `public/`: the `/login`, `/hero` and `/battle` pages (plain HTML + JS, no framework).
 
-## Как устроен бой
+## How battle works
 
-- Поле 10×7, пара камней-препятствий. Ход и дальность считаются с диагоналями (диагональ = 1 клетка).
-- Камни мешают ходить и закрывают линию обзора: через них нельзя применить умение (касание угла не мешает).
-- Первым в каждом раунде ходит тот, у кого выше скорость (при равенстве случайно).
-- За ход: перемещение до N клеток (от артефакта и скорости), 1 действие и 1 бонусное действие.
-- Мана +10 в начале своего хода. Эффекты: урон, лечение, щит, урон по времени, оглушение.
-- Состояние боя хранится в `battles.state` (JSONB). У героя может быть только один активный бой, и пока он идёт, `/` и `/hero` открывают бой.
-- Бои с ботом считаются отдельно (`bot_wins` / `bot_losses`), `wins` / `losses` оставлены для PvP.
+- A 10×7 field with a couple of rock obstacles. Movement and range count diagonals (a diagonal = 1 cell).
+- Rocks block movement and line of sight: you can't use a skill through them (touching a corner doesn't block).
+- In each round, whoever has higher speed moves first (random on a tie).
+- Per turn: movement up to N cells (from the artifact and speed), 1 action and 1 bonus action.
+- Mana +10 at the start of your turn. Effects: damage, healing, shield, damage over time, stun.
+- Battle state is stored in `battles.state` (JSONB). A hero can have only one active battle, and while it lasts, `/` and `/hero` open the battle.
+- Bot battles are counted separately (`bot_wins` / `bot_losses`); `wins` / `losses` are kept for PvP.
 
-## Артефакты
+## Artifacts
 
-- Первый артефакт выбирается один раз из стартовых. Сменить можно только на свой.
-- Артефакт качается отдельно от героя: получает тот же опыт за бой, макс. уровень 10, каждый уровень даёт +10% к его бонусам.
-- Победа над ботом: 30% шанс получить новый артефакт и 1–2 осколка случайного артефакта, которого ещё нет. 10 осколков — создать артефакт.
-- Бот того же уровня героя и того же уровня артефакта, что и игрок.
+- The first artifact is chosen once from the starter ones. You can only switch to one you own.
+- An artifact levels up separately from the hero: it gets the same experience per battle, max level 10, each level gives +10% to its bonuses.
+- Beating the bot: a 30% chance to get a new artifact and 1–2 shards of a random artifact you don't have yet. 10 shards craft an artifact.
+- The bot has the same hero level and the same artifact level as the player.
 
-Пароли хэшируются bcrypt. Сессии хранятся в PostgreSQL (таблица `user_sessions`), в браузере только httpOnly-cookie.
+Passwords are hashed with bcrypt. Sessions are stored in PostgreSQL (table `user_sessions`); the browser only holds an httpOnly cookie.
 
-## Локальный запуск
+## Running locally
 
-Нужны Node.js 20+ и PostgreSQL.
+You need Node.js 20+ and PostgreSQL.
 
 ```bash
-# 1. База данных
+# 1. Database
 createdb hero_battleground
 
-# 2. Настройки
-cp .env.example .env      # при необходимости поправьте DATABASE_URL
+# 2. Settings
+cp .env.example .env      # adjust DATABASE_URL if needed
 
-# 3. Зависимости и запуск в режиме разработки
+# 3. Dependencies and dev mode
 npm install
 npm run dev               # http://localhost:3000
 ```
 
-Миграции применяются автоматически при старте. Вручную: `npm run migrate:dev` (или `npm run migrate` после `npm run build`).
+Migrations are applied automatically on start. Manually: `npm run migrate:dev` (or `npm run migrate` after `npm run build`).
 
-Новая миграция — это новый файл `migrations/NNN_описание.sql` со следующим номером. Уже применённые файлы не меняйте.
+A new migration is a new file `migrations/NNN_description.sql` with the next number. Don't change files that were already applied.
 
-### Postgres через Docker
+### Postgres via Docker
 
 ```bash
 docker run -d --name hb-pg -p 5432:5432 -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=hero_battleground postgres:16
 ```
 
-## Деплой на Render
+## Deploying to Render
 
-1. В Render: **New → Blueprint**, выберите этот репозиторий.
-2. Render прочитает `render.yaml` и создаст веб-сервис и базу PostgreSQL (бесплатные планы). `SESSION_SECRET` сгенерируется сам, `DATABASE_URL` подставится из базы.
-3. После деплоя откройте адрес сервиса и зарегистрируйтесь.
+1. In Render: **New → Blueprint**, pick this repository.
+2. Render reads `render.yaml` and creates a web service and a PostgreSQL database (free plans). `SESSION_SECRET` is generated automatically, `DATABASE_URL` is filled in from the database.
+3. After the deploy, open the service URL and sign up.
 
-Учтите: бесплатная база Render удаляется через 30 дней, а бесплатный сервис засыпает без трафика.
+Note: the free Render database is deleted after 30 days, and the free service sleeps without traffic.
 
-## Скрипты
+## Scripts
 
-| Команда | Что делает |
+| Command | What it does |
 | --- | --- |
-| `npm run dev` | запуск с автоперезагрузкой (tsx) |
-| `npm run build` | сборка TypeScript в `dist/` |
-| `npm start` | запуск собранной версии |
-| `npm run typecheck` | проверка типов |
-| `npm test` | тесты логики боя |
-| `npm run migrate` / `migrate:dev` | применить миграции |
+| `npm run dev` | run with auto-reload (tsx) |
+| `npm run build` | build TypeScript into `dist/` |
+| `npm start` | run the built version |
+| `npm run typecheck` | type check |
+| `npm test` | battle logic tests |
+| `npm run migrate` / `migrate:dev` | apply migrations |

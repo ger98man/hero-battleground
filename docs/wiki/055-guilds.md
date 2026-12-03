@@ -1,98 +1,98 @@
-# Гильдии
+# Guilds
 
-В игре шесть гильдий — шесть направлений развития и игровой деятельности.
-Названия гильдий взяты из дизайн-документа от 24 ноября 2026 года.
+The game has six guilds: six paths of growth and in-game activity.
+The guild names come from the design document of November 24, 2026.
 
-## Как устроено ✅ В игре
+## How it works ✅ In game
 
-- Страница **«Гильдии»** в верхнем меню: все шесть гильдий, ваш уровень и очки в каждой.
-- У каждой гильдии свой уровень, от **0** до **10**. Уровень растёт от **очков гильдии**,
-  которые дают её занятия.
-- Чтобы перейти с уровня N на N+1, нужно **10 × (N + 1)** очков (10 на 1-й уровень, 20 на 2-й …).
-- Каждый уровень гильдии даёт **+1** к своей характеристике (или к выбранной, в Союзе Наёмников).
-- После боя в окне результата видно, сколько очков гильдии вы получили.
+- The **Guilds** page in the top menu: all six guilds, your level and points in each.
+- Each guild has its own level, from **0** to **10**. The level grows from **guild points**,
+  which come from the guild's activities.
+- Going from level N to N+1 takes **10 × (N + 1)** points (10 for level 1, 20 for level 2 …).
+- Each guild level gives **+1** to its stat (or to the chosen one, in the Mercenary Union).
+- After a battle, the result window shows how many guild points you got.
 
-Цифры временные и поменяются после балансировки.
+The numbers are temporary and will change after balancing.
 
-## Сводная таблица
+## Summary table
 
-| Гильдия | Чем заниматься | Развитие и награды | Статус |
+| Guild | What you do | Growth and rewards | Status |
 | --- | --- | --- | --- |
-| 🗡️ Преступный синдикат | PvP-грабежи | Инициатива, золото, Чёрный рынок | 📝 В планах |
-| ⚒️ Гильдия ремесленников | Торговля и производство | Ремесло | 📝 В планах |
-| 🏟️ Арена | PvP 1×1, 2×2, 3×3 | Будет определено | ✅ Очки за PvP 1×1 |
-| 🔮 Консорциум магов | Тактические головоломки | Новые заклинания | 📝 В планах |
-| 🛡️ Союз Наёмников | PvE против нейтралов | Сила, Ловкость или Интеллект | ✅ Очки за бои с ботом |
-| 🎯 Охота за головами | PvP против преступников | Инициатива, награды за розыск | 📝 В планах |
+| 🗡️ Criminal Syndicate | PvP raids | Initiative, gold, the Black Market | 📝 Planned |
+| ⚒️ Craftsmen's Guild | Trade and production | Craft | 📝 Planned |
+| 🏟️ Arena | PvP 1×1, 2×2, 3×3 | To be decided | ✅ Points for PvP 1×1 |
+| 🔮 Mages' Consortium | Tactical puzzles | New spells | 📝 Planned |
+| 🛡️ Mercenary Union | PvE against neutrals | Strength, Dexterity or Intellect | ✅ Points for bot battles |
+| 🎯 Bounty Hunters | PvP against criminals | Initiative, bounty rewards | 📝 Planned |
 
-## Преступный синдикат 📝 В планах
+## Criminal Syndicate 📝 Planned
 
-**Тип:** PvP, грабежи игроков. **Развивает:** Инициативу. **Дополнительно:** Чёрный рынок.
+**Type:** PvP, raiding players. **Develops:** Initiative. **Extra:** the Black Market.
 
-- Игрок нападает на **базу** выбранного игрока, чтобы ограбить его.
-- Базу защищают основной герой защищающегося, его армия и защитные строения базы.
-- **Победа:** золото ограбленного игрока.
-- **Поражение:** преступник теряет случайный артефакт из своей экипировки. Если у него был надет
-  только один артефакт — **тюрьма на 24 часа**.
-- Участие в делах Синдиката поднимает уровень гильдии, а с ним — Инициативу.
-- Гильдия открывает доступ к **Чёрному рынку**.
+- A player attacks the **base** of a chosen player to rob them.
+- The base is defended by the defender's main hero, their army and the base's defensive buildings.
+- **Win:** the robbed player's gold.
+- **Loss:** the criminal loses a random artifact from their equipment. If they had only one artifact
+  equipped, they go to **jail for 24 hours**.
+- Taking part in Syndicate jobs raises the guild level, and with it Initiative.
+- The guild opens access to the **Black Market**.
 
-## Гильдия ремесленников 📝 В планах
+## Craftsmen's Guild 📝 Planned
 
-**Тип:** экономика, торговля, производство. **Развивает:** Ремесло.
+**Type:** economy, trade, production. **Develops:** Craft.
 
-Уровень гильдии растёт от экономических действий:
+The guild level grows from economic actions:
 
-- покупки предметов;
-- продажи предметов;
-- изготовления предметов;
-- починки экипировки и артефактов.
+- buying items;
+- selling items;
+- crafting items;
+- repairing equipment and artifacts.
 
-Гильдия — основа экономической прогрессии и производства предметов.
+The guild is the basis of economic progression and item production.
 
-## Арена ✅ В игре (частично)
+## Arena ✅ In game (partly)
 
-**Тип:** соревновательное PvP. **Форматы:** 1×1, 2×2, 3×3.
+**Type:** competitive PvP. **Formats:** 1×1, 2×2, 3×3.
 
-- В 1×1 каждый участник ведёт одного основного героя и свою армию.
-- В 2×2 в команде два игрока, в 3×3 — три. Каждый ведёт своего героя и свою армию.
-- **Правило одного героя:** игрок управляет только одним основным героем в любом формате.
-- ✅ Сейчас: PvP 1×1 (см. [PvP 1×1](/wiki/pvp)) даёт очки Арены: **3** за победу, **1** за поражение.
-- 📝 Форматы 2×2 и 3×3, рейтинг и награды Арены будут определены отдельно.
+- In 1×1, each participant leads one main hero and their own army.
+- In 2×2 a team has two players, in 3×3 three. Each leads their own hero and army.
+- **One hero rule:** a player controls only one main hero in any format.
+- ✅ Now: PvP 1×1 (see [PvP 1×1](/wiki/pvp)) gives Arena points: **3** for a win, **1** for a loss.
+- 📝 The 2×2 and 3×3 formats, rating and Arena rewards will be defined separately.
 
-## Консорциум магов 📝 В планах
+## Mages' Consortium 📝 Planned
 
-**Тип:** PvE, тактические головоломки. **Награда:** новые заклинания.
+**Type:** PvE, tactical puzzles. **Reward:** new spells.
 
-- Для развития нужно проходить особые боевые **испытания**.
-- Каждое испытание — головоломка: нужно правильно использовать способности и механики боя.
-- Главный принцип: побеждает **верное тактическое решение**, а не высокие характеристики.
-- Новые уровни гильдии открывают новые заклинания.
+- To progress, you need to complete special battle **trials**.
+- Each trial is a puzzle: you need to use abilities and battle mechanics the right way.
+- The main principle: the **right tactical move** wins, not high stats.
+- New guild levels unlock new spells.
 
-## Союз Наёмников ✅ В игре (частично)
+## Mercenary Union ✅ In game (partly)
 
-**Тип:** PvE против нейтральных противников. **Развивает:** Силу, Ловкость или Интеллект — на выбор.
+**Type:** PvE against neutral enemies. **Develops:** Strength, Dexterity or Intellect, your choice.
 
-- Боевые задания и сражения с армиями нейтральных существ. В бою — основной герой игрока и его армия,
-  противниками управляет ИИ.
-- За каждый уровень гильдии игрок сам выбирает, что повысить:
-  - **Сила** — урон и парирование;
-  - **Ловкость** — урон и уклонение;
-  - **Интеллект** — запас маны.
-- Это главное универсальное PvE-направление развития базовых характеристик.
-- ✅ Сейчас: пока нейтральных армий нет, очки Союза дают **бои с ботом**: **3** за победу, **1** за поражение.
-  Когда наберётся уровень, на странице «Гильдии» появятся кнопки выбора характеристики,
-  а на странице героя — отметка у ссылки «Гильдии». Выбор окончательный.
-- 📝 Задания и армии нейтральных существ — в планах.
+- Combat missions and battles against armies of neutral creatures. The player's main hero and army fight,
+  and the AI controls the enemies.
+- For each guild level, the player chooses what to raise:
+  - **Strength**: damage and parry;
+  - **Dexterity**: damage and dodge;
+  - **Intellect**: mana pool.
+- This is the main universal PvE path for growing the base stats.
+- ✅ Now: until neutral armies exist, Union points come from **bot battles**: **3** for a win, **1** for a loss.
+  When you gain a level, the Guilds page shows buttons to pick a stat,
+  and the hero page shows a mark next to the "Guilds" link. The choice is final.
+- 📝 Missions and neutral creature armies are planned.
 
-## Охота за головами 📝 В планах
+## Bounty Hunters 📝 Planned
 
-**Тип:** PvP против преступников. **Развивает:** Инициативу. **Задача:** поручения местного шерифа.
+**Type:** PvP against criminals. **Develops:** Initiative. **Task:** the local sheriff's orders.
 
-- Противоположность Преступного синдиката.
-- Особо опасные преступники попадают в **список розыска** с наградой за поимку.
-- Игрок выбирает преступника из списка и нападает на его базу.
-- Преступник защищается героем, армией и защитными сооружениями базы.
-- Если преступник не в сети, его героем, армией и обороной управляет ИИ.
-- Победа даёт назначенную награду и очки гильдии, уровень гильдии повышает Инициативу.
-- Так появляется постоянное противостояние преступников и охотников за головами.
+- The opposite of the Criminal Syndicate.
+- Especially dangerous criminals go on the **wanted list** with a bounty for their capture.
+- A player picks a criminal from the list and attacks their base.
+- The criminal defends with their hero, army and the base's defenses.
+- If the criminal is offline, the AI controls their hero, army and defenses.
+- A win gives the set bounty and guild points; the guild level raises Initiative.
+- This creates a lasting rivalry between criminals and bounty hunters.

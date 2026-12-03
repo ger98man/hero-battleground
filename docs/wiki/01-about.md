@@ -1,48 +1,48 @@
-# Об игре
+# About the game
 
-Hero Battleground — браузерная пошаговая PvP-игра. Каждый игрок управляет своим героем,
-прокачивает его и сражается на клеточном поле с другими игроками.
+Hero Battleground is a turn-based browser PvP game. Each player controls their own hero,
+levels them up and fights other players on a grid battlefield.
 
-> Все названия классов, специализаций, талантов и умений пока рабочие. Окончательные названия
-> и оформление появятся позже, механики от этого не изменятся.
+> All names of classes, specializations, talents and skills are working names for now. Final names
+> and visuals will come later; the mechanics won't change because of that.
 
-## Как читать эту вики
+## How to read this wiki
 
-У каждого раздела и правила есть отметка о том, работает ли это уже в игре:
+Every section and rule has a mark showing whether it already works in the game:
 
-| Отметка | Что значит |
+| Mark | Meaning |
 | --- | --- |
-| ✅ **В игре** | Уже работает, можно попробовать. |
-| 🧪 **Готовится** | Сделано и проверяется, появится в игре со следующим обновлением. |
-| 📝 **В планах** | Решено делать, но ещё не сделано. Детали могут измениться. |
-| 💬 **Обсуждается** | Предложение, по которому решение ещё не принято. |
+| ✅ **In game** | Already works, you can try it. |
+| 🧪 **Coming soon** | Built and being tested, will arrive with the next update. |
+| 📝 **Planned** | Decided, but not built yet. Details may change. |
+| 💬 **Under discussion** | A proposal with no decision yet. |
 
-Все изменения игры по датам собраны во вкладке **«Изменения»**.
+All game changes by date are in the **Changelog** tab.
 
-## Разделы
+## Sections
 
-- [Герой](/wiki/hero) — аккаунт, уровень, опыт.
-- [Характеристики](/wiki/stats) — семь характеристик, парирование, уклонение и Мастерство.
-- [Бой](/wiki/battle) — поле, шкала инициативы, броня, обзор, реакция, умения и эффекты.
-- [Классы](/wiki/classes) — классы и ранги, специализации, гибриды, таланты, реликвия.
-- [PvP 1×1](/wiki/pvp) — заявки на бой, таймер хода, награды.
-- [Гильдии](/wiki/guilds) — шесть гильдий: Синдикат, Ремесленники, Арена, Консорциум магов, Союз Наёмников, Охота за головами.
-- [Общение](/wiki/social) — онлайн, общий чат, профили игроков.
-- [Планы развития](/wiki/plans) — план разработки характеристик и гильдий, классы, PvE, новые режимы.
+- [Hero](/wiki/hero): account, level, experience.
+- [Stats](/wiki/stats): seven stats, parry, dodge and Mastery.
+- [Battle](/wiki/battle): the field, initiative queue, armor, line of sight, reactions, skills and effects.
+- [Classes](/wiki/classes): classes and ranks, specializations, hybrids, talents, relic.
+- [PvP 1×1](/wiki/pvp): battle challenges, turn timer, rewards.
+- [Guilds](/wiki/guilds): six guilds: Syndicate, Craftsmen, Arena, Mages' Consortium, Mercenary Union, Bounty Hunters.
+- [Social](/wiki/social): who is online, general chat, player profiles.
+- [Roadmap](/wiki/plans): development plan for stats and guilds, classes, PvE, new modes.
 
-## Режимы игры
+## Game modes
 
-| Режим | Статус |
+| Mode | Status |
 | --- | --- |
-| Бой с ботом 1×1 | ✅ В игре |
-| PvP 1×1 (заявки) | ✅ В игре |
-| PvP 2×2 (с другом или со случайным напарником) | 📝 В планах |
-| PvP 3×3 | 📝 В планах |
-| PvP 4×4 | 📝 В планах |
-| Рейтинговые бои 1×1 | 💬 Обсуждается |
-| Один сильный герой против нескольких слабее | 📝 В планах |
-| PvE-подземелья | 📝 В планах |
-| Задания Союза Наёмников против нейтральных армий | 📝 В планах |
-| Испытания-головоломки Консорциума магов | 📝 В планах |
-| Налёты на базы игроков (Преступный синдикат) | 📝 В планах |
-| Охота за головами на преступников из списка розыска | 📝 В планах |
+| Bot battle 1×1 | ✅ In game |
+| PvP 1×1 (challenges) | ✅ In game |
+| PvP 2×2 (with a friend or a random partner) | 📝 Planned |
+| PvP 3×3 | 📝 Planned |
+| PvP 4×4 | 📝 Planned |
+| Ranked battles 1×1 | 💬 Under discussion |
+| One strong hero against several weaker ones | 📝 Planned |
+| PvE dungeons | 📝 Planned |
+| Mercenary Union missions against neutral armies | 📝 Planned |
+| Mages' Consortium puzzle trials | 📝 Planned |
+| Raids on player bases (Criminal Syndicate) | 📝 Planned |
+| Bounty hunting for criminals from the wanted list | 📝 Planned |

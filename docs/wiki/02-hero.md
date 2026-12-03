@@ -1,63 +1,63 @@
-# Герой
+# Hero
 
-## Аккаунт и герой ✅ В игре
+## Account and hero ✅ In game
 
-- При регистрации вы задаёте логин, пароль и имя героя. У одного аккаунта один герой.
-- Имя героя видят другие игроки в чате и в профиле.
-- Страница героя — главный экран игры. Пока у героя идёт бой, главный экран — это бой.
+- When you sign up, you choose a username, a password and a hero name. One account has one hero.
+- Other players see the hero name in chat and in the profile.
+- The hero page is the game's main screen. While the hero is in a battle, the main screen is the battle.
 
-## Первый вход ✅ В игре
+## First login ✅ In game
 
-При первом входе (и у старых героев после обновления) открывается выбор фракции и одного из её
-четырёх героев. Фракцию и героя можно сменить в любой момент вне боя кнопкой «Сменить фракцию или героя». Классы героя заданы
-выбранным героем, подробнее в разделах [Фракции и армия](/wiki/factions) и [Классы](/wiki/classes).
+On first login (and for older heroes after the update) you pick a faction and one of its
+four heroes. You can change the faction and hero at any time outside battle with the "Change faction or hero" button. The hero's classes are set
+by the chosen hero; see [Factions and armies](/wiki/factions) and [Classes](/wiki/classes).
 
-## Характеристики ✅ В игре
+## Stats ✅ In game
 
-У героя семь характеристик: **Сила, Ловкость, Интеллект, Мастерство, Инициатива, Здоровье и Ремесло**.
-Мана — боевой ресурс, её запас зависит от Интеллекта. Что даёт каждая характеристика,
-как они встречаются в бою и временные формулы — в разделе [Характеристики](/wiki/stats).
+A hero has seven stats: **Strength, Dexterity, Intellect, Mastery, Initiative, Health and Craft**.
+Mana is a battle resource; its pool depends on Intellect. What each stat gives,
+how they meet in battle and the temporary formulas are in [Stats](/wiki/stats).
 
-Откуда берутся значения:
+Where the values come from:
 
-- На 1 уровне Сила, Ловкость, Интеллект, Инициатива и Здоровье равны **10**, Мастерство и Ремесло — **0**.
-- За каждый уровень героя: **+1 Здоровье**, за каждый второй уровень: **+1 Инициатива**.
-- Каждый ранг боевого направления добавляет свои характеристики (таблица в разделе [Классы](/wiki/classes)).
-- Уровни [гильдий](/wiki/guilds) добавляют Инициативу, Ремесло, Силу, Ловкость или Интеллект.
+- At level 1, Strength, Dexterity, Intellect, Initiative and Health are **10**, Mastery and Craft are **0**.
+- Every hero level: **+1 Health**; every second level: **+1 Initiative**.
+- Each rank of a combat path adds its own stats (table in [Classes](/wiki/classes)).
+- [Guild](/wiki/guilds) levels add Initiative, Craft, Strength, Dexterity or Intellect.
 
-На странице героя под характеристиками видны боевые показатели: здоровье, броня, мана,
-перемещение, частота ходов, уклонение, парирование, Мастерство против защиты,
-бонус к особым эффектам и прибавка к урону отрядов.
+Below the stats, the hero page shows battle figures: health, armor, mana,
+movement, turn frequency, dodge, parry, Mastery vs defense,
+special effects bonus and the bonus to stack damage.
 
-Пример: Паладин 1 уровня (Воин I со «Щитом и мечом») — Сила 13, Здоровье 12, очки жизни 112,
-мана 80, парирование 3%, отряды на Силу +3% урона.
+Example: a level 1 Paladin (Warrior I with "Sword and Shield"): Strength 13, Health 12, 112 hit points,
+80 mana, 3% parry, Strength stacks +3% damage.
 
-## Уровень и опыт
+## Level and experience
 
-✅ В игре:
+✅ In game:
 
-- Опыт даётся за каждый бой с ботом:
-  - победа: **30 + 10 × уровень бота**;
-  - поражение: **10**.
-- ✅ За [PvP-бой](/wiki/pvp) опыта в 1,5 раза больше: победа **(30 + 10 × уровень соперника) × 1,5**,
-  поражение **15**.
-- Чтобы перейти с уровня N на N+1, нужно **100 × N** опыта (со 2 на 3 нужно 200 и т. д.).
-  Лишний опыт переносится на следующий уровень.
+- You get experience for every bot battle:
+  - win: **30 + 10 × bot level**;
+  - loss: **10**.
+- ✅ A [PvP battle](/wiki/pvp) gives 1.5 times more experience: win **(30 + 10 × opponent level) × 1.5**,
+  loss **15**.
+- Going from level N to N+1 takes **100 × N** experience (level 2 to 3 takes 200, and so on).
+  Extra experience carries over to the next level.
 
-✅ В игре — что открывают уровни:
+✅ In game: what levels unlock:
 
-| Что | Сколько |
+| What | How many |
 | --- | --- |
-| Ранги направлений | 1 + 1 за каждый 3-й уровень (1 на 1 ур., 2 на 3 ур., 3 на 6 ур. …), распределяются сами |
-| Второе направление героя | с 6 уровня (если у героя их два) |
-| Лидерство армии | 60 + 30 за уровень |
-| Таланты | 1 за каждый 4-й уровень (4, 8, 12 …) |
-| Слоты умений в бою | 4 + 1 за каждые 5 уровней (не больше 8) |
+| Path ranks | 1 + 1 every 3rd level (1 at lv. 1, 2 at lv. 3, 3 at lv. 6 …), spent automatically |
+| The hero's second path | from level 6 (if the hero has two) |
+| Army leadership | 60 + 30 per level |
+| Talents | 1 every 4th level (4, 8, 12 …) |
+| Battle skill slots | 4 + 1 every 5 levels (at most 8) |
 
-Умения и таланты можно менять на странице героя в любой момент вне боя.
-Изменения сохраняются сразу.
+You can change skills and talents on the hero page at any time outside battle.
+Changes are saved right away.
 
-## Статистика ✅ В игре
+## Record ✅ In game
 
-- На странице героя отдельно показаны победы и поражения в PvP и в боях с ботом.
-- Бои с ботом не влияют на PvP-статистику. PvP-победы и поражения считаются после боёв по [заявкам](/wiki/pvp).
+- The hero page shows PvP and bot battle wins and losses separately.
+- Bot battles don't affect PvP stats. PvP wins and losses count after [challenge](/wiki/pvp) battles.

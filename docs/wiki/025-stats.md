@@ -1,146 +1,146 @@
-# Характеристики
+# Stats
 
-> Основа системы характеристик и гильдий, редакция от 24 ноября 2026 года.
-> Точные формулы и коэффициенты будут определены на этапе балансировки. Все цифры ниже —
-> временные, они нужны, чтобы механика уже работала в игре.
+> The basis of the stats and guilds system, revision of November 24, 2026.
+> Exact formulas and coefficients will be set during balancing. All numbers below are
+> temporary; they exist so the mechanic already works in the game.
 
-## Семь характеристик ✅ В игре
+## Seven stats ✅ In game
 
-У героя семь основных характеристик. Каждая отвечает за свою часть силы героя в бою,
-его выживаемость или экономическую деятельность.
+A hero has seven main stats. Each one covers its own part of the hero's battle power,
+survival or economic activity.
 
-| Характеристика | Что даёт |
+| Stat | What it gives |
 | --- | --- |
-| ✊ Сила | Физический урон, урон умений на Силу и отрядов, чей основной атрибут — Сила. Шанс **парирования** |
-| 🪶 Ловкость | Урон умений на Ловкость и отрядов, чей основной атрибут — Ловкость. Шанс **уклонения** |
-| 📖 Интеллект | Запас **маны**, урон заклинаний на Интеллект и отрядов, чей основной атрибут — Интеллект |
-| 🎯 Мастерство | Шанс попасть по тому, кто парирует или уклоняется. Шанс **особых эффектов** |
-| ⏳ Инициатива | Очерёдность и частота ходов в бою |
-| ❤️ Здоровье | Количество очков жизни героя |
-| ⚒️ Ремесло | Эффективность ремесла: производство, торговля, починка |
+| ✊ Strength | Physical damage, damage of Strength skills and of stacks whose main attribute is Strength. **Parry** chance |
+| 🪶 Dexterity | Damage of Dexterity skills and of stacks whose main attribute is Dexterity. **Dodge** chance |
+| 📖 Intellect | **Mana** pool, damage of Intellect spells and of stacks whose main attribute is Intellect |
+| 🎯 Mastery | Chance to hit those who parry or dodge. Chance of **special effects** |
+| ⏳ Initiative | Turn order and turn frequency in battle |
+| ❤️ Health | The hero's hit points |
+| ⚒️ Craft | Crafting efficiency: production, trade, repair |
 
-Важно:
+Important:
 
-- **Мана** — расходуемый боевой ресурс, а не характеристика. Её максимум зависит от Интеллекта.
-- Характеристики **«Сила магии»** или «Сила заклинаний» в игре нет.
-- Прежняя характеристика «Стойкость» заменена на **Здоровье**: оно даёт только очки жизни.
+- **Mana** is a battle resource that gets spent, not a stat. Its maximum depends on Intellect.
+- There is no **"Magic Power"** or "Spell Power" stat in the game.
+- The old "Toughness" stat was replaced by **Health**: it only gives hit points.
 
-✅ На странице героя наведите мышь на характеристику (на телефоне — нажмите): подсказка покажет,
-что она даёт именно вашему герою, по формуле с подставленными числами, и откуда взялось значение.
+✅ On the hero page, hover a stat (tap it on a phone): the tooltip shows
+what it gives your hero, with the formula filled in with your numbers, and where the value comes from.
 
-## Подробно
+## In detail
 
-### Сила
+### Strength
 
-Физическая мощь героя. Даёт сразу атаку и защиту:
+The hero's physical might. It gives both offense and defense:
 
-1. Увеличивает урон.
-2. Увеличивает шанс **парирования** — отразить атаку, если её можно парировать.
+1. Increases damage.
+2. Increases the chance to **parry**, deflecting an attack that can be parried.
 
-✅ Сейчас: парировать можно только физические атаки в ближнем бою (врага-героя и отряды, которые бьют вплотную).
+✅ Now: only physical melee attacks can be parried (by an enemy hero and by stacks that strike up close).
 
-### Ловкость
+### Dexterity
 
-Тоже атака и защита, но с другой защитной механикой:
+Also offense and defense, but with a different defensive mechanic:
 
-1. Увеличивает урон.
-2. Увеличивает шанс **уклонения** — избежать атаки, если от неё можно уклониться.
+1. Increases damage.
+2. Increases the chance to **dodge**, avoiding an attack that can be dodged.
 
-✅ Сейчас: уклониться можно от любой физической атаки, в том числе выстрела отряда.
+✅ Now: any physical attack can be dodged, including a stack's shot.
 
-### Интеллект
+### Intellect
 
-Определяет максимальный запас маны. Мана тратится на заклинания и способности,
-которым нужен магический ресурс. Интеллект также усиливает заклинания на Интеллект
-и отряды, чей основной атрибут — Интеллект.
+Sets the maximum mana pool. Mana is spent on spells and abilities
+that need a magic resource. Intellect also boosts Intellect spells
+and stacks whose main attribute is Intellect.
 
-### Мастерство
+### Mastery
 
-Точность и эффективность атак и способностей. Три функции:
+Accuracy and effectiveness of attacks and abilities. Three functions:
 
-1. **Против парирования** — повышает шанс попасть по противнику, который умеет парировать.
-2. **Против уклонения** — повышает шанс попасть по противнику, который умеет уклоняться.
-3. **Особые эффекты** — повышает шанс срабатывания дополнительных эффектов атак, способностей,
-   оружия и артефактов. Их список будет определён отдельно.
+1. **Against parry**: raises the chance to hit an opponent who can parry.
+2. **Against dodge**: raises the chance to hit an opponent who can dodge.
+3. **Special effects**: raises the chance that extra effects of attacks, abilities,
+   weapons and artifacts trigger. Their list will be defined separately.
 
-Мастерство — универсальный ответ на героев с высокой Силой или Ловкостью.
+Mastery is the universal answer to heroes with high Strength or Dexterity.
 
-### Инициатива
+### Initiative
 
-Очерёдность действий в пошаговом бою. Развивается через гильдии **Преступный синдикат**
-и **Охота за головами**. Точная формула будет определена при балансировке.
+The order of actions in turn-based battle. It is developed through the **Criminal Syndicate**
+and **Bounty Hunters** guilds. The exact formula will be set during balancing.
 
-### Здоровье
+### Health
 
-Максимальное количество очков жизни. Основной герой сам участвует в бою, поэтому запас
-здоровья важен для выживания.
+Maximum hit points. The main hero fights in the battle in person, so the health pool
+matters for survival.
 
-### Ремесло
+### Craft
 
-Эффективность в профессиях и экономике. Развивается через **Гильдию ремесленников**.
-📝 Конкретное влияние на производство, торговлю и починку будет разработано позже.
+Efficiency in professions and the economy. It is developed through the **Craftsmen's Guild**.
+📝 The exact effect on production, trade and repair will be designed later.
 
-## Как характеристики встречаются в бою
+## How stats meet in battle
 
-Физические атаки и защиту формируют три характеристики:
+Physical offense and defense come from three stats:
 
-- **Сила** — урон и парирование;
-- **Ловкость** — урон и уклонение;
-- **Мастерство** — пробивает парирование и уклонение, повышает шанс особых эффектов.
+- **Strength**: damage and parry;
+- **Dexterity**: damage and dodge;
+- **Mastery**: breaks through parry and dodge, raises the chance of special effects.
 
-Пример: герой с высокой Силой часто парирует, но противник с высоким Мастерством
-легче пробивает такую защиту. Так же и с Ловкостью и уклонением.
+Example: a hero with high Strength parries often, but an opponent with high Mastery
+gets through that defense more easily. The same goes for Dexterity and dodge.
 
-## Временные формулы ✅ В игре
+## Temporary formulas ✅ In game
 
-Эти цифры работают уже сейчас, но поменяются после балансировки.
+These numbers already work, but will change after balancing.
 
-| Показатель | Временная формула |
+| Figure | Temporary formula |
 | --- | --- |
-| Очки жизни | 40 + 6 × Здоровье |
-| Мана | 40 + 4 × Интеллект |
-| Парирование | 1% за каждую Силу сверх 10, не больше 25% |
-| Уклонение | 1% за каждую Ловкость сверх 10, не больше 25% |
-| Мастерство против защиты | каждое очко Мастерства атакующего снижает парирование и уклонение цели на 1% (не ниже 0) |
-| Особые эффекты | +1% к шансу за каждое очко Мастерства (пока в игре нет эффектов со случайным шансом) |
-| Урон отрядов | +1% урона за каждое очко основного атрибута отряда у героя сверх 10 |
-| Урон умений | сила умения × характеристика умения (Сила, Ловкость или Интеллект) |
-| Перемещение | 4 клетки + 1 за каждые 10 Инициативы сверх 10 (не больше +2) |
-| Прибавка к частоте ходов | 1% за каждую Инициативу сверх 10, не больше 15% |
+| Hit points | 40 + 6 × Health |
+| Mana | 40 + 4 × Intellect |
+| Parry | 1% per point of Strength above 10, at most 25% |
+| Dodge | 1% per point of Dexterity above 10, at most 25% |
+| Mastery vs defense | each point of the attacker's Mastery lowers the target's parry and dodge by 1% (not below 0) |
+| Special effects | +1% chance per point of Mastery (there are no random-chance effects in the game yet) |
+| Stack damage | +1% damage per point of the hero's stat matching the stack's main attribute, above 10 |
+| Skill damage | skill power × the skill's stat (Strength, Dexterity or Intellect) |
+| Movement | 4 cells + 1 per 10 Initiative above 10 (at most +2) |
+| Turn frequency bonus | 1% per point of Initiative above 10, at most 15% |
 
-Пример: у цели 12% уклонения, у атакующего 5 Мастерства — шанс уклониться становится 7%.
+Example: the target has 12% dodge, the attacker has 5 Mastery, so the dodge chance becomes 7%.
 
-### Откуда берутся значения
+### Where the values come from
 
-- На 1 уровне Сила, Ловкость, Интеллект, Инициатива и Здоровье равны **10**, Мастерство и Ремесло — **0**.
-- За каждый уровень героя: **+1 Здоровье**, за каждый второй: **+1 Инициатива**.
-- Боевые направления героя добавляют свои характеристики (см. [Классы](/wiki/classes)).
-- **Гильдии** добавляют характеристики за свои уровни (см. [Гильдии](/wiki/guilds)).
+- At level 1, Strength, Dexterity, Intellect, Initiative and Health are **10**, Mastery and Craft are **0**.
+- Every hero level: **+1 Health**; every second level: **+1 Initiative**.
+- The hero's combat paths add their own stats (see [Classes](/wiki/classes)).
+- **Guilds** add stats for their levels (see [Guilds](/wiki/guilds)).
 
-### Основной атрибут отрядов
+### Main attribute of stacks
 
-Пока у войск нет собственных атрибутов, он зависит от роли отряда:
+Until troops have their own attributes, it depends on the stack's role:
 
-| Роль отряда | Основной атрибут |
+| Stack role | Main attribute |
 | --- | --- |
-| Ближний бой, осадные орудия | Сила |
-| Стрелки, летающие | Ловкость |
-| Заклинатели | Интеллект |
+| Melee, siege engines | Strength |
+| Shooters, flyers | Dexterity |
+| Casters | Intellect |
 
-### Броня
+### Armor
 
-Броня больше не зависит от характеристики. Временно: физическая броня **3 × (9 + уровень)**,
-магическая **2 × (9 + уровень) + Интеллект**, плюс броня направлений и бонусы специализаций.
+Armor no longer depends on a stat. For now: physical armor **3 × (9 + level)**,
+magic armor **2 × (9 + level) + Intellect**, plus armor from paths and specialization bonuses.
 
-## Зафиксированные положения
+## Settled points
 
-1. Семь основных характеристик: Сила, Ловкость, Интеллект, Мастерство, Инициатива, Здоровье, Ремесло.
-2. Сила повышает урон и шанс парирования.
-3. Ловкость повышает урон и шанс уклонения.
-4. Интеллект увеличивает запас маны.
-5. Мана — не отдельная характеристика.
-6. Мастерство повышает шанс попасть по тем, кто парирует или уклоняется, и шанс особых эффектов.
-7. Характеристики «Сила магии» нет.
-8. Шесть гильдий с разными видами деятельности.
-9. Каждый игрок управляет в бою только одним основным героем.
-10. Точные формулы определяются на этапе балансировки.
+1. Seven main stats: Strength, Dexterity, Intellect, Mastery, Initiative, Health, Craft.
+2. Strength raises damage and parry chance.
+3. Dexterity raises damage and dodge chance.
+4. Intellect increases the mana pool.
+5. Mana is not a separate stat.
+6. Mastery raises the chance to hit those who parry or dodge, and the chance of special effects.
+7. There is no "Magic Power" stat.
+8. Six guilds with different activities.
+9. Each player controls only one main hero in battle.
+10. Exact formulas are set during balancing.

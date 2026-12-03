@@ -1,72 +1,72 @@
-# Фракции и армия
+# Factions and armies
 
-✅ **В игре.** Все названия фракций, героев и войск рабочие.
+✅ **In game.** All faction, hero and troop names are working names.
 
-Ниже — все герои и войска фракций с портретами, а после них подробные правила и таблицы.
-Портреты пока в основном рисованные заглушки, но у каждого существа свой силуэт: по фигуре видно, зверь это, всадник, скелет или орудие.
-✅ У первых трёх ступеней Ордена Рассвета уже настоящие картинки и анимации в бою.
+Below are all faction heroes and troops with portraits, followed by detailed rules and tables.
+The portraits are mostly drawn placeholders for now, but each creature has its own silhouette: you can tell by the figure whether it is a beast, a rider, a skeleton or an engine.
+✅ The first three tiers of the Order of Dawn already have real pictures and battle animations.
 
-## Как устроено
+## How it works
 
-- При первом входе вы выбираете **одну из 4 фракций**. Фракцию и героя можно **сменить в любой момент вне боя, бесплатно**
-  (кнопка «Сменить фракцию или героя» на странице героя). При смене фракции армия заменяется
-  стартовой армией новой фракции, при смене героя внутри фракции армия остаётся.
-- Внутри фракции вы выбираете **одного из 4 героев**. Герой **заменяет выбор классов**: у него свои
-  боевые направления (один или два класса со специализацией), от них зависят характеристики и умения в бою.
-  Ранги растут сами с уровнем: 1 + 1 за каждый 3-й уровень, второе направление открывается на 6 уровне
-  и получает треть рангов. Умения и таланты по-прежнему выбираете вы.
-- У каждого героя своя **реликвия** (📝 пока только показывается) и **бонус армии**.
-  ✅ Большинство бонусов армии работает в бою (см. «Метки войск и бонусы героев» ниже).
-- У каждой фракции **фиксированный набор войск: 7 ступеней**, на каждой ступени **два вида** существ.
-  ✅ У Ордена Рассвета на I и II ступени теперь по одному виду, а на III — три вида на выбор.
-- Состав армии вы собираете сами на странице **«Армия»** (`/army`): какие войска взять и сколько.
-- В армии до **7 отрядов**, каждый вид войск — одним отрядом. Можно брать несколько видов одной ступени.
-- Сколько войск можно вести, решает **лидерство**: 60 + 30 за каждый уровень героя
-  (1 уровень — 90, 5 — 210, 10 — 360, 12 — 420, 20 — 660).
-  Каждое существо тратит лидерство: ступень I — 1, II — 2, III — 4, IV — 7, V — 12, VI — 20, VII — 35.
-- Ступени открываются с уровнем героя: I и II — сразу, III — с 3, IV — с 5, V — с 7, VI — с 9, VII — с 12 уровня.
-- После выбора фракции герой получает стартовую армию: первый вид каждой открытой ступени,
-  лидерство поровну между ними. Кнопка «Распределить поровну» на странице армии делает так же.
-- ✅ Армия **воюет в бою**: как это работает — в разделе [Бой](/wiki/battle). ✅ Бонусы героев армии работают в бою, 📝 реликвии пока только показываются.
+- On first login you choose **one of 4 factions**. You can **change the faction and hero at any time outside battle, for free**
+  (the "Change faction or hero" button on the hero page). Changing the faction replaces the army with
+  the new faction's starter army; changing the hero within the faction keeps the army.
+- Within the faction you choose **one of 4 heroes**. The hero **replaces choosing classes**: they have their own
+  combat paths (one or two classes with a specialization), which decide the stats and skills in battle.
+  Ranks grow with level on their own: 1 + 1 every 3rd level; the second path unlocks at level 6
+  and gets a third of the ranks. You still choose skills and talents yourself.
+- Each hero has their own **relic** (📝 shown only for now) and an **army bonus**.
+  ✅ Most army bonuses work in battle (see "Troop tags and hero bonuses" below).
+- Each faction has a **fixed set of troops: 7 tiers**, with **two kinds** of creatures per tier.
+  ✅ The Order of Dawn now has one kind on tiers I and II, and three to choose from on tier III.
+- You build your army yourself on the **Army** page (`/army`): which troops to take and how many.
+- An army has up to **7 stacks**, one stack per kind of troop. You can take several kinds from one tier.
+- How many troops you can lead depends on **leadership**: 60 + 30 per hero level
+  (level 1: 90, 5: 210, 10: 360, 12: 420, 20: 660).
+  Each creature costs leadership: tier I: 1, II: 2, III: 4, IV: 7, V: 12, VI: 20, VII: 35.
+- Tiers unlock with hero level: I and II right away, III at 3, IV at 5, V at 7, VI at 9, VII at level 12.
+- After choosing a faction, the hero gets a starter army: the first kind of each open tier,
+  with leadership split evenly between them. The "Split evenly" button on the army page does the same.
+- ✅ The army **fights in battle**: how it works is in [Battle](/wiki/battle). ✅ Hero army bonuses work in battle; 📝 relics are only shown for now.
 
-## Метки войск и бонусы героев
+## Troop tags and hero bonuses
 
-✅ **В игре.** У каждого существа есть **метки** — кто оно: пехота, стрелок, шаман, зверь и так далее.
-На странице «Армия» метки видны цветными значками под именем, при наведении (на телефоне — нажатии)
-появляется подсказка. Кнопки «Показать: …» над списком войск подсвечивают войска с одной меткой.
+✅ **In game.** Each creature has **tags** saying what it is: infantry, shooter, shaman, beast and so on.
+On the Army page, tags are colored chips under the name; hovering (tapping on a phone)
+shows a tooltip. The "Show: …" buttons above the troop list highlight troops with one tag.
 
-| Метка | Кто это |
+| Tag | What it is |
 | --- | --- |
-| Пехота | Пеший боец ближнего боя: идёт к врагу и бьёт вплотную. |
-| Стрелок | Бьёт издалека и не получает ответного удара. |
-| Заклинатель | Магический отряд, урон растёт от Интеллекта героя. |
-| Летает | Перелетает через препятствия и других существ. |
-| Осадное | Медленное орудие, бьёт издалека. |
-| Всадник | Боец верхом: на коне, волке, вепре или гиппогрифе. |
-| Зверь | Животное или чудище: волки, пантеры, грифоны, драконы, а также их наездники. |
-| Шаман | Колдуны кланов: знахари, тотемщики и огры-чародеи. |
-| Нежить | Мёртвые, поднятые магией. Все войска Ковена Тлена. |
-| Древень | Живые деревья Лесного Круга. |
+| Infantry | A melee foot soldier: walks up to the enemy and strikes up close. |
+| Shooter | Strikes from afar and takes no counterattack. |
+| Caster | A magic stack; its damage grows with the hero's Intellect. |
+| Flyer | Flies over obstacles and other creatures. |
+| Siege | A slow engine that strikes from afar. |
+| Rider | A mounted fighter: on a horse, wolf, boar or hippogryph. |
+| Beast | An animal or monster: wolves, panthers, griffins, dragons, and their riders. |
+| Shaman | Clan sorcerers: witch doctors, totemists and ogre magi. |
+| Undead | The dead raised by magic. All Coven of Rot troops. |
+| Treant | Living trees of the Grove Circle. |
 
-Метки ставятся по роли и облику: пеший боец ближнего боя — пехота, верхом — всадник,
-животное или чудище — зверь (наездники волков, вепрей и гиппогрифов тоже звери), живое дерево — древень.
-Все войска Ковена Тлена — нежить. Шаманы — Знахарь, Тотемщик и Огр-чародей Кланов Пепла.
+Tags follow role and look: a melee foot soldier is infantry, a mounted one is a rider,
+an animal or monster is a beast (wolf, boar and hippogryph riders are beasts too), a living tree is a treant.
+All Coven of Rot troops are undead. The shamans are the Ash Clans' Witch Doctor, Totemist and Ogre Mage.
 
-**Бонус героя** действует на войска с нужной меткой. На странице «Армия» он показан под героем
-вместе со списком подходящих войск, а карточки таких войск подсвечены золотом с лентой «★ бонус»;
-в характеристиках карточки уже видно значение с бонусом (например, «Урон 3–5 +15%»).
+**The hero bonus** works on troops with the matching tag. On the Army page it is shown under the hero
+together with the list of matching troops, and the cards of those troops are highlighted in gold with a "★ bonus" ribbon;
+the card's stats already show the value with the bonus (for example, "Damage 3–5 +15%").
 
-✅ В бою работают бонусы: к атаке, защите и скорости (прибавка к числу), к урону и здоровью
-(в процентах), а «-1 к защите врагов» — на все отряды противника. Бонус бота тоже работает.
-📝 Пока не работают: «+10% к сопротивлению магии», «+10% урона при здоровье ниже половины»,
-«+10% к поднятию нежити» и «+5% вампиризма» — для них ещё нет механики в бою.
+✅ Bonuses that work in battle: attack, defense and speed (added to the number), damage and health
+(in percent), and "-1 enemy defense" on all enemy stacks. The bot's bonus works too.
+📝 Not working yet: "+10% magic resistance", "+10% damage below half health",
+"+10% undead raising" and "+5% life drain"; there is no battle mechanic for them yet.
 
-## Характеристики войск
+## Troop stats
 
-Базовые цифры зависят от ступени, у каждого вида есть небольшие отличия (крепче, быстрее, сильнее).
-Пример для первого вида каждой ступени Ордена Рассвета:
+The base numbers depend on the tier; each kind has small differences (tougher, faster, stronger).
+Example for the first kind of each Order of Dawn tier:
 
-| Ступень | Здоровье | Атака | Защита | Урон |
+| Tier | Health | Attack | Defense | Damage |
 | --- | --- | --- | --- | --- |
 | I | 6 | 3 | 2 | 1–2 |
 | II | 10 | 5 | 4 | 2–3 |
@@ -76,138 +76,137 @@
 | VI | 90 | 17 | 16 | 12–20 |
 | VII | 180 | 22 | 21 | 25–35 |
 
-На карточке войска каждая характеристика подписана: ❤️ Здоровье (одного существа), ⚔️ Атака, 🛡️ Защита,
-💥 Урон (одного существа за удар), ⏳ Инициатива, 👣 Скорость (клеток за ход), 👑 — лидерство за существо.
+Each stat on a troop card is labeled: ❤️ Health (of one creature), ⚔️ Attack, 🛡️ Defense,
+💥 Damage (of one creature per hit), ⏳ Initiative, 👣 Speed (cells per turn), 👑 leadership per creature.
 
-Скорость зависит от роли: летающие 7, ближний бой и заклинатели 4, стрелки 3, осадные орудия 2. Инициатива у всех 10 ± отличия вида.
+Speed depends on the role: flyers 7, melee and casters 4, shooters 3, siege engines 2. Initiative is 10 for everyone ± the kind's differences.
 
-✅ **Основной атрибут отряда** тоже пока зависит от роли: ближний бой и осадные орудия — Сила,
-стрелки и летающие — Ловкость, заклинатели — Интеллект. Отряд наносит на 1% больше урона
-за каждое очко этой характеристики героя сверх 10 (см. [Характеристики](/wiki/stats)).
+✅ **A stack's main attribute** also depends on the role for now: melee and siege engines use Strength,
+shooters and flyers Dexterity, casters Intellect. A stack deals 1% more damage
+per point of that hero stat above 10 (see [Stats](/wiki/stats)).
 
-## Боевые направления героев
+## Heroes' combat paths
 
-| Фракция | Герой | Направления | На 1 ур. | На 6 ур. | На 12 ур. |
+| Faction | Hero | Paths | At lv. 1 | At lv. 6 | At lv. 12 |
 | --- | --- | --- | --- | --- | --- |
-| Орден Рассвета | Паладин | Воин (Щит и меч) + Монах (Жрец Света) | Воин I | Воин II + Монах I = Паладин | Воин IV + Монах I = Паладин |
-| Орден Рассвета | Архимаг | Маг (Огонь) | Маг I | Маг III | Маг V |
-| Орден Рассвета | Маршал | Воин (Парное оружие) | Воин I | Воин III | Воин V |
-| Орден Рассвета | Инквизитор | Монах (Жрец Света) + Воин (Двуручное оружие) | Монах I | Монах II + Воин I = Паладин | Монах IV + Воин I = Паладин |
-| Кланы Пепла | Вождь | Воин (Двуручное оружие) + Монах (Боевые искусства) | Воин I | Воин II + Монах I = Паладин | Воин IV + Монах I = Паладин |
-| Кланы Пепла | Шаман бури | Маг (Молния) + Монах (Врачевание) | Маг I | Маг II + Монах I = Маг/Монах | Маг IV + Монах I = Маг/Монах |
-| Кланы Пепла | Укротитель | Воин (Парное оружие) | Воин I | Воин III | Воин V |
-| Кланы Пепла | Берсерк | Воин (Двуручное оружие) | Воин I | Воин III | Воин V |
-| Ковен Тлена | Некромант | Маг (Лёд) | Маг I | Маг III | Маг V |
-| Ковен Тлена | Рыцарь тлена | Воин (Двуручное оружие) + Маг (Лёд) | Воин I | Воин II + Маг I = Боевой маг | Воин IV + Маг I = Боевой маг |
-| Ковен Тлена | Костяной лорд | Маг (Земля) | Маг I | Маг III | Маг V |
-| Ковен Тлена | Вампирша | Монах (Боевые искусства) + Маг (Огонь) | Монах I | Монах II + Маг I = Маг/Монах | Монах IV + Маг I = Маг/Монах |
-| Лесной Круг | Верховный друид | Монах (Врачевание) + Маг (Земля) | Монах I | Монах II + Маг I = Маг/Монах | Монах IV + Маг I = Маг/Монах |
-| Лесной Круг | Охотница | Воин (Парное оружие) | Воин I | Воин III | Воин V |
-| Лесной Круг | Страж рощи | Воин (Щит и меч) + Монах (Врачевание) | Воин I | Воин II + Монах I = Паладин | Воин IV + Монах I = Паладин |
-| Лесной Круг | Жрица луны | Монах (Жрец Света) + Маг (Воздух) | Монах I | Монах II + Маг I = Маг/Монах | Монах IV + Маг I = Маг/Монах |
+| Order of Dawn | Paladin | Warrior (Sword and Shield) + Monk (Priest of Light) | Warrior I | Warrior II + Monk I = Paladin | Warrior IV + Monk I = Paladin |
+| Order of Dawn | Archmage | Mage (Fire) | Mage I | Mage III | Mage V |
+| Order of Dawn | Marshal | Warrior (Dual Wield) | Warrior I | Warrior III | Warrior V |
+| Order of Dawn | Inquisitor | Monk (Priest of Light) + Warrior (Two-Handed) | Monk I | Monk II + Warrior I = Paladin | Monk IV + Warrior I = Paladin |
+| Ash Clans | Warlord | Warrior (Two-Handed) + Monk (Martial Arts) | Warrior I | Warrior II + Monk I = Paladin | Warrior IV + Monk I = Paladin |
+| Ash Clans | Storm Shaman | Mage (Lightning) + Monk (Healer) | Mage I | Mage II + Monk I = Mage/Monk | Mage IV + Monk I = Mage/Monk |
+| Ash Clans | Beastmaster | Warrior (Dual Wield) | Warrior I | Warrior III | Warrior V |
+| Ash Clans | Berserker | Warrior (Two-Handed) | Warrior I | Warrior III | Warrior V |
+| Coven of Rot | Necromancer | Mage (Ice) | Mage I | Mage III | Mage V |
+| Coven of Rot | Rot Knight | Warrior (Two-Handed) + Mage (Ice) | Warrior I | Warrior II + Mage I = Battle Mage | Warrior IV + Mage I = Battle Mage |
+| Coven of Rot | Bone Lord | Mage (Earth) | Mage I | Mage III | Mage V |
+| Coven of Rot | Vampiress | Monk (Martial Arts) + Mage (Fire) | Monk I | Monk II + Mage I = Mage/Monk | Monk IV + Mage I = Mage/Monk |
+| Grove Circle | Archdruid | Monk (Healer) + Mage (Earth) | Monk I | Monk II + Mage I = Mage/Monk | Monk IV + Mage I = Mage/Monk |
+| Grove Circle | Huntress | Warrior (Dual Wield) | Warrior I | Warrior III | Warrior V |
+| Grove Circle | Grove Warden | Warrior (Sword and Shield) + Monk (Healer) | Warrior I | Warrior II + Monk I = Paladin | Warrior IV + Monk I = Paladin |
+| Grove Circle | Moon Priestess | Monk (Priest of Light) + Mage (Air) | Monk I | Monk II + Mage I = Mage/Monk | Monk IV + Mage I = Mage/Monk |
 
-Одинаковая пара классов даёт один и тот же гибрид (например, Паладин у Паладина и Инквизитора),
-пока у гибридов нет своих вариантов для каждого героя.
+The same pair of classes gives the same hybrid (for example, Paladin for both the Paladin and the Inquisitor),
+until hybrids get their own variants for each hero.
 
-## Фракции
+## Factions
 
-### Орден Рассвета — «Сталь и свет»
+### Order of Dawn: "Steel and Light"
 
-Союз людей, дворфов и эльфов: стойкая пехота, стрелки, маги, рыцари и небесные стражи.
+An alliance of humans, dwarves and elves: steadfast infantry, shooters, mages, knights and sky guardians.
 
-**Герои**
+**Heroes**
 
-| Герой | Кто это | Реликвия | Бонус армии | На кого действует |
+| Hero | Who they are | Relic | Army bonus | Applies to |
 | --- | --- | --- | --- | --- |
-| Паладин | Ведёт рыцарей в первом ряду, лечит и защищает войска. | Клинок Зари: Удары героя накладывают Световую метку. | +2 к защите пехоты | Пехотинец, Эльф-гвардеец |
-| Архимаг | Сильнейший заклинатель ордена, усиливает магов. | Посох Семи Звёзд: Заклинания стоят меньше маны. | +20% урона заклинателей | Эльф-жрец, Чародейка, Серафим |
-| Маршал | Мастер строя и залпов, ведёт стрелков. | Знамя Первого Полка: Стрелки получают +1 к инициативе. | +1 к атаке стрелков | Дворф-стрелок |
-| Инквизитор | Охотник на нечисть, ослабляет вражескую магию. | Печать Очищения: Снимает с войск вражеские проклятия. | +10% к сопротивлению магии | вся армия 📝 пока не действует в бою |
+| Paladin | Leads the knights in the front line, heals and protects the troops. | Dawnblade: the hero's strikes apply the Mark of Light. | +2 infantry defense | Footman, Elf Guardsman |
+| Archmage | The order's strongest spellcaster, empowers mages. | Staff of Seven Stars: spells cost less mana. | +20% caster damage | Elf Priest, Sorceress, Seraph |
+| Marshal | A master of formations and volleys, leads the shooters. | Banner of the First Regiment: shooters get +1 initiative. | +1 shooter attack | Dwarf Rifleman |
+| Inquisitor | A hunter of the unholy, weakens enemy magic. | Seal of Purification: removes enemy curses from the troops. | +10% magic resistance | whole army 📝 not active in battle yet |
 
-**Войска**
+**Troops**
 
-| Ступень | Вариант 1 | Вариант 2 | Лидерство за существо |
+| Tier | Option 1 | Option 2 | Leadership per creature |
 | --- | --- | --- | --- |
-| I (с 1 ур.) | Пехотинец (Пехота) | — | 1 |
-| II (с 1 ур.) | Дворф-стрелок (Стрелок) | — | 2 |
-| III (с 3 ур.) | Эльф-жрец (Заклинатель) | Чародейка (Заклинатель), Эльф-гвардеец (Пехота) | 4 |
-| IV (с 5 ур.) | Грифон (Летает, Зверь) | Пегас (Летает, Зверь) | 7 |
-| V (с 7 ур.) | Рыцарь (Всадник) | Кирасир (Всадник) | 12 |
-| VI (с 9 ур.) | Требушет (Осадное) | Баллиста (Осадное) | 20 |
-| VII (с 12 ур.) | Небесный страж (Летает) | Серафим (Заклинатель) | 35 |
+| I (from lv. 1) | Footman (Infantry) | — | 1 |
+| II (from lv. 1) | Dwarf Rifleman (Shooter) | — | 2 |
+| III (from lv. 3) | Elf Priest (Caster) | Sorceress (Caster), Elf Guardsman (Infantry) | 4 |
+| IV (from lv. 5) | Griffin (Flyer, Beast) | Pegasus (Flyer, Beast) | 7 |
+| V (from lv. 7) | Knight (Rider) | Cuirassier (Rider) | 12 |
+| VI (from lv. 9) | Trebuchet (Siege) | Ballista (Siege) | 20 |
+| VII (from lv. 12) | Sky Guardian (Flyer) | Seraph (Caster) | 35 |
 
-### Кланы Пепла — «Сила и ярость»
+### Ash Clans: "Strength and Fury"
 
-Степные кланы: живучие бойцы, звери, шаманы и огромные чудища.
+Steppe clans: hardy fighters, beasts, shamans and huge monsters.
 
-**Герои**
+**Heroes**
 
-| Герой | Кто это | Реликвия | Бонус армии | На кого действует |
+| Hero | Who they are | Relic | Army bonus | Applies to |
 | --- | --- | --- | --- | --- |
-| Вождь | Ведёт орду в атаку, усиливает ближний бой. | Топор Первого Костра: Каждый третий удар героя бьёт дважды. | +2 к атаке пехоты | Налётчик, Рубака, Огр-громила |
-| Шаман бури | Призывает молнии и лечит воинов. | Тотем Грома: Молния прыгает на соседнюю цель. | +15% урона шаманов | Знахарь, Тотемщик, Огр-чародей |
-| Укротитель | Ездит на волке, ведёт зверей и всадников. | Клык Старого Волка: Звери получают +1 к скорости. | +1 к скорости зверей | Волчий всадник, Наездник на вепре, Виверна, Боевой мамонт |
-| Берсерк | Чем меньше здоровья, тем сильнее бьёт. | Цепной молот: Убийство отряда даёт дополнительный ход. | +10% урона при здоровье ниже половины | вся армия 📝 пока не действует в бою |
+| Warlord | Leads the horde into the attack, boosts melee. | Axe of the First Fire: every third strike of the hero hits twice. | +2 infantry attack | Raider, Brute, Ogre Thug |
+| Storm Shaman | Calls down lightning and heals warriors. | Thunder Totem: lightning jumps to an adjacent target. | +15% shaman damage | Witch Doctor, Totemist, Ogre Mage |
+| Beastmaster | Rides a wolf, leads beasts and riders. | Fang of the Old Wolf: beasts get +1 speed. | +1 beast speed | Wolf Rider, Boar Rider, Wyvern, War Mammoth |
+| Berserker | The less health, the harder the hits. | Chain Hammer: destroying a stack grants an extra turn. | +10% damage below half health | whole army 📝 not active in battle yet |
 
-**Войска**
+**Troops**
 
-| Ступень | Вариант 1 | Вариант 2 | Лидерство за существо |
+| Tier | Option 1 | Option 2 | Leadership per creature |
 | --- | --- | --- | --- |
-| I (с 1 ур.) | Налётчик (Пехота) | Рубака (Пехота) | 1 |
-| II (с 1 ур.) | Метатель топоров (Стрелок) | Пращник (Стрелок) | 2 |
-| III (с 3 ур.) | Знахарь (Заклинатель, Шаман) | Тотемщик (Заклинатель, Шаман) | 4 |
-| IV (с 5 ур.) | Волчий всадник (Всадник, Зверь) | Наездник на вепре (Всадник, Зверь) | 7 |
-| V (с 7 ур.) | Огр-громила (Пехота) | Огр-чародей (Заклинатель, Шаман) | 12 |
-| VI (с 9 ур.) | Камнемёт (Осадное) | Таран (Осадное) | 20 |
-| VII (с 12 ур.) | Виверна (Летает, Зверь) | Боевой мамонт (Зверь) | 35 |
+| I (from lv. 1) | Raider (Infantry) | Brute (Infantry) | 1 |
+| II (from lv. 1) | Axe Thrower (Shooter) | Slinger (Shooter) | 2 |
+| III (from lv. 3) | Witch Doctor (Caster, Shaman) | Totemist (Caster, Shaman) | 4 |
+| IV (from lv. 5) | Wolf Rider (Rider, Beast) | Boar Rider (Rider, Beast) | 7 |
+| V (from lv. 7) | Ogre Thug (Infantry) | Ogre Mage (Caster, Shaman) | 12 |
+| VI (from lv. 9) | Catapult (Siege) | Battering Ram (Siege) | 20 |
+| VII (from lv. 12) | Wyvern (Flyer, Beast) | War Mammoth (Beast) | 35 |
 
-### Ковен Тлена — «Смерть служит нам»
+### Coven of Rot: "Death Serves Us"
 
-Повелители нежити: дешёвые толпы, призраки и костяные драконы.
+Masters of the undead: cheap hordes, ghosts and bone dragons.
 
-**Герои**
+**Heroes**
 
-| Герой | Кто это | Реликвия | Бонус армии | На кого действует |
+| Hero | Who they are | Relic | Army bonus | Applies to |
 | --- | --- | --- | --- | --- |
-| Некромант | Поднимает павших врагов в армию. | Череп Шёпотов: После боя часть павших встаёт скелетами. | +10% к поднятию нежити | вся армия 📝 пока не действует в бою |
-| Рыцарь тлена | Мёртвый рыцарь, ведёт конницу мертвецов. | Хладный меч: Удар замедляет цель. | +2 к атаке всадников | Всадник-мертвец |
-| Костяной лорд | Древний маг, его проклятия ослабляют врага. | Филактерия: Один раз за бой герой встаёт после смерти. | -1 к защите врагов | все отряды врага |
-| Вампирша | Пьёт жизнь врагов и лечит свои отряды. | Кубок Алой Ночи: Удары героя восстанавливают здоровье. | +5% вампиризма | вся армия 📝 пока не действует в бою |
+| Necromancer | Raises fallen enemies into the army. | Skull of Whispers: after battle some of the fallen rise as skeletons. | +10% undead raising | whole army 📝 not active in battle yet |
+| Rot Knight | A dead knight who leads the cavalry of the dead. | Frostbound Sword: its strike slows the target. | +2 rider attack | Dead Rider |
+| Bone Lord | An ancient mage whose curses weaken the enemy. | Phylactery: once per battle the hero rises after death. | -1 enemy defense | all enemy stacks |
+| Vampiress | Drains enemies' life and heals her stacks. | Chalice of the Crimson Night: the hero's strikes restore health. | +5% life drain | whole army 📝 not active in battle yet |
 
-**Войска**
+**Troops**
 
-| Ступень | Вариант 1 | Вариант 2 | Лидерство за существо |
+| Tier | Option 1 | Option 2 | Leadership per creature |
 | --- | --- | --- | --- |
-| I (с 1 ур.) | Скелет (Пехота, Нежить) | Гуль (Пехота, Нежить) | 1 |
-| II (с 1 ур.) | Скелет-лучник (Стрелок, Нежить) | Чумной плевун (Стрелок, Зверь, Нежить) | 2 |
-| III (с 3 ур.) | Призрак (Летает, Нежить) | Банши (Заклинатель, Нежить) | 4 |
-| IV (с 5 ур.) | Горгулья (Летает, Зверь, Нежить) | Нетопырь (Летает, Зверь, Нежить) | 7 |
-| V (с 7 ур.) | Мясной голем (Пехота, Нежить) | Всадник-мертвец (Всадник, Нежить) | 12 |
-| VI (с 9 ур.) | Костемёт (Осадное, Нежить) | Чумная телега (Осадное, Нежить) | 20 |
-| VII (с 12 ур.) | Костяной дракон (Летает, Зверь, Нежить) | Тёмный жнец (Пехота, Нежить) | 35 |
+| I (from lv. 1) | Skeleton (Infantry, Undead) | Ghoul (Infantry, Undead) | 1 |
+| II (from lv. 1) | Skeleton Archer (Shooter, Undead) | Plague Spitter (Shooter, Beast, Undead) | 2 |
+| III (from lv. 3) | Wraith (Flyer, Undead) | Banshee (Caster, Undead) | 4 |
+| IV (from lv. 5) | Gargoyle (Flyer, Beast, Undead) | Vampire Bat (Flyer, Beast, Undead) | 7 |
+| V (from lv. 7) | Flesh Golem (Infantry, Undead) | Dead Rider (Rider, Undead) | 12 |
+| VI (from lv. 9) | Bone Catapult (Siege, Undead) | Plague Cart (Siege, Undead) | 20 |
+| VII (from lv. 12) | Bone Dragon (Flyer, Beast, Undead) | Dark Reaper (Infantry, Undead) | 35 |
 
-### Лесной Круг — «Корни помнят»
+### Grove Circle: "The Roots Remember"
 
-Хранители лесов: меткие стрелки, звери, феи и живые деревья.
+Keepers of the forests: sharp shooters, beasts, fairies and living trees.
 
-**Герои**
+**Heroes**
 
-| Герой | Кто это | Реликвия | Бонус армии | На кого действует |
+| Hero | Who they are | Relic | Army bonus | Applies to |
 | --- | --- | --- | --- | --- |
-| Верховный друид | Превращается в зверя и лечит армию. | Посох Первого Дуба: Отряды в начале хода лечатся. | +10% здоровья зверей | Боевая пантера, Наездница гиппогрифа, Медведь-оборотень, Единорог, Звёздный олень, Изумрудный дракон |
-| Охотница | Лучшая лучница леса, ведёт стрелков. | Лук Лунного Серпа: Выстрелы героя проходят сквозь цель. | +1 к атаке стрелков | Лучница |
-| Страж рощи | Танк леса, отражает урон обратно. | Кора Древня: Атакующие героя получают урон шипами. | +2 к защите древней | Древень, Корнеплёт |
-| Жрица луны | Магия луны и звёзд, усиливает фей. | Лунный венец: Ночью заклинания сильнее. | +15% урона заклинателей | Дриада, Фея, Звёздный олень |
+| Archdruid | Turns into a beast and heals the army. | Staff of the First Oak: stacks heal at the start of their turn. | +10% beast health | War Panther, Hippogryph Rider, Werebear, Unicorn, Star Stag, Emerald Dragon |
+| Huntress | The forest's best archer, leads the shooters. | Crescent Moon Bow: the hero's shots pierce through the target. | +1 shooter attack | Archer |
+| Grove Warden | The forest's tank, reflects damage back. | Treant Bark: attackers of the hero take thorn damage. | +2 treant defense | Treant, Root Hurler |
+| Moon Priestess | Magic of the moon and stars, empowers fairies. | Lunar Crown: spells are stronger at night. | +15% caster damage | Dryad, Fairy, Star Stag |
 
-**Войска**
+**Troops**
 
-| Ступень | Вариант 1 | Вариант 2 | Лидерство за существо |
+| Tier | Option 1 | Option 2 | Leadership per creature |
 | --- | --- | --- | --- |
-| I (с 1 ур.) | Следопыт (Пехота) | Лесной дух (Летает) | 1 |
-| II (с 1 ур.) | Лучница (Стрелок) | Боевая пантера (Зверь) | 2 |
-| III (с 3 ур.) | Дриада (Заклинатель) | Фея (Заклинатель) | 4 |
-| IV (с 5 ур.) | Наездница гиппогрифа (Летает, Всадник, Зверь) | Медведь-оборотень (Зверь) | 7 |
-| V (с 7 ур.) | Единорог (Зверь) | Звёздный олень (Заклинатель, Зверь) | 12 |
-| VI (с 9 ур.) | Древень (Древень) | Корнеплёт (Осадное, Древень) | 20 |
-| VII (с 12 ур.) | Лесной великан (Пехота) | Изумрудный дракон (Летает, Зверь) | 35 |
-
+| I (from lv. 1) | Tracker (Infantry) | Forest Sprite (Flyer) | 1 |
+| II (from lv. 1) | Archer (Shooter) | War Panther (Beast) | 2 |
+| III (from lv. 3) | Dryad (Caster) | Fairy (Caster) | 4 |
+| IV (from lv. 5) | Hippogryph Rider (Flyer, Rider, Beast) | Werebear (Beast) | 7 |
+| V (from lv. 7) | Unicorn (Beast) | Star Stag (Caster, Beast) | 12 |
+| VI (from lv. 9) | Treant (Treant) | Root Hurler (Siege, Treant) | 20 |
+| VII (from lv. 12) | Forest Giant (Infantry) | Emerald Dragon (Flyer, Beast) | 35 |

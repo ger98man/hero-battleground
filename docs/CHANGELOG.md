@@ -1,9 +1,20 @@
-# Изменения
+# Changelog
 
-Здесь записано всё, что меняется в игре. Новые записи сверху.
-Отметка 🧪 значит, что обновление готовится и ещё не вышло.
+Everything that changes in the game is recorded here. Newest entries first.
+The 🧪 mark means an update is being prepared and isn't out yet.
 
-## 0.13.1 — One action per turn, cleaner battle screen (03.12.2026) ✅
+## 0.14 — The game is now in English (2026-12-03) ✅
+
+- The whole game is now in **English**: all pages, buttons, hints, the battle log, error messages,
+  chat system messages, the wiki and this changelog. This opens the game to an international community.
+- Names of factions, heroes, troops, classes, skills, talents, relics and guilds got English working names,
+  for example the **Order of Dawn**, **Ash Clans**, **Coven of Rot** and **Grove Circle**,
+  the **Mercenary Union** guild, and stats **Strength, Dexterity, Intellect, Mastery, Initiative, Health and Craft**.
+  As before, all names are working names until the final ones are approved.
+- Mechanics and numbers didn't change. Your hero, army, guild levels and stats stay the same.
+- Dates in the changelog are now written as year-month-day.
+
+## 0.13.1 — One action per turn, cleaner battle screen (2026-12-03) ✅
 
 - **One turn = one action.** On its turn a hero or a stack does exactly one thing: moves, attacks
   or uses a skill, and the turn ends right away. There is no separate bonus action any more, and a stack
@@ -18,222 +29,222 @@
   - a fallen stack stays down after its death animation instead of standing up again for a moment;
   - animations are preloaded for "Fight again" too, so the first moves no longer stall.
 
-## 0.13 — Альянс получил настоящих бойцов (03.12.2026) ✅
+## 0.13 — The Alliance got real fighters (2026-12-03) ✅
 
-- Первые три ступени **Ордена Рассвета** переделаны под новую графику: вместо заглушек — нарисованные существа.
-  - I ступень: **Пехотинец** — латник с мечом и щитом (вместо Ополченца и Алебардщика).
-  - II ступень: **Дворф-стрелок** с ружьём (вместо Арбалетчика и Лучника).
-  - III ступень: три вида на выбор — **Эльф-жрец** (лечит), **Чародейка** (огненные шары) и новый
-    **Эльф-гвардеец** с глефой и щитом (пехота, чуть крепче и медленнее).
-- В бою эти существа **анимированы**: шагают, бьют или стреляют, вздрагивают от попаданий,
-  а Пехотинец, Дворф-стрелок и Эльф-гвардеец падают, когда отряд погибает. Существа соперника смотрят в вашу сторону.
-- Ваша армия не пропадёт: Ополченцы и Алебардщики стали Пехотинцами, Арбалетчики и Лучники — Дворфами-стрелками,
-  Сестры милосердия — Эльфами-жрецами, Боевые маги — Чародейками, в том же количестве.
-- Маршал теперь «ведёт стрелков», описание фракции — «Союз людей, дворфов и эльфов».
-- Названия новых существ рабочие.
+- The first three tiers of the **Order of Dawn** were remade for the new art: drawn creatures instead of placeholders.
+  - Tier I: **Footman**, an armored soldier with sword and shield (replaces the Militiaman and Halberdier).
+  - Tier II: **Dwarf Rifleman** with a rifle (replaces the Crossbowman and Archer).
+  - Tier III: three kinds to choose from: **Elf Priest** (heals), **Sorceress** (fireballs) and the new
+    **Elf Guardsman** with glaive and shield (infantry, a bit tougher and slower).
+- In battle these creatures are **animated**: they walk, strike or shoot, flinch when hit,
+  and the Footman, Dwarf Rifleman and Elf Guardsman fall when the stack dies. The opponent's creatures face you.
+- Your army won't disappear: Militiamen and Halberdiers became Footmen, Crossbowmen and Archers became Dwarf Riflemen,
+  Sisters of Mercy became Elf Priests, Battle Mages became Sorceresses, in the same numbers.
+- The Marshal now "leads the shooters", and the faction description is "An alliance of humans, dwarves and elves".
+- The names of the new creatures are working names.
 
-## 0.12.2 — Папка для художника (27.11.2026) ✅
+## 0.12.2 — A folder for the artist (2026-11-27) ✅
 
-- В репозитории появилась папка `design/` для графики игры: наброски, исходники героев и существ,
-  интерфейс, фоны, иконки, эффекты, анимации, 3D-модели и шрифты. Правила, что куда класть и как
-  называть файлы, — в `design/README.md`.
-- В самой игре пока ничего не меняется: новые картинки появятся, когда художник их нарисует.
+- The repository got a `design/` folder for the game's art: sketches, hero and creature sources,
+  interface, backgrounds, icons, effects, animations, 3D models and fonts. The rules for what goes where and how
+  to name files are in `design/README.md`.
+- Nothing changes in the game itself yet: new pictures will appear when the artist draws them.
 
-## 0.12.1 — Новый облик всех существ (24.11.2026)
+## 0.12.1 — A new look for all creatures (2026-11-24)
 
-- Все 56 существ четырёх фракций перерисованы, у каждого теперь свой силуэт: звери ходят на четырёх лапах
-  и отличаются головой, хвостом и сложением (волк, вепрь, пантера, медведь, конь, олень, мамонт),
-  у грифона и гиппогрифа орлиные головы, у единорога рог, у звёздного оленя светятся рога.
-- Скелеты стали настоящими скелетами, гуль и знахарь сгорблены, мясной голем и огры толстые,
-  у горгульи и нетопыря перепончатые крылья, феи и лесной дух светятся, у банши видна волна крика.
-- Шесть разных осадных орудий: требушет с противовесом, баллиста, камнемёт, таран под крышей,
-  костемёт из костей и чумная телега с ядовитым облаком.
-- Всадники сидят на своих скакунах: рыцарь в попоне с копьём, кирасир на коне в броне, волчий всадник,
-  наездник на вепре, всадник-мертвец на костлявом коне, наездница гиппогрифа.
-- Это по-прежнему рисованные заглушки: когда появятся картинки в `public/img/figures/<id>.png`, игра покажет их вместо фигур.
+- All 56 creatures of the four factions were redrawn, and each now has its own silhouette: beasts walk on four legs
+  and differ by head, tail and build (wolf, boar, panther, bear, horse, stag, mammoth),
+  the griffin and hippogryph have eagle heads, the unicorn has a horn, the star stag's antlers glow.
+- Skeletons became real skeletons, the ghoul and witch doctor are hunched, the flesh golem and ogres are fat,
+  the gargoyle and vampire bat have membrane wings, fairies and the forest sprite glow, the banshee shows a scream wave.
+- Six different siege engines: a trebuchet with a counterweight, a ballista, a catapult, a covered battering ram,
+  a bone catapult made of bones and a plague cart with a poisonous cloud.
+- Riders sit on their mounts: a knight with a lance on a caparisoned horse, a cuirassier on an armored horse, a wolf rider,
+  a boar rider, a dead rider on a bony horse, a hippogryph rider.
+- These are still drawn placeholders: when pictures appear in `public/img/figures/<id>.png`, the game will show them instead of the figures.
 
-## 0.12 — Понятный набор армии (24.11.2026)
+## 0.12 — Clearer army recruitment (2026-11-24)
 
-- У каждого существа появились **метки**: Пехота, Стрелок, Заклинатель, Летает, Осадное, Всадник, Зверь,
-  Шаман, Нежить, Древень. Теперь видно, кто шаман, а кто нет: шаманы — Знахарь, Тотемщик и Огр-чародей.
-- **Бонусы героев работают в бою.** «+15% урона шаманов», «+2 к атаке пехоты», «+1 к скорости зверей»,
-  «-1 к защите врагов» и другие бонусы к атаке, защите, скорости, урону и здоровью действуют на отряды
-  с подходящей меткой. Четыре особых бонуса (сопротивление магии, урон при низком здоровье,
-  поднятие нежити, вампиризм) пока только показываются.
-- На странице «Армия» под героем показан его бонус и список подходящих войск (нажмите имя, чтобы перейти
-  к карточке). Подходящие войска подсвечены золотом с лентой «★», в их характеристиках уже видно значение
-  с бонусом. В выборе героя тоже написано, на кого действует бонус.
-- Кнопки «Показать: Пехота / Стрелок / Шаман…» подсвечивают войска с одной меткой.
-- Характеристики войск подписаны (Здоровье, Атака, Защита, Урон, Инициатива, Скорость), у каждой есть
-  подсказка при наведении (на телефоне — нажатием). Видно, от какой характеристики героя растёт урон отряда.
-- В слотах армии подписаны имена отрядов. Убрана устаревшая фраза «В бою армия пока не участвует».
-- Новые облики: Метатель топоров держит по топору в каждой руке, Пращник раскручивает пращу,
-  Тотемщик носит резной тотем.
-- Подробнее: [Фракции и армия → Метки войск и бонусы героев](/wiki/factions).
+- Each creature got **tags**: Infantry, Shooter, Caster, Flyer, Siege, Rider, Beast,
+  Shaman, Undead, Treant. Now you can see who is a shaman and who isn't: the shamans are the Witch Doctor, Totemist and Ogre Mage.
+- **Hero bonuses work in battle.** "+15% shaman damage", "+2 infantry attack", "+1 beast speed",
+  "-1 enemy defense" and other bonuses to attack, defense, speed, damage and health work on stacks
+  with the matching tag. Four special bonuses (magic resistance, damage at low health,
+  undead raising, life drain) are only shown for now.
+- On the Army page, the hero's bonus and the list of matching troops are shown under the hero (click a name to jump
+  to the card). Matching troops are highlighted in gold with a "★" ribbon, and their stats already show the value
+  with the bonus. Hero selection also says whom the bonus applies to.
+- The "Show: Infantry / Shooter / Shaman…" buttons highlight troops with one tag.
+- Troop stats are labeled (Health, Attack, Defense, Damage, Initiative, Speed), and each has
+  a tooltip on hover (tap on a phone). You can see which hero stat a stack's damage grows from.
+- Army slots show stack names. The outdated phrase "The army doesn't fight in battle yet" was removed.
+- New looks: the Axe Thrower holds an axe in each hand, the Slinger swings a sling,
+  the Totemist carries a carved totem.
+- More: [Factions and armies → Troop tags and hero bonuses](/wiki/factions).
 
-## 0.11 — Анимации боя (24.11.2026)
+## 0.11 — Battle animations (2026-11-24)
 
-- Бой теперь видно по шагам: герои и отряды идут по клеткам, бьют выпадом или стреляют снарядом,
-  цель вздрагивает от попадания, над ней всплывает урон и число погибших существ.
-- Уклонение и парирование видны на поле (отскок и вспышка с подписью), ответный удар подписан.
-- Уничтоженные отряды и павший герой плавно исчезают.
-- Ходы бота, авто бой и ходы соперника в PvP проигрываются по порядку, а не появляются сразу итогом.
-- Кнопка скорости «▶ 1×»: 1×, 2× или без анимаций. Нажатие на поле пропускает текущую анимацию.
-- Подробнее: [Бой → Анимации боя](/wiki/battle).
+- Battles are now shown step by step: heroes and stacks walk cell by cell, lunge to strike or fire projectiles,
+  the target flinches when hit, and damage and the number of dead creatures float above it.
+- Dodges and parries are visible on the field (a jump aside and a flash with a caption), and counterattacks are captioned.
+- Destroyed stacks and a fallen hero fade out smoothly.
+- Bot turns, auto battle and opponent turns in PvP play in order instead of appearing as a result.
+- The "▶ 1×" speed button: 1×, 2× or no animations. Clicking the field skips the current animation.
+- More: [Battle → Battle animations](/wiki/battle).
 
-## 0.10.1 — Подсказки к характеристикам (24.11.2026)
+## 0.10.1 — Stat tooltips (2026-11-24)
 
-- На странице героя наведите мышь на характеристику (на телефоне — нажмите): подсказка покажет,
-  что она даёт вашему герою и сколько, с формулой и подставленными числами. Например, для Силы:
-  урон умений, шанс парирования и прибавку к урону отрядов на Силу.
-- В подсказке видно, откуда взялось значение: основа, уровень, ранги направлений, гильдии.
+- On the hero page, hover a stat (tap it on a phone): the tooltip shows
+  what it gives your hero and how much, with the formula filled in with your numbers. For example, for Strength:
+  skill damage, parry chance and the damage bonus for Strength stacks.
+- The tooltip shows where the value comes from: base, level, path ranks, guilds.
 
-## 0.10 — Семь характеристик и гильдии (24.11.2026)
+## 0.10 — Seven stats and guilds (2026-11-24)
 
-- **Семь характеристик** вместо шести: Сила, Ловкость, Интеллект, Мастерство, Инициатива, **Здоровье**
-  и новое **Ремесло**. Стойкость заменена Здоровьем: оно даёт только очки жизни. Мана осталась
-  боевым ресурсом, её запас зависит от Интеллекта. Характеристики «Сила магии» нет.
-- **Мастерство** теперь пробивает защиту: каждое очко снижает шанс цели парировать и уклониться на 1%
-  и повышает шанс особых эффектов. Слоты умений больше не зависят от Мастерства:
-  **4 + 1 за каждые 5 уровней героя** (не больше 8).
-- Парирование и уклонение могут дойти до **25%** (было 20%).
-- Герой теперь уклоняется от атак вражеских отрядов и парирует их удары вплотную.
-- **Отряды** бьют сильнее от характеристик героя: у каждого отряда есть основной атрибут
-  (ближний бой и осадные — Сила, стрелки и летающие — Ловкость, заклинатели — Интеллект),
-  +1% урона за каждое очко этой характеристики героя сверх 10.
-- Броня теперь растёт с уровнем героя, а не от Стойкости.
-- **Гильдии**: новая страница «Гильдии» в верхнем меню. Шесть гильдий: Преступный синдикат,
-  Гильдия ремесленников, Арена, Консорциум магов, Союз Наёмников и Охота за головами.
-  У каждой свой уровень от 0 до 10.
-- Уже работают две гильдии: бой с ботом даёт очки **Союза Наёмников**, PvP-бой — очки **Арены**
-  (3 за победу, 1 за поражение). За каждый уровень Союза Наёмников выбирайте +1 к Силе,
-  Ловкости или Интеллекту. Остальные гильдии пока только описаны.
-- В окне результата боя видно, сколько очков гильдии вы получили.
-- Новые разделы вики: [Характеристики](/wiki/stats) и [Гильдии](/wiki/guilds), а в
-  [Планах развития](/wiki/plans) — план разработки гильдий по этапам.
-- Все цифры новых механик временные, их поменяет балансировка.
+- **Seven stats** instead of six: Strength, Dexterity, Intellect, Mastery, Initiative, **Health**
+  and the new **Craft**. Toughness was replaced by Health: it only gives hit points. Mana is still
+  a battle resource, and its pool depends on Intellect. There is no "Magic Power" stat.
+- **Mastery** now breaks through defense: each point lowers the target's chance to parry and dodge by 1%
+  and raises the chance of special effects. Skill slots no longer depend on Mastery:
+  **4 + 1 per 5 hero levels** (at most 8).
+- Parry and dodge can reach **25%** (was 20%).
+- The hero now dodges attacks of enemy stacks and parries their melee strikes.
+- **Stacks** hit harder with the hero's stats: each stack has a main attribute
+  (melee and siege use Strength, shooters and flyers Dexterity, casters Intellect),
+  +1% damage per point of that hero stat above 10.
+- Armor now grows with hero level, not from Toughness.
+- **Guilds**: a new Guilds page in the top menu. Six guilds: Criminal Syndicate,
+  Craftsmen's Guild, Arena, Mages' Consortium, Mercenary Union and Bounty Hunters.
+  Each has its own level from 0 to 10.
+- Two guilds already work: a bot battle gives **Mercenary Union** points, a PvP battle gives **Arena** points
+  (3 for a win, 1 for a loss). For each Mercenary Union level, choose +1 Strength,
+  Dexterity or Intellect. The other guilds are only described for now.
+- The battle result window shows how many guild points you got.
+- New wiki sections: [Stats](/wiki/stats) and [Guilds](/wiki/guilds), and the
+  [Roadmap](/wiki/plans) has a stage-by-stage guild development plan.
+- All numbers of the new mechanics are temporary and will change with balancing.
 
-## 0.9 — Армия в бою и новый экран боя (23.11.2026)
+## 0.9 — Army in battle and a new battle screen (2026-11-23)
 
-- Армия воюет: до 7 отрядов у каждого героя на поле 12 × 8. У каждого отряда свой ход по инициативе,
-  движение, атака или выстрел, ответный удар в ближнем бою, летающие перелетают препятствия.
-- Общая очередь ходов вверху экрана с портретами героев и отрядов.
-- Новый экран боя по макетам: всегда в одно окно без прокрутки. Вверху герои и очередь, в центре поле,
-  справа журнал и боевой чат, внизу тот, кто ходит (герой или отряд), умения или армия и «Конец хода».
-- Кнопка «Авто бой»: ИИ ходит за вашего героя и отряды, пока не выключите.
-- В бою нет счётчика онлайна, а вместо общего чата — боевой чат только для участников боя.
-- Бот выходит в бой со стартовой армией случайной фракции.
+- The army fights: up to 7 stacks per hero on a 12 × 8 field. Each stack has its own initiative turn,
+  movement, an attack or a shot, a melee counterattack, and flyers fly over obstacles.
+- A shared turn queue at the top of the screen with portraits of heroes and stacks.
+- A new battle screen based on mockups: always one window with no scrolling. Heroes and the queue at the top, the field in the center,
+  the log and battle chat on the right, and at the bottom whoever is moving (hero or stack), skills or army and "End turn".
+- The "Auto battle" button: the AI moves your hero and stacks until you turn it off.
+- There is no online counter in battle, and instead of the general chat there is a battle chat for the battle's participants only.
+- The bot goes into battle with the starter army of a random faction.
 
-## 0.8.1 — Смена фракции (23.11.2026)
+## 0.8.1 — Changing faction (2026-11-23)
 
-- Фракцию теперь можно сменить в любой момент вне боя, бесплатно. Армия при этом заменяется
-  стартовой армией новой фракции. Героя внутри фракции можно менять как раньше, армия остаётся.
-- Кнопка «⇄ Сменить фракцию или героя» есть прямо в блоке «Ваш персонаж», в «Сервисах» и у полосы армии.
+- You can now change your faction at any time outside battle, for free. The army is replaced with
+  the new faction's starter army. You can change the hero within the faction as before, and the army stays.
+- The "⇄ Change faction or hero" button is right in the "Your character" block, in "Services" and next to the army bar.
 
-## 0.8 — Фракции и армия (23.11.2026)
+## 0.8 — Factions and armies (2026-11-23)
 
-- Четыре фракции: **Орден Рассвета**, **Кланы Пепла**, **Ковен Тлена** и **Лесной Круг**.
-  Фракция выбирается один раз при входе, внутри неё — один из четырёх героев со своей реликвией.
-  Героя можно сменить позже.
-- **Выбор героя заменяет выбор классов.** У каждого героя свои боевые направления (Воин, Маг, Монах
-  со специализацией), ранги растут сами с уровнем. На странице героя вкладка «Классы» стала
-  «Направления» и только показывает их. Умения и таланты выбираются как раньше.
-- Все герои, у которых уже есть класс, после обновления выбирают фракцию и героя заново.
-- У каждой фракции 7 ступеней войск по два вида на ступени. Новая страница **«Армия»**:
-  выбирайте, какие войска взять и сколько, до 7 отрядов, в пределах лидерства (растёт с уровнем).
-- После выбора фракции герой сразу получает стартовую армию.
-- У всех героев и войск появились свои фигурки. Пока это простые рисованные заготовки,
-  настоящий арт будет позже.
-- На странице героя видны фракция, фигурка героя и полоса армии с численностью отрядов.
-- Новое оформление: светлый пергамент и тёмно-синяя шапка с вкладками, бой остался тёмным.
-- Главная страница героя собрана заново: «Ваш персонаж» (портрет, фракция, герой, уровень,
-  характеристики, легендарная реликвия с тремя ступенями, полоса армии), справа «Сражения»,
-  «Сервисы» и «Новости».
-- Блоки «Герои по фракциям» и «Армии фракций» с портретами — в разделе «Об игре»,
-  на странице [Фракции и армия](/wiki/factions).
-- Общий чат больше не висит поверх страницы: на главной он стоит в правой колонке под новостями,
-  на остальных страницах и в бою — отдельным блоком внизу.
-- Армия пока не участвует в бою, это следующий шаг. Подробности в разделе [Фракции и армия](/wiki/factions).
+- Four factions: the **Order of Dawn**, **Ash Clans**, **Coven of Rot** and **Grove Circle**.
+  The faction is chosen once on login, and within it one of four heroes with their own relic.
+  The hero can be changed later.
+- **Choosing a hero replaces choosing classes.** Each hero has their own combat paths (Warrior, Mage, Monk
+  with a specialization), and ranks grow with level on their own. On the hero page the "Classes" tab became
+  "Paths" and only shows them. Skills and talents are chosen as before.
+- All heroes who already had a class choose a faction and hero again after the update.
+- Each faction has 7 troop tiers with two kinds per tier. A new **Army** page:
+  choose which troops to take and how many, up to 7 stacks, within leadership (grows with level).
+- After choosing a faction, the hero gets a starter army right away.
+- All heroes and troops got their own figures. For now these are simple drawn placeholders;
+  real art will come later.
+- The hero page shows the faction, the hero's figure and an army bar with stack sizes.
+- A new look: light parchment and a dark blue header with tabs; the battle stays dark.
+- The hero's main page was rebuilt: "Your character" (portrait, faction, hero, level,
+  stats, a legendary relic with three tiers, the army bar), and on the right "Battles",
+  "Services" and "News".
+- The "Heroes by faction" and "Faction armies" blocks with portraits are in the "About the game" section,
+  on the [Factions and armies](/wiki/factions) page.
+- The general chat no longer floats over the page: on the main page it sits in the right column below the news,
+  on other pages and in battle as a separate block at the bottom.
+- The army doesn't fight in battle yet; that's the next step. Details in [Factions and armies](/wiki/factions).
 
-## 0.7 — Новое оформление (19.11.2026)
+## 0.7 — A new look (2026-11-19)
 
-- Игра получила тёмное фэнтези-оформление: панели в золотых рамках, красные активные вкладки,
-  шрифт с засечками, цветные полосы здоровья (красная), физической брони (золотая),
-  магической брони (синяя) и маны.
-- Вверху каждой страницы теперь общая шапка: «Герой», «Арена (PvP)», «Об игре», счётчик онлайна и выход.
-- Страница героя: слева портрет с именем, классом, уровнем и опытом, в центре характеристики
-  и полосы здоровья и брони, справа кнопки боя и статистика побед. Ниже вкладки
-  «Классы», «Умения», «Таланты», «Реликвия».
-- Арена: слева список режимов (дуэль 1×1, пара 2×2 и тройка 3×3 скоро), справа заявки.
-- Бой: портреты героев с полосами вверху, табличка раунда с очередью ходов, каменное поле
-  с синей подсветкой хода и красной зоной атаки, кольца под героями, панель умений
-  и кнопка «Конец хода» внизу.
-- Вход, вики, профиль героя и общий чат оформлены в том же стиле.
-- Механики и цифры не менялись. Портреты и иконки пока временные (значки), рисованные появятся позже.
+- The game got a dark fantasy look: panels in gold frames, red active tabs,
+  a serif font, colored bars for health (red), physical armor (gold),
+  magic armor (blue) and mana.
+- Every page now has a shared header: "Hero", "Arena (PvP)", "About", the online counter and logout.
+- The hero page: on the left a portrait with name, class, level and experience, in the center stats
+  and health and armor bars, on the right battle buttons and the win record. Below are the tabs
+  "Classes", "Skills", "Talents", "Relic".
+- Arena: a list of modes on the left (duel 1×1; pair 2×2 and trio 3×3 coming soon), challenges on the right.
+- Battle: hero portraits with bars at the top, a round plate with the turn queue, a stone field
+  with blue turn highlights and a red attack zone, rings under the heroes, a skill panel
+  and the "End turn" button at the bottom.
+- Login, wiki, hero profile and the general chat are styled the same way.
+- Mechanics and numbers didn't change. Portraits and icons are temporary (symbols) for now; drawn ones will come later.
 
-## 0.6 — PvP 1×1 по заявкам (19.11.2026)
+## 0.6 — PvP 1×1 challenges (2026-11-19)
 
-- Новая страница «PvP-заявки» (ссылка в шапке страницы героя). Там видны все открытые заявки.
-- Можно создать заявку на бой 1×1. Вступить может любой герой того же уровня.
-  Фильтр «Только мой уровень» включён по умолчанию.
-- Заявка живёт 10 минут. Пока никто не вступил, её можно отменить.
-- Когда соперник вступает, бой начинается сразу у обоих.
-- В PvP на ход даётся 30 секунд, таймер виден вверху экрана. Если время вышло, ход переходит сопернику.
-- За PvP опыта в 1,5 раза больше, чем за бой с ботом. Победы и поражения идут в PvP-статистику.
-- Каждый игрок бьётся своим набором классов, талантов и умений.
-- Пока ваша заявка открыта, бой с ботом недоступен.
-- В общем чате пишется о новых заявках и об итогах PvP-боёв.
+- A new "PvP challenges" page (link in the hero page header). It shows all open challenges.
+- You can create a 1×1 battle challenge. Any hero of the same level can join.
+  The "Only my level" filter is on by default.
+- A challenge lasts 10 minutes. While nobody has joined, you can cancel it.
+- When an opponent joins, the battle starts right away for both.
+- In PvP each turn lasts 30 seconds, and the timer is shown at the top of the screen. When time runs out, the turn passes to the opponent.
+- PvP gives 1.5 times more experience than a bot battle. Wins and losses go into the PvP record.
+- Each player fights with their own set of classes, talents and skills.
+- While your challenge is open, bot battles are unavailable.
+- The general chat announces new challenges and PvP battle results.
 
-## 0.5 — Классы (19.11.2026)
+## 0.5 — Classes (2026-11-19)
 
-- Артефакты заменены классами. Герой сам собирает класс: при первом входе выбирает
-  Воина, Мага или Монаха, каждый 3-й уровень получает очко ранга класса, с 6 уровня может
-  взять второй класс, с 12 — третий.
-- У каждого класса три-пять специализаций с бонусами и своими умениями.
-- Два главных класса дают гибрид: Воин + Монах = Паладин, Воин + Маг = Боевой маг, со своими умениями.
-- Шесть характеристик вместо четырёх: Сила, Ловкость, Интеллект, Мастерство, Инициатива, Стойкость.
-  Мастерство даёт слоты умений, Ловкость — уклонение, Сила — парирование.
-- Два вида брони, физическая и магическая. Урон сначала снимает броню своего вида.
-  Оглушение и похожие эффекты действуют, только если нужная броня пробита, потом 2 хода устойчивости.
-- Очерёдность ходов теперь по шкале инициативы: быстрый герой иногда получает лишний ход.
-  Ближайшие ходы видны над полем.
-- Таланты (с 4 уровня): Оппортунист (реакция), Последний рубеж, Магия крови, Толстая кожа.
-- Реликвия героя, ступень 1: свойство зависит от общего класса.
-- Бот получает случайный набор классов и талантов своего уровня.
-- Убраны находки артефактов и осколки. Бои, начатые до обновления, закрыты без награды.
-- Подробно — в разделах [Классы](/wiki/classes), [Герой](/wiki/hero) и [Бой](/wiki/battle).
+- Artifacts were replaced by classes. The hero builds their class: on first login they choose
+  a Warrior, Mage or Monk, get a class rank point every 3rd level, can take a second class from level 6
+  and a third from level 12.
+- Each class has three to five specializations with bonuses and their own skills.
+- The two main classes make a hybrid: Warrior + Monk = Paladin, Warrior + Mage = Battle Mage, with their own skills.
+- Six stats instead of four: Strength, Dexterity, Intellect, Mastery, Initiative, Toughness.
+  Mastery gives skill slots, Dexterity gives dodge, Strength gives parry.
+- Two kinds of armor, physical and magic. Damage takes armor of its own kind first.
+  Stun and similar effects work only if the matching armor is broken, followed by 2 turns of immunity.
+- Turn order now follows the initiative queue: a fast hero sometimes gets an extra turn.
+  The next turns are shown above the field.
+- Talents (from level 4): Opportunist (reaction), Last Stand, Blood Magic, Thick Skin.
+- The hero's relic, tier 1: its property depends on the overall class.
+- The bot gets a random set of classes and talents for its level.
+- Artifact drops and shards were removed. Battles started before the update were closed with no reward.
+- Details are in [Classes](/wiki/classes), [Hero](/wiki/hero) and [Battle](/wiki/battle).
 
-## 0.4 — Вики и журнал изменений (19.11.2026)
+## 0.4 — Wiki and changelog (2026-11-19)
 
-- Появилась страница «Об игре» (`/wiki`): описание всех механик с отметками
-  «в игре», «готовится» и «в планах». Её можно читать без регистрации.
-- Появилась вкладка «Изменения» — этот журнал.
-- Ссылки на вики есть на странице входа и на странице героя.
-- В [Планах развития](/wiki/plans) описано будущее игры: классы и специализации, таланты,
-  реликвия, броня, новые характеристики, PvE-подземелья, режимы до 4×4. Решённое отмечено
-  «в планах», предложения по балансу — «обсуждается».
+- The "About the game" page (`/wiki`) appeared: a description of all mechanics with
+  "in game", "coming soon" and "planned" marks. You can read it without signing up.
+- The "Changelog" tab appeared: this log.
+- Links to the wiki are on the login page and the hero page.
+- The [Roadmap](/wiki/plans) describes the future of the game: classes and specializations, talents,
+  the relic, armor, new stats, PvE dungeons, modes up to 4×4. Decided things are marked
+  "planned", balance proposals "under discussion".
 
-## 0.3 — Бои с ботом и артефакты (19.11.2026)
+## 0.3 — Bot battles and artifacts (2026-11-19)
 
-- Бой 1×1 против бота на поле 10×7 с камнями.
-- Очерёдность ходов по скорости, за ход: перемещение, действие и бонусное действие.
-- Линия обзора: камни закрывают цель.
-- Мана (+10 за ход), перезарядка умений, эффекты: урон, лечение, щит, урон по времени, оглушение.
-- Артефакты как класс героя: 3 стартовых, 2 добываемых, у каждого 4 умения.
-- Уровни героя и артефакта, опыт за бой.
-- Находки артефактов (30% за победу) и осколки (1–2 за победу, 10 для создания).
-- Результат боя пишется в общий чат.
-- Бои с ботом считаются отдельно от PvP-статистики.
+- A 1×1 battle against a bot on a 10×7 field with rocks.
+- Turn order by speed; per turn: movement, an action and a bonus action.
+- Line of sight: rocks block the target.
+- Mana (+10 per turn), skill cooldowns, effects: damage, healing, shield, damage over time, stun.
+- Artifacts as the hero's class: 3 starter ones, 2 to find, each with 4 skills.
+- Hero and artifact levels, experience per battle.
+- Artifact drops (30% per win) and shards (1–2 per win, 10 to craft one).
+- The battle result is posted in the general chat.
+- Bot battles are counted separately from the PvP record.
 
-## 0.2 — Онлайн и чат (19.11.2026)
+## 0.2 — Online and chat (2026-11-19)
 
-- Счётчик игроков онлайн, в том числе на странице входа.
-- Общий чат в левом нижнем углу: последние 20 сообщений, до 200 символов, раз в 2 секунды.
-- Профили героев: клик по имени в чате.
-- Системное сообщение о новом игроке.
+- An online player counter, including on the login page.
+- A general chat in the bottom left corner: the last 20 messages, up to 200 characters, once every 2 seconds.
+- Hero profiles: click a name in the chat.
+- A system message about a new player.
 
-## 0.1 — Первая сборка (19.11.2026)
+## 0.1 — First build (2026-11-19)
 
-- Регистрация и вход.
-- У каждого игрока есть герой: имя, уровень, здоровье, атака, защита, скорость.
-- Страница героя.
+- Sign up and log in.
+- Each player has a hero: name, level, health, attack, defense, speed.
+- The hero page.

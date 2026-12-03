@@ -1,62 +1,62 @@
-# Папка дизайнера
+# Designer folder
 
-Сюда складывается всё, что относится к графике игры: наброски, исходники, 3D-модели, шрифты
-и готовые картинки. Сама игра эту папку **не читает**: она берёт картинки только из `public/img/`.
-Готовые файлы попадают туда из `design/export/` (см. ниже).
+Everything related to the game's art goes here: sketches, sources, 3D models, fonts
+and final images. The game itself **does not read** this folder: it only takes images from `public/img/`.
+Final files get there from `design/export/` (see below).
 
-## Что куда класть
+## What goes where
 
-| Папка | Что внутри |
+| Folder | What's inside |
 |---|---|
-| `inbox/` | Входящие. Не знаете, куда положить, — кладите сюда, разработчик разберёт. |
-| `references/` | Референсы, мудборды, скриншоты других игр для настроения. В игру не идут. |
-| `concepts/` | Скетчи и концепты: варианты героев, войск, экранов. |
-| `sources/heroes/` | Исходники портретов героев (PSD, Krita, Procreate и т.п.). |
-| `sources/units/` | Исходники существ (войск). |
-| `sources/ui/` | Макеты интерфейса: экраны, кнопки, рамки, панели (Figma, PSD). |
-| `sources/backgrounds/` | Фоны: поле боя, главный экран, страницы. |
-| `sources/icons/` | Иконки: умения, артефакты, характеристики, метки войск, ресурсы. |
-| `sources/effects/` | Эффекты боя: удары, снаряды, заклинания, частицы. |
-| `sources/animations/` | Анимации и спрайт-листы (After Effects, Spine, покадровые листы). |
-| `sources/3d/` | 3D-модели и сцены (Blender, FBX, GLB, текстуры). |
-| `fonts/` | Шрифты и файл с их лицензией. |
-| `export/` | **Готовое для игры.** Структура повторяет `public/img/`. |
+| `inbox/` | Incoming. If you don't know where to put something, put it here and the developer will sort it out. |
+| `references/` | References, mood boards, screenshots of other games for mood. Not used in the game. |
+| `concepts/` | Sketches and concepts: variants of heroes, troops, screens. |
+| `sources/heroes/` | Hero portrait sources (PSD, Krita, Procreate and so on). |
+| `sources/units/` | Creature (troop) sources. |
+| `sources/ui/` | Interface mockups: screens, buttons, frames, panels (Figma, PSD). |
+| `sources/backgrounds/` | Backgrounds: battlefield, main screen, pages. |
+| `sources/icons/` | Icons: skills, artifacts, stats, troop tags, resources. |
+| `sources/effects/` | Battle effects: strikes, projectiles, spells, particles. |
+| `sources/animations/` | Animations and sprite sheets (After Effects, Spine, frame-by-frame sheets). |
+| `sources/3d/` | 3D models and scenes (Blender, FBX, GLB, textures). |
+| `fonts/` | Fonts and a file with their license. |
+| `export/` | **Ready for the game.** The structure mirrors `public/img/`. |
 
-Внутри любой папки можно заводить подпапки по фракциям: `dawn/`, `ash/`, `grove/`, `rot/`.
+Inside any folder you can create subfolders per faction: `dawn/`, `ash/`, `grove/`, `rot/`.
 
-## Готовые картинки для игры (`export/`)
+## Final images for the game (`export/`)
 
-| Папка в `export/` | Куда попадает в игре | Что это | Формат |
+| Folder in `export/` | Where it goes in the game | What it is | Format |
 |---|---|---|---|
-| `figures/` | `public/img/figures/` | Портреты героев и существ. **Уже работает:** игра сама покажет картинку вместо временной фигурки. | PNG, квадрат 1:1, лучше 512×512, прозрачный или тёмный фон |
-| `ui/` | `public/img/ui/` | Элементы интерфейса | PNG или SVG |
-| `backgrounds/` | `public/img/backgrounds/` | Фоны | WebP или JPG, ширина до 1920 |
-| `icons/` | `public/img/icons/` | Иконки | SVG или PNG 128×128 |
-| `effects/` | `public/img/effects/` | Эффекты и спрайт-листы | PNG с прозрачностью |
+| `figures/` | `public/img/figures/` | Hero and creature portraits. **Already works:** the game shows the picture instead of the temporary figure by itself. | PNG, 1:1 square, ideally 512×512, transparent or dark background |
+| `ui/` | `public/img/ui/` | Interface elements | PNG or SVG |
+| `backgrounds/` | `public/img/backgrounds/` | Backgrounds | WebP or JPG, up to 1920 wide |
+| `icons/` | `public/img/icons/` | Icons | SVG or PNG 128×128 |
+| `effects/` | `public/img/effects/` | Effects and sprite sheets | PNG with transparency |
 
-Пока в игре подключены только портреты (`figures/`). Остальные папки на будущее: когда появятся
-первые файлы, разработчик подключит их в коде.
+Only portraits (`figures/`) are hooked up in the game so far. The other folders are for the future: when the
+first files appear, the developer will hook them up in code.
 
-Чтобы картинка появилась в игре, разработчик копирует файл из `design/export/...` в такой же путь
-в `public/img/...` и пушит изменения. Можно класть прямо в `public/img/figures/`, если вы работаете с git сами.
+To get a picture into the game, the developer copies the file from `design/export/...` to the same path
+in `public/img/...` and pushes the changes. You can put files straight into `public/img/figures/` if you work with git yourself.
 
-## Как называть файлы
+## How to name files
 
-- Латиница, нижний регистр, слова через `_`: `dawn_paladin.png`, `btn_end_turn.png`.
-- Портрет героя или существа называется ровно по его `id`. Список всех `id` с промптами лежит
-  в [`docs/art-prompts.md`](../docs/art-prompts.md) (например `dawn_paladin`, `dawn_griffin`).
-- Версии исходников — суффиксом: `dawn_paladin_v2.psd`. В `export/` лежит только последняя версия без суффикса.
-- Без пробелов и кириллицы в именах файлов, которые идут в игру.
+- Latin letters, lowercase, words separated by `_`: `dawn_paladin.png`, `btn_end_turn.png`.
+- A hero or creature portrait is named exactly by its `id`. The list of all `id`s with prompts is
+  in [`docs/art-prompts.md`](../docs/art-prompts.md) (for example `dawn_paladin`, `dawn_griffin`).
+- Source versions get a suffix: `dawn_paladin_v2.psd`. `export/` holds only the latest version, without a suffix.
+- No spaces or non-Latin characters in names of files that go into the game.
 
-## Большие файлы (Git LFS)
+## Large files (Git LFS)
 
-Тяжёлые исходники в `design/` (`.psd`, `.psb`, `.kra`, `.procreate`, `.ai`, `.fig`, `.sketch`, `.tif`,
+Heavy sources in `design/` (`.psd`, `.psb`, `.kra`, `.procreate`, `.ai`, `.fig`, `.sketch`, `.tif`,
 `.blend`, `.fbx`, `.obj`, `.glb`, `.max`, `.ma`, `.ztl`, `.spp`, `.aep`, `.mp4`, `.mov`, `.zip`)
-хранятся через [Git LFS](https://git-lfs.com) — список в файле `.gitattributes` в корне репозитория.
-Перед первым коммитом таких файлов один раз выполните `git lfs install`.
-У GitHub ограниченная бесплатная квота LFS, поэтому совсем огромные файлы (гигабайты) лучше
-хранить в облаке и класть сюда ссылку в текстовом файле.
+are stored via [Git LFS](https://git-lfs.com); the list is in `.gitattributes` at the repository root.
+Before your first commit of such files, run `git lfs install` once.
+GitHub has a limited free LFS quota, so really huge files (gigabytes) are better
+kept in the cloud, with a link placed here in a text file.
 
-Готовые картинки в `public/img/` — обычные файлы git, LFS для них не нужен.
+Final images in `public/img/` are regular git files and don't need LFS.
 
-Если вы не работаете с git, просто передайте файлы владельцу игры, он разложит их по этим папкам.
+If you don't work with git, just send the files to the game owner, who will sort them into these folders.

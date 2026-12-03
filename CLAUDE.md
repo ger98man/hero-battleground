@@ -1,19 +1,24 @@
-# Правила для изменений в репозитории
+# Rules for changes in this repository
 
-## Документация для игроков
+## Language
 
-Игроки читают описание игры на странице `/wiki`. Её текст лежит в markdown:
+The game is English-first for an international community. Write all new UI text, server messages,
+code comments, docs, wiki pages and changelog entries in English.
 
-- `docs/wiki/NN-slug.md` — разделы вики (порядок по номеру, адрес `/wiki/slug`, заголовок — первая строка `# …`).
-- `docs/CHANGELOG.md` — журнал изменений (вкладка «Изменения», новые записи сверху).
+## Player documentation
 
-Каждый PR, который меняет то, что видит или чувствует игрок (механики, цифры баланса,
-награды, интерфейс, новые режимы), в том же PR:
+Players read the game description on the `/wiki` page. Its text lives in markdown:
 
-1. Обновляет нужные разделы `docs/wiki/` так, чтобы цифры совпадали с кодом.
-2. Добавляет запись в `docs/CHANGELOG.md` простым языком для игроков, с датой.
-3. Ставит отметку статуса: ✅ В игре, 🧪 Готовится (сделано, но ещё не в main),
-   📝 В планах (решено, не сделано), 💬 Обсуждается (предложение без решения).
-   После слияния PR меняет 🧪 на ✅ в своих разделах.
+- `docs/wiki/NN-slug.md`: wiki sections (ordered by number, address `/wiki/slug`, title is the first `# …` line).
+- `docs/CHANGELOG.md`: the changelog (the "Changelog" tab, newest entries first).
 
-Названия классов, артефактов и умений рабочие, пока их не утвердил владелец игры.
+Every PR that changes what a player sees or feels (mechanics, balance numbers,
+rewards, interface, new modes), in the same PR:
+
+1. Updates the relevant `docs/wiki/` sections so the numbers match the code.
+2. Adds an entry to `docs/CHANGELOG.md` in plain player language, with a date (YYYY-MM-DD).
+3. Sets a status mark: ✅ In game, 🧪 Coming soon (built, but not in main yet),
+   📝 Planned (decided, not built), 💬 Under discussion (a proposal with no decision).
+   After merging, the PR changes 🧪 to ✅ in its sections.
+
+Names of classes, artifacts and skills are working names until the game owner approves them.

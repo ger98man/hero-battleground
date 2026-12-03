@@ -1,445 +1,445 @@
-# Промпты для портретов героев и войск
+# Prompts for hero and troop portraits
 
-Сгенерированные картинки кладите в `public/img/figures/<id>.png`, где `<id>` взят из заголовка ниже
-(например `public/img/figures/dawn_paladin.png`). Формат: квадрат, PNG, лучше 512×512.
-Пока файла нет, в игре рисуется временная SVG-фигурка; как только файл появится, он заменит её сам, код менять не нужно.
-Готовые картинки можно сначала положить в `design/export/figures/` (см. `design/README.md`), а в игру они попадают из `public/img/figures/`.
+Put generated pictures into `public/img/figures/<id>.png`, where `<id>` comes from the heading below
+(for example `public/img/figures/dawn_paladin.png`). Format: square PNG, ideally 512×512.
+Until the file exists, the game draws a temporary SVG figure; as soon as the file appears, it replaces the figure by itself, with no code changes.
+Final pictures can go into `design/export/figures/` first (see `design/README.md`); the game takes them from `public/img/figures/`.
 
-Общий стиль (уже добавлен в каждый промпт):
+Shared style (already added to every prompt):
 
 > Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 
-Герои: портрет по пояс. Войска: фигура целиком, чтобы читалась на маленькой плитке.
+Heroes: half-body portrait. Troops: full-body figure, so it reads on a small tile.
 
-## Орден Рассвета
+## Order of Dawn
 
-Внешний вид фракции: a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks.
+Faction look: a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks.
 
-### Герои
+### Heroes
 
-#### `dawn_paladin` — Паладин
+#### `dawn_paladin` — Paladin
 
 ```text
-Half-body portrait of a hero of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Hero: Паладин, Щит ордена — Ведёт рыцарей в первом ряду, лечит и защищает войска. Signature relic: Клинок Зари. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Half-body portrait of a hero of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Hero: Paladin, Shield of the Order — Leads the knights in the front line, heals and protects the troops. Signature relic: Dawnblade. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `dawn_archmage` — Архимаг
+#### `dawn_archmage` — Archmage
 
 ```text
-Half-body portrait of a hero of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Hero: Архимаг, Хранитель башни — Сильнейший заклинатель ордена, усиливает магов. Signature relic: Посох Семи Звёзд. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Half-body portrait of a hero of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Hero: Archmage, Keeper of the Tower — The order's strongest spellcaster, empowers mages. Signature relic: Staff of Seven Stars. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `dawn_marshal` — Маршал
+#### `dawn_marshal` — Marshal
 
 ```text
-Half-body portrait of a hero of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Hero: Маршал, Командир стрелков — Мастер строя и залпов, ведёт арбалетчиков. Signature relic: Знамя Первого Полка. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Half-body portrait of a hero of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Hero: Marshal, Commander of Shooters — A master of formations and volleys, leads the crossbowmen. Signature relic: Banner of the First Regiment. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `dawn_inquisitor` — Инквизитор
+#### `dawn_inquisitor` — Inquisitor
 
 ```text
-Half-body portrait of a hero of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Hero: Инквизитор, Карающая длань — Охотник на нечисть, ослабляет вражескую магию. Signature relic: Печать Очищения. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Half-body portrait of a hero of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Hero: Inquisitor, Hand of Judgment — A hunter of the unholy, weakens enemy magic. Signature relic: Seal of Purification. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-### Войска
+### Troops
 
-Ступени 1–3 уже нарисованы (картинки в `public/img/figures/`, анимации в `public/img/units/<id>/`):
-`dawn_footman` — Пехотинец, `dawn_rifleman` — Дворф-стрелок, `dawn_priest` — Эльф-жрец,
-`dawn_sorceress` — Чародейка, `dawn_blademaster` — Эльф-гвардеец.
+Tiers 1–3 are already drawn (pictures in `public/img/figures/`, animations in `public/img/units/<id>/`):
+`dawn_footman` — Footman, `dawn_rifleman` — Dwarf Rifleman, `dawn_priest` — Elf Priest,
+`dawn_sorceress` — Sorceress, `dawn_blademaster` — Elf Guardsman.
 
-#### `dawn_griffin` — Грифон (ступень 4)
+#### `dawn_griffin` — Griffin (tier 4)
 
 ```text
-Full-body figure of a tier 4 of 7 unit (flying creature) of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Unit: Грифон — Летает и отвечает на каждую атаку. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 4 of 7 unit (flying creature) of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Unit: Griffin — Flies and strikes back at every attack. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `dawn_pegasus` — Пегас (ступень 4)
+#### `dawn_pegasus` — Pegasus (tier 4)
 
 ```text
-Full-body figure of a tier 4 of 7 unit (flying creature) of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Unit: Пегас — Самый быстрый отряд ордена. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 4 of 7 unit (flying creature) of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Unit: Pegasus — The order's fastest stack. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `dawn_knight` — Рыцарь (ступень 5)
+#### `dawn_knight` — Knight (tier 5)
 
 ```text
-Full-body figure of a tier 5 of 7 unit (melee fighter) of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Unit: Рыцарь — Тяжёлая конница, удар с разбега. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 5 of 7 unit (melee fighter) of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Unit: Knight — Heavy cavalry with a charging strike. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `dawn_cuirassier` — Кирасир (ступень 5)
+#### `dawn_cuirassier` — Cuirassier (tier 5)
 
 ```text
-Full-body figure of a tier 5 of 7 unit (melee fighter) of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Unit: Кирасир — Медленнее рыцаря, но в два слоя брони. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 5 of 7 unit (melee fighter) of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Unit: Cuirassier — Slower than a knight, but with double armor. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `dawn_trebuchet` — Требушет (ступень 6)
+#### `dawn_trebuchet` — Trebuchet (tier 6)
 
 ```text
-Full-body figure of a tier 6 of 7 unit (siege engine) of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Unit: Требушет — Бьёт по площади через всё поле. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 6 of 7 unit (siege engine) of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Unit: Trebuchet — Hits an area across the whole field. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `dawn_ballista` — Баллиста (ступень 6)
+#### `dawn_ballista` — Ballista (tier 6)
 
 ```text
-Full-body figure of a tier 6 of 7 unit (siege engine) of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Unit: Баллиста — Точный выстрел по одной цели. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 6 of 7 unit (siege engine) of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Unit: Ballista — A precise shot at one target. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `dawn_guardian` — Небесный страж (ступень 7)
+#### `dawn_guardian` — Sky Guardian (tier 7)
 
 ```text
-Full-body figure of a tier 7 of 7 unit (flying creature) of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Unit: Небесный страж — Крылатый воин, воскрешает павших. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 7 of 7 unit (flying creature) of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Unit: Sky Guardian — A winged warrior who revives the fallen. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `dawn_seraph` — Серафим (ступень 7)
+#### `dawn_seraph` — Seraph (tier 7)
 
 ```text
-Full-body figure of a tier 7 of 7 unit (spellcaster) of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Unit: Серафим — Выжигает нечисть светом. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 7 of 7 unit (spellcaster) of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Unit: Seraph — Burns the unholy with light. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-## Кланы Пепла
+## Ash Clans
 
-Внешний вид фракции: human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint.
+Faction look: human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint.
 
-### Герои
+### Heroes
 
-#### `ash_warlord` — Вождь
+#### `ash_warlord` — Warlord
 
 ```text
-Half-body portrait of a hero of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Hero: Вождь, Голос кланов — Ведёт орду в атаку, усиливает ближний бой. Signature relic: Топор Первого Костра. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Half-body portrait of a hero of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Hero: Warlord, Voice of the Clans — Leads the horde into the attack, boosts melee. Signature relic: Axe of the First Fire. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `ash_shaman` — Шаман бури
+#### `ash_shaman` — Storm Shaman
 
 ```text
-Half-body portrait of a hero of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Hero: Шаман бури, Говорящий с громом — Призывает молнии и лечит воинов. Signature relic: Тотем Грома. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Half-body portrait of a hero of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Hero: Storm Shaman, Thunder Speaker — Calls down lightning and heals warriors. Signature relic: Thunder Totem. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `ash_beastmaster` — Укротитель
+#### `ash_beastmaster` — Beastmaster
 
 ```text
-Half-body portrait of a hero of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Hero: Укротитель, Брат зверей — Ездит на волке, ведёт зверей и всадников. Signature relic: Клык Старого Волка. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Half-body portrait of a hero of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Hero: Beastmaster, Brother of Beasts — Rides a wolf, leads beasts and riders. Signature relic: Fang of the Old Wolf. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `ash_berserker` — Берсерк
+#### `ash_berserker` — Berserker
 
 ```text
-Half-body portrait of a hero of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Hero: Берсерк, Красная ярость — Чем меньше здоровья, тем сильнее бьёт. Signature relic: Цепной молот. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Half-body portrait of a hero of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Hero: Berserker, Red Fury — The less health, the harder the hits. Signature relic: Chain Hammer. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-### Войска
+### Troops
 
-#### `ash_raider` — Налётчик (ступень 1)
+#### `ash_raider` — Raider (tier 1)
 
 ```text
-Full-body figure of a tier 1 of 7 unit (melee fighter) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Налётчик — Быстрый и злой, но слабо защищён. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 1 of 7 unit (melee fighter) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Raider — Fast and fierce, but lightly protected. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `ash_brute` — Рубака (ступень 1)
+#### `ash_brute` — Brute (tier 1)
 
 ```text
-Full-body figure of a tier 1 of 7 unit (melee fighter) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Рубака — Крепче налётчика, со щитом. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 1 of 7 unit (melee fighter) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Brute — Tougher than a raider, with a shield. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `ash_axethrower` — Метатель топоров (ступень 2)
+#### `ash_axethrower` — Axe Thrower (tier 2)
 
 ```text
-Full-body figure of a tier 2 of 7 unit (ranged shooter) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Метатель топоров — Метает топоры, хорош и вблизи. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 2 of 7 unit (ranged shooter) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Axe Thrower — Throws axes, good up close too. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `ash_slinger` — Пращник (ступень 2)
+#### `ash_slinger` — Slinger (tier 2)
 
 ```text
-Full-body figure of a tier 2 of 7 unit (ranged shooter) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Пращник — Бьёт дальше, но слабее. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 2 of 7 unit (ranged shooter) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Slinger — Hits farther, but weaker. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `ash_witchdoctor` — Знахарь (ступень 3)
+#### `ash_witchdoctor` — Witch Doctor (tier 3)
 
 ```text
-Full-body figure of a tier 3 of 7 unit (spellcaster) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Знахарь — Лечит и проклинает врагов. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 3 of 7 unit (spellcaster) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Witch Doctor — Heals and curses enemies. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `ash_totemist` — Тотемщик (ступень 3)
+#### `ash_totemist` — Totemist (tier 3)
 
 ```text
-Full-body figure of a tier 3 of 7 unit (spellcaster) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Тотемщик — Ставит тотемы, усиливающие своих. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 3 of 7 unit (spellcaster) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Totemist — Places totems that empower allies. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `ash_wolfrider` — Волчий всадник (ступень 4)
+#### `ash_wolfrider` — Wolf Rider (tier 4)
 
 ```text
-Full-body figure of a tier 4 of 7 unit (melee fighter) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Волчий всадник — Быстрый всадник, бьёт и отходит. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 4 of 7 unit (melee fighter) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Wolf Rider — A fast rider that strikes and pulls back. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `ash_boarrider` — Наездник на вепре (ступень 4)
+#### `ash_boarrider` — Boar Rider (tier 4)
 
 ```text
-Full-body figure of a tier 4 of 7 unit (melee fighter) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Наездник на вепре — Медленнее, но сносит строй. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 4 of 7 unit (melee fighter) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Boar Rider — Slower, but breaks formations. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `ash_ogre` — Огр-громила (ступень 5)
+#### `ash_ogre` — Ogre Thug (tier 5)
 
 ```text
-Full-body figure of a tier 5 of 7 unit (melee fighter) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Огр-громила — Огромный, много здоровья. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 5 of 7 unit (melee fighter) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Ogre Thug — Huge, with lots of health. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `ash_ogremage` — Огр-чародей (ступень 5)
+#### `ash_ogremage` — Ogre Mage (tier 5)
 
 ```text
-Full-body figure of a tier 5 of 7 unit (spellcaster) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Огр-чародей — Огр, выучивший пару заклинаний. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 5 of 7 unit (spellcaster) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Ogre Mage — An ogre who learned a couple of spells. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `ash_catapult` — Камнемёт (ступень 6)
+#### `ash_catapult` — Catapult (tier 6)
 
 ```text
-Full-body figure of a tier 6 of 7 unit (siege engine) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Камнемёт — Бросает камни через поле. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 6 of 7 unit (siege engine) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Catapult — Hurls rocks across the field. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `ash_ram` — Таран (ступень 6)
+#### `ash_ram` — Battering Ram (tier 6)
 
 ```text
-Full-body figure of a tier 6 of 7 unit (siege engine) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Таран — Медленно едет и крушит всё перед собой. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 6 of 7 unit (siege engine) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Battering Ram — Rolls slowly and crushes everything in its way. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `ash_wyvern` — Виверна (ступень 7)
+#### `ash_wyvern` — Wyvern (tier 7)
 
 ```text
-Full-body figure of a tier 7 of 7 unit (flying creature) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Виверна — Летучий ящер с ядовитым хвостом. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 7 of 7 unit (flying creature) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Wyvern — A flying lizard with a venomous tail. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `ash_mammoth` — Боевой мамонт (ступень 7)
+#### `ash_mammoth` — War Mammoth (tier 7)
 
 ```text
-Full-body figure of a tier 7 of 7 unit (melee fighter) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: Боевой мамонт — Живая крепость с наездниками. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 7 of 7 unit (melee fighter) of human steppe barbarian clans and ogres (no orcs, no green skin); crimson and ember-orange colors, furs, bone trophies, ash-grey war paint. Unit: War Mammoth — A living fortress with riders. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-## Ковен Тлена
+## Coven of Rot
 
-Внешний вид фракции: an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow.
+Faction look: an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow.
 
-### Герои
+### Heroes
 
-#### `rot_necromancer` — Некромант
+#### `rot_necromancer` — Necromancer
 
 ```text
-Half-body portrait of a hero of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Hero: Некромант, Собиратель душ — Поднимает павших врагов в армию. Signature relic: Череп Шёпотов. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Half-body portrait of a hero of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Hero: Necromancer, Soul Gatherer — Raises fallen enemies into the army. Signature relic: Skull of Whispers. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `rot_deathknight` — Рыцарь тлена
+#### `rot_deathknight` — Rot Knight
 
 ```text
-Half-body portrait of a hero of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Hero: Рыцарь тлена, Чёрный клинок — Мёртвый рыцарь, ведёт конницу мертвецов. Signature relic: Хладный меч. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Half-body portrait of a hero of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Hero: Rot Knight, Black Blade — A dead knight who leads the cavalry of the dead. Signature relic: Frostbound Sword. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `rot_lich` — Костяной лорд
+#### `rot_lich` — Bone Lord
 
 ```text
-Half-body portrait of a hero of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Hero: Костяной лорд, Неумирающий — Древний маг, его проклятия ослабляют врага. Signature relic: Филактерия. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Half-body portrait of a hero of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Hero: Bone Lord, The Undying — An ancient mage whose curses weaken the enemy. Signature relic: Phylactery. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `rot_vampire` — Вампирша
+#### `rot_vampire` — Vampiress
 
 ```text
-Half-body portrait of a hero of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Hero: Вампирша, Госпожа крови — Пьёт жизнь врагов и лечит свои отряды. Signature relic: Кубок Алой Ночи. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Half-body portrait of a hero of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Hero: Vampiress, Mistress of Blood — Drains enemies' life and heals her stacks. Signature relic: Chalice of the Crimson Night. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-### Войска
+### Troops
 
-#### `rot_skeleton` — Скелет (ступень 1)
+#### `rot_skeleton` — Skeleton (tier 1)
 
 ```text
-Full-body figure of a tier 1 of 7 unit (melee fighter) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Скелет — Дешёвый, не чувствует страха. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 1 of 7 unit (melee fighter) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Skeleton — Cheap and fearless. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `rot_ghoul` — Гуль (ступень 1)
+#### `rot_ghoul` — Ghoul (tier 1)
 
 ```text
-Full-body figure of a tier 1 of 7 unit (melee fighter) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Гуль — Быстрый, раны заживают поеданием павших. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 1 of 7 unit (melee fighter) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Ghoul — Fast; heals its wounds by feeding on the fallen. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `rot_skelarcher` — Скелет-лучник (ступень 2)
+#### `rot_skelarcher` — Skeleton Archer (tier 2)
 
 ```text
-Full-body figure of a tier 2 of 7 unit (ranged shooter) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Скелет-лучник — Стреляет костяными стрелами. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 2 of 7 unit (ranged shooter) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Skeleton Archer — Shoots bone arrows. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `rot_spitter` — Чумной плевун (ступень 2)
+#### `rot_spitter` — Plague Spitter (tier 2)
 
 ```text
-Full-body figure of a tier 2 of 7 unit (ranged shooter) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Чумной плевун — Плюётся ядом, ослабляя броню. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 2 of 7 unit (ranged shooter) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Plague Spitter — Spits venom that weakens armor. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `rot_wraith` — Призрак (ступень 3)
+#### `rot_wraith` — Wraith (tier 3)
 
 ```text
-Full-body figure of a tier 3 of 7 unit (flying creature) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Призрак — Проходит сквозь врагов, трудно попасть. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 3 of 7 unit (flying creature) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Wraith — Passes through enemies, hard to hit. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `rot_banshee` — Банши (ступень 3)
+#### `rot_banshee` — Banshee (tier 3)
 
 ```text
-Full-body figure of a tier 3 of 7 unit (spellcaster) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Банши — Крик снижает боевой дух врагов. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 3 of 7 unit (spellcaster) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Banshee — Her scream lowers enemy morale. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `rot_gargoyle` — Горгулья (ступень 4)
+#### `rot_gargoyle` — Gargoyle (tier 4)
 
 ```text
-Full-body figure of a tier 4 of 7 unit (flying creature) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Горгулья — Каменная, почти не боится магии. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 4 of 7 unit (flying creature) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Gargoyle — Made of stone, barely fears magic. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `rot_bat` — Нетопырь (ступень 4)
+#### `rot_bat` — Vampire Bat (tier 4)
 
 ```text
-Full-body figure of a tier 4 of 7 unit (flying creature) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Нетопырь — Пьёт кровь и возвращается. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 4 of 7 unit (flying creature) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Vampire Bat — Drinks blood and flies back. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `rot_abomination` — Мясной голем (ступень 5)
+#### `rot_abomination` — Flesh Golem (tier 5)
 
 ```text
-Full-body figure of a tier 5 of 7 unit (melee fighter) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Мясной голем — Сшит из павших, огромный запас здоровья. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 5 of 7 unit (melee fighter) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Flesh Golem — Stitched from the fallen, with a huge health pool. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `rot_deadrider` — Всадник-мертвец (ступень 5)
+#### `rot_deadrider` — Dead Rider (tier 5)
 
 ```text
-Full-body figure of a tier 5 of 7 unit (melee fighter) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Всадник-мертвец — Конница мёртвых, вселяет ужас. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 5 of 7 unit (melee fighter) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Dead Rider — Cavalry of the dead that spreads terror. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `rot_bonecatapult` — Костемёт (ступень 6)
+#### `rot_bonecatapult` — Bone Catapult (tier 6)
 
 ```text
-Full-body figure of a tier 6 of 7 unit (siege engine) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Костемёт — Метает черепа, заражая врагов. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 6 of 7 unit (siege engine) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Bone Catapult — Hurls skulls that infect enemies. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `rot_plaguecart` — Чумная телега (ступень 6)
+#### `rot_plaguecart` — Plague Cart (tier 6)
 
 ```text
-Full-body figure of a tier 6 of 7 unit (siege engine) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Чумная телега — Оставляет ядовитое облако. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 6 of 7 unit (siege engine) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Plague Cart — Leaves a poisonous cloud. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `rot_bonedragon` — Костяной дракон (ступень 7)
+#### `rot_bonedragon` — Bone Dragon (tier 7)
 
 ```text
-Full-body figure of a tier 7 of 7 unit (flying creature) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Костяной дракон — Скелет древнего дракона. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 7 of 7 unit (flying creature) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Bone Dragon — The skeleton of an ancient dragon. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `rot_reaper` — Тёмный жнец (ступень 7)
+#### `rot_reaper` — Dark Reaper (tier 7)
 
 ```text
-Full-body figure of a tier 7 of 7 unit (melee fighter) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Тёмный жнец — Каждый удар может убить сразу несколько существ. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 7 of 7 unit (melee fighter) of an undead necromancer coven; bone, tattered black and violet cloth, sickly green magic glow. Unit: Dark Reaper — Each strike can kill several creatures at once. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-## Лесной Круг
+## Grove Circle
 
-Внешний вид фракции: elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents.
+Faction look: elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents.
 
-### Герои
+### Heroes
 
-#### `grove_druid` — Верховный друид
+#### `grove_druid` — Archdruid
 
 ```text
-Half-body portrait of a hero of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Hero: Верховный друид, Голос леса — Превращается в зверя и лечит армию. Signature relic: Посох Первого Дуба. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Half-body portrait of a hero of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Hero: Archdruid, Voice of the Forest — Turns into a beast and heals the army. Signature relic: Staff of the First Oak. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `grove_huntress` — Охотница
+#### `grove_huntress` — Huntress
 
 ```text
-Half-body portrait of a hero of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Hero: Охотница, Тень опушки — Лучшая лучница леса, ведёт стрелков. Signature relic: Лук Лунного Серпа. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Half-body portrait of a hero of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Hero: Huntress, Shadow of the Glade — The forest's best archer, leads the shooters. Signature relic: Crescent Moon Bow. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `grove_warden` — Страж рощи
+#### `grove_warden` — Grove Warden
 
 ```text
-Half-body portrait of a hero of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Hero: Страж рощи, Шипы и кора — Танк леса, отражает урон обратно. Signature relic: Кора Древня. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Half-body portrait of a hero of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Hero: Grove Warden, Thorns and Bark — The forest's tank, reflects damage back. Signature relic: Treant Bark. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `grove_moonpriestess` — Жрица луны
+#### `grove_moonpriestess` — Moon Priestess
 
 ```text
-Half-body portrait of a hero of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Hero: Жрица луны, Серебряный свет — Магия луны и звёзд, усиливает фей. Signature relic: Лунный венец. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Half-body portrait of a hero of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Hero: Moon Priestess, Silver Light — Magic of the moon and stars, empowers fairies. Signature relic: Lunar Crown. Confident heroic pose, facing slightly left. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-### Войска
+### Troops
 
-#### `grove_tracker` — Следопыт (ступень 1)
+#### `grove_tracker` — Ranger (tier 1)
 
 ```text
-Full-body figure of a tier 1 of 7 unit (melee fighter) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Следопыт — Лёгкий боец с клинками, бьёт первым. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 1 of 7 unit (melee fighter) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Ranger — A light fighter with blades, strikes first. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `grove_sprite` — Лесной дух (ступень 1)
+#### `grove_sprite` — Forest Sprite (tier 1)
 
 ```text
-Full-body figure of a tier 1 of 7 unit (flying creature) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Лесной дух — Маленький, быстрый и хрупкий. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 1 of 7 unit (flying creature) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Forest Sprite — Small, fast and fragile. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `grove_archer` — Лучница (ступень 2)
+#### `grove_archer` — Archer (tier 2)
 
 ```text
-Full-body figure of a tier 2 of 7 unit (ranged shooter) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Лучница — Два выстрела за ход. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 2 of 7 unit (ranged shooter) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Archer — Two shots per turn. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `grove_panther` — Боевая пантера (ступень 2)
+#### `grove_panther` — War Panther (tier 2)
 
 ```text
-Full-body figure of a tier 2 of 7 unit (melee fighter) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Боевая пантера — Прыгает к стрелкам врага. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 2 of 7 unit (melee fighter) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: War Panther — Leaps at enemy shooters. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `grove_dryad` — Дриада (ступень 3)
+#### `grove_dryad` — Dryad (tier 3)
 
 ```text
-Full-body figure of a tier 3 of 7 unit (spellcaster) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Дриада — Опутывает врага корнями. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 3 of 7 unit (spellcaster) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Dryad — Entangles the enemy with roots. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `grove_fairy` — Фея (ступень 3)
+#### `grove_fairy` — Fairy (tier 3)
 
 ```text
-Full-body figure of a tier 3 of 7 unit (spellcaster) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Фея — Лечит и усыпляет. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 3 of 7 unit (spellcaster) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Fairy — Heals and puts to sleep. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `grove_hippogryph` — Наездница гиппогрифа (ступень 4)
+#### `grove_hippogryph` — Hippogryph Rider (tier 4)
 
 ```text
-Full-body figure of a tier 4 of 7 unit (flying creature) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Наездница гиппогрифа — Летает над полем и бьёт сверху. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 4 of 7 unit (flying creature) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Hippogryph Rider — Flies over the field and strikes from above. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `grove_bear` — Медведь-оборотень (ступень 4)
+#### `grove_bear` — Werebear (tier 4)
 
 ```text
-Full-body figure of a tier 4 of 7 unit (melee fighter) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Медведь-оборотень — Друид в облике медведя. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 4 of 7 unit (melee fighter) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Werebear — A druid in bear form. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `grove_unicorn` — Единорог (ступень 5)
+#### `grove_unicorn` — Unicorn (tier 5)
 
 ```text
-Full-body figure of a tier 5 of 7 unit (melee fighter) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Единорог — Слепит врага сиянием рога. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 5 of 7 unit (melee fighter) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Unicorn — Blinds the enemy with the glow of its horn. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `grove_stag` — Звёздный олень (ступень 5)
+#### `grove_stag` — Star Stag (tier 5)
 
 ```text
-Full-body figure of a tier 5 of 7 unit (spellcaster) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Звёздный олень — Рога светятся и лечат отряды рядом. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 5 of 7 unit (spellcaster) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Star Stag — Its glowing antlers heal nearby stacks. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `grove_treant` — Древень (ступень 6)
+#### `grove_treant` — Treant (tier 6)
 
 ```text
-Full-body figure of a tier 6 of 7 unit (melee fighter) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Древень — Живое дерево, держит удар. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 6 of 7 unit (melee fighter) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Treant — A living tree that takes a hit. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `grove_rootthrower` — Корнеплёт (ступень 6)
+#### `grove_rootthrower` — Root Hurler (tier 6)
 
 ```text
-Full-body figure of a tier 6 of 7 unit (siege engine) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Корнеплёт — Метает валуны, опутанные корнями. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 6 of 7 unit (siege engine) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Root Hurler — Hurls boulders wrapped in roots. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `grove_giant` — Лесной великан (ступень 7)
+#### `grove_giant` — Forest Giant (tier 7)
 
 ```text
-Full-body figure of a tier 7 of 7 unit (melee fighter) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Лесной великан — Каменная кожа и дубина-бревно. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 7 of 7 unit (melee fighter) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Forest Giant — Stone skin and a log for a club. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 
-#### `grove_dragon` — Изумрудный дракон (ступень 7)
+#### `grove_dragon` — Emerald Dragon (tier 7)
 
 ```text
-Full-body figure of a tier 7 of 7 unit (flying creature) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Изумрудный дракон — Дыхание погружает врагов в сон. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
+Full-body figure of a tier 7 of 7 unit (flying creature) of elven forest wardens and nature spirits; living bark, leaves, antlers, deep green with moonlit violet accents. Unit: Emerald Dragon — Its breath puts enemies to sleep. Huge and imposing. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
 ```
 

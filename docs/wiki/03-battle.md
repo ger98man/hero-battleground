@@ -1,85 +1,85 @@
-# Бой
+# Battle
 
-✅ **В игре.** Сейчас есть бой 1×1 против бота и ✅ [PvP 1×1](/wiki/pvp), он идёт по тем же правилам.
+✅ **In game.** Right now there are 1×1 bot battles and ✅ [PvP 1×1](/wiki/pvp), which follows the same rules.
 
-## Начало боя
+## Starting a battle
 
-- Бой начинается кнопкой «В бой против бота» на странице героя. Для этого у героя должен быть класс.
-- Противник — бот того же уровня со случайным, но честным набором классов, специализаций
-  и талантов (по тем же правилам, что и у игрока). Характеристики бота считаются отдельно от PvP.
-- Одновременно у героя может быть только один бой. Если закрыть вкладку, бой сохранится
-  и откроется при следующем входе.
-- Бои, начатые до обновления «Классы», закрываются без награды.
+- A battle starts with the "Fight a bot" button on the hero page. The hero needs a class for that.
+- The opponent is a bot of the same level with a random but fair set of classes, specializations
+  and talents (by the same rules as for players). Bot stats are counted separately from PvP.
+- A hero can only have one battle at a time. If you close the tab, the battle is saved
+  and opens the next time you log in.
+- Battles started before the "Classes" update are closed with no reward.
 
-## Поле
+## The field
 
-- Поле 12 × 8 клеток, если у героев есть армия (без армии 10 × 7). Вы начинаете слева, противник справа.
-- Экран боя всегда помещается в одно окно, без прокрутки.
-- На поле есть камни. Через камень нельзя пройти.
-- Расстояние считается по клеткам, **диагональ = 1 клетка**.
+- The field is 12 × 8 cells if the heroes have armies (10 × 7 without an army). You start on the left, the opponent on the right.
+- The battle screen always fits in one window, with no scrolling.
+- There are rocks on the field. You can't walk through a rock.
+- Distance is counted in cells; **a diagonal = 1 cell**.
 
-## Армия в бою ✅ В игре
+## Army in battle ✅ In game
 
-- Герой выходит в бой со своей армией со страницы [«Армия»](/army): до 7 отрядов. Отряды стоят в колонке
-  рядом с героем, самые сильные — в центре. Бот берёт стартовую армию случайной фракции своего уровня.
-- Отряд — это стопка одинаковых существ. Число на фигурке — сколько существ осталось. Урон снимает
-  здоровье верхнего существа, потом следующих; погибшие уходят из стопки.
-- Отряды ходят **сами по себе** на той же шкале инициативы, что и герои. Ход отряда длится 1000 / инициатива
-  единиц времени (инициатива 10 → 100, как у героя без бонусов). При равенстве первым ходит тот, у кого инициатива выше.
+- The hero goes into battle with their army from the [Army](/army) page: up to 7 stacks. The stacks stand in a column
+  next to the hero, the strongest in the center. The bot takes the starter army of a random faction at its level.
+- A stack is a pile of identical creatures. The number on the figure is how many creatures are left. Damage takes
+  the health of the top creature first, then the next ones; the dead leave the stack.
+- Stacks move **on their own** on the same initiative queue as the heroes. A stack's turn lasts 1000 / initiative
+  time units (initiative 10 → 100, like a hero with no bonuses). On a tie, the one with higher initiative moves first.
 - ✅ **One action per turn:** a stack either **moves** up to its speed (blue cells) **or attacks** one target
   (red cells). Either one ends the stack's turn, so a melee stack walks up on one turn and strikes on the next.
-- **Ближний бой** — только по соседней клетке. **Стрелки и осадные орудия** стреляют по любой видимой цели;
-  вплотную к врагу они бьют вполсилы. **Летающие** перелетают препятствия и других.
-- **Урон отряда** = число существ × случайный урон одного существа × поправка за атаку и защиту:
-  +5% за каждую единицу атаки выше защиты цели (не больше ×3), меньше — если защита выше.
-- **Ответный удар:** отряд, по которому ударили в ближнем бою, один раз отвечает (до своего следующего хода).
-  На выстрелы ответа нет. Удар героя вплотную физическим умением по отряду тоже вызывает ответ.
-- ✅ **Бонус героя армии** (например, «+15% урона шаманов») уже учтён в атаке, защите, скорости, уроне
-  или здоровье подходящих отрядов с начала боя. Кому он подходит — по меткам войск, см. [Фракции и армия](/wiki/factions).
-- По героям отряды бьют с коэффициентом **0,35**, сначала по физической броне.
-- Умения героя бьют и героя противника, и вражеские отряды (по отрядам действует только урон).
-- **Бой решают герои:** он заканчивается, когда один из героев погибает.
+- **Melee** only hits an adjacent cell. **Shooters and siege engines** shoot any visible target;
+  next to an enemy they hit at half power. **Flyers** fly over obstacles and others.
+- **Stack damage** = number of creatures × random damage of one creature × attack vs defense modifier:
+  +5% per point of attack above the target's defense (at most ×3), less if the defense is higher.
+- **Counterattack:** a stack hit in melee strikes back once (until its next turn).
+  Shots get no counterattack. A hero's melee physical skill on a stack also triggers a counterattack.
+- ✅ **The hero's army bonus** (for example, "+15% shaman damage") is already applied to the attack, defense, speed, damage
+  or health of matching stacks from the start of the battle. Who it applies to depends on troop tags; see [Factions and armies](/wiki/factions).
+- Stacks hit heroes with a **0.35** multiplier, physical armor first.
+- Hero skills hit both the enemy hero and enemy stacks (only damage works on stacks).
+- **Heroes decide the battle:** it ends when one of the heroes dies.
 
-## Авто бой ✅ В игре
+## Auto battle ✅ In game
 
-- Кнопка **«⚙ Авто бой»** под «Концом хода» включает ИИ: он сам ходит за вашего героя и все ваши отряды
-  (той же тактикой, что и бот), пока вы не нажмёте кнопку ещё раз. Работает и в PvP.
-- Когда авто бой включён, кнопка горит зелёным, а клики по полю не работают.
+- The **"⚙ Auto battle"** button below "End turn" turns on the AI: it moves your hero and all your stacks
+  (with the same tactics as the bot) until you press the button again. It works in PvP too.
+- While auto battle is on, the button glows green and clicks on the field do nothing.
 
-## Анимации боя ✅ В игре
+## Battle animations ✅ In game
 
-Всё, что происходит на поле, показывается по порядку, а не сразу итогом:
+Everything on the field is shown step by step, not just as a result:
 
-- Герои и отряды **идут по клеткам** своего пути, а не перескакивают в конечную точку.
-- Удар в ближнем бою — выпад к цели, выстрел и дальнее умение — летящий снаряд (у умения — его значок).
-  Над тем, кто действует, видно название умения, «Атака» или «Выстрел».
-- Попадание — вспышка и встряска цели и число урона: красное — по здоровью, с 🛡️/🔷 — по броне,
-  «† N» — сколько существ отряда погибло. Лечение и восстановление брони — зелёные числа.
-- **Уклонение** — цель отскакивает в сторону, **парирование** — голубая вспышка, над целью подпись.
-- Ответный удар и «Оппортунист» подписаны над тем, кто отвечает, и тоже видны как выпад.
-- Уничтоженный отряд и павший герой исчезают с поля плавно.
-- ✅ Нарисованные существа Ордена Рассвета (Пехотинец, Дворф-стрелок, Эльф-жрец, Чародейка,
-  Эльф-гвардеец) двигаются по-настоящему: шагают, замахиваются или стреляют, вздрагивают от удара.
-  Пехотинец, Дворф-стрелок и Эльф-гвардеец ещё и падают, когда отряд погибает. Существа соперника смотрят влево, на вас.
-  Скорость «2×» эти анимации не ускоряет.
-- Ходы бота, ваши ходы в авто бою и ходы соперника в [PvP](/wiki/pvp) проигрываются по очереди,
-  в том порядке, в каком случились. Пока идёт анимация, кнопки ждут.
-- Кнопка **«▶ 1×»** рядом с «Авто боем» меняет скорость: 1×, 2× или «Без анимаций».
-  Нажатие на поле во время анимации пропускает её до конца.
+- Heroes and stacks **walk cell by cell** along their path instead of jumping to the end point.
+- A melee strike is a lunge at the target; a shot or a ranged skill is a flying projectile (a skill shows its icon).
+  The skill name, "Attack" or "Shot" appears above whoever acts.
+- A hit is a flash, the target shakes and a damage number appears: red for health, with 🛡️/🔷 for armor,
+  "† N" for how many creatures of a stack died. Healing and armor restore are green numbers.
+- A **dodge** makes the target jump aside, a **parry** is a blue flash, with a caption above the target.
+- A counterattack and "Opportunist" are captioned above whoever responds and also show as a lunge.
+- A destroyed stack and a fallen hero fade from the field smoothly.
+- ✅ The drawn Order of Dawn creatures (Footman, Dwarf Rifleman, Elf Priest, Sorceress,
+  Elf Guardsman) really move: they walk, swing or shoot, and flinch when hit.
+  The Footman, Dwarf Rifleman and Elf Guardsman also fall when the stack dies. The opponent's creatures face left, toward you.
+  The "2×" speed doesn't speed up these animations.
+- Bot turns, your turns in auto battle and opponent turns in [PvP](/wiki/pvp) play one after another,
+  in the order they happened. Buttons wait while an animation plays.
+- The **"▶ 1×"** button next to "Auto battle" changes the speed: 1×, 2× or "No animations".
+  Clicking the field during an animation skips it to the end.
 
-## Боевой чат ✅ В игре
+## Battle chat ✅ In game
 
-- В бою вместо общего чата — **боевой чат**: его видят только участники этого боя. Вкладка «Боевой чат» рядом с журналом.
-- Счётчик онлайна в бою не показывается.
+- In battle, the general chat is replaced by the **battle chat**: only participants of this battle see it. The "Battle chat" tab is next to the log.
+- The online counter is not shown in battle.
 
-## Очерёдность ходов (шкала инициативы) ✅ В игре
+## Turn order (initiative queue) ✅ In game
 
-- Ходы идут по шкале времени. Обычный ход занимает 100 единиц времени, у быстрого героя
-  меньше: 100 / (1 + прибавка к частоте ходов). Прибавка — до 15%, см. [Героя](/wiki/hero).
-- Поэтому быстрый герой иногда получает **лишний ход**, а не ходит дважды каждый раз.
-- Если двое должны ходить одновременно, первый определяется случайно в начале боя.
-- Раунд — каждые 100 единиц времени. Ближайшие ходы показаны в блоке раунда над полем.
-- Если первым ходит бот, его ход проходит сразу.
+- Turns follow a timeline. A normal turn takes 100 time units; a fast hero's turn
+  takes less: 100 / (1 + turn frequency bonus). The bonus is up to 15%, see [Hero](/wiki/hero).
+- So a fast hero sometimes gets an **extra turn**, rather than moving twice every time.
+- If two units should move at the same time, who goes first is decided randomly at the start of the battle.
+- A round is every 100 time units. The next turns are shown in the round block above the field.
+- If the bot moves first, its turn plays right away.
 
 ## One turn = one action ✅ In game (since 0.13.1)
 
@@ -97,67 +97,67 @@ Every turn of a hero or a stack is exactly **one action**, and that action ends 
 - The bot and auto battle follow the same rule.
 - **Several turns in a row** happen only through the initiative timeline: a fast hero or a high-initiative
   stack can come up again before the others (see the turn queue above the field).
-- Реакция восстанавливается в начале вашего хода. Сейчас её даёт талант
-  **Оппортунист**: если противник уходит с соседней с вами клетки, вы бьёте его обычной атакой.
-- 📝 Зелья — в планах.
-- ✅ В [PvP](/wiki/pvp) на ход даётся **30 секунд**, потом ход переходит сопернику. В бою с ботом ограничения по времени нет.
+- The reaction comes back at the start of your turn. Right now it comes from the
+  **Opportunist** talent: if an enemy leaves a cell next to you, you hit it with a basic attack.
+- 📝 Potions are planned.
+- ✅ In [PvP](/wiki/pvp) each turn lasts **30 seconds**, then the turn passes to the opponent. Bot battles have no time limit.
 
-## Линия обзора
+## Line of sight
 
-- Умение на противника можно применить, только если он в пределах дальности умения
-  **и** вы его видите.
-- Камни закрывают обзор: если прямая между центрами клеток проходит через камень, цель не видна.
-- Касание угла камня обзор не закрывает. Соседние клетки видят друг друга всегда.
+- You can use a skill on an enemy only if they are within the skill's range
+  **and** you can see them.
+- Rocks block sight: if the straight line between cell centers passes through a rock, the target is not visible.
+- Touching a rock's corner doesn't block sight. Adjacent cells always see each other.
 
-## Мана и перезарядка
+## Mana and cooldowns
 
-- В начале своего хода герой восстанавливает **10 маны** (не выше максимума).
-- У многих умений есть стоимость в мане и перезарядка: «перезарядка 2» значит, что умение
-  снова будет доступно через 2 ваших хода.
+- At the start of their turn, a hero restores **10 mana** (up to the maximum).
+- Many skills have a mana cost and a cooldown: "cooldown 2" means the skill
+  becomes available again after 2 of your turns.
 
-## Броня ✅ В игре
+## Armor ✅ In game
 
-- У каждого героя два вида брони: **физическая** и **магическая**.
-- Физический урон сначала снимает физическую броню, магический — магическую.
-  Только когда броня нужного вида кончилась, урон идёт в здоровье.
-- Сама по себе броня не восстанавливается. Её возвращают умения (например, «Боевой клич»,
-  «Магический барьер») и некоторые реликвии.
-- Броня защищает от контроля: оглушение, сбивание с ног, заморозка и шок срабатывают,
-  **только если броня нужного вида пробита** (равна 0). Вид указан в описании умения.
+- Each hero has two kinds of armor: **physical** and **magic**.
+- Physical damage takes physical armor first, magic damage takes magic armor first.
+  Only when the matching armor runs out does damage go to health.
+- Armor doesn't restore by itself. It comes back from skills (for example, "Battle Cry",
+  "Magic Barrier") and some relics.
+- Armor protects from crowd control: stun, knockdown, freeze and shock work
+  **only if the matching armor is broken** (equals 0). The kind is stated in the skill description.
 
-## Эффекты умений ✅ В игре
+## Skill effects ✅ In game
 
-| Эффект | Как работает |
+| Effect | How it works |
 | --- | --- |
-| Урон | Сила умения × 1,5 × характеристика умения × бонусы, разброс ±10%. Минимум 1. |
-| Несколько ударов | Каждый удар считается отдельно. |
-| Казнь | Двойной урон, если у цели меньше 35% здоровья. |
-| Лечение | Сила умения × характеристика × бонусы лечения. Не выше максимума здоровья. |
-| Восстановление брони | % от максимума брони нужного вида. |
-| Урон по времени (горение, кровотечение) | В начале хода цели: сила × 1,5 × характеристика заклинателя. Тоже бьёт сначала по броне. |
-| Оглушение и похожие | Цель пропускает ход. Только если её броня нужного вида пробита. После этого 2 своих хода цель устойчива к контролю. |
+| Damage | Skill power × 1.5 × skill stat × bonuses, ±10% spread. At least 1. |
+| Multiple hits | Each hit is counted separately. |
+| Execute | Double damage if the target has less than 35% health. |
+| Healing | Skill power × stat × healing bonuses. Not above max health. |
+| Armor restore | % of the maximum armor of the matching kind. |
+| Damage over time (burning, bleeding) | At the start of the target's turn: power × 1.5 × the caster's stat. Also hits armor first. |
+| Stun and similar | The target skips a turn. Only if its matching armor is broken. After that the target is immune to control for 2 of its turns. |
 
-- «Бонусы» — специализации, реликвия и стихия: умение стихии вашей специализации мага
-  наносит ещё +15%.
-- **Уклонение** и **парирование** спасают только от физических атак, парирование — только
-  в ближнем бою. ✅ Мастерство атакующего снижает оба шанса цели. ✅ Герой уклоняется и парирует
-  и атаки вражеских отрядов (выстрелы отрядов можно только уклонить). Шансы описаны
-  в разделе [Характеристики](/wiki/stats).
-- ✅ Отряды бьют сильнее, если у их героя высокая основная характеристика отряда
-  (Сила, Ловкость или Интеллект), см. [Характеристики](/wiki/stats).
+- "Bonuses" are specializations, the relic and the element: a skill of your mage specialization's element
+  deals another +15%.
+- **Dodge** and **parry** only save from physical attacks, and parry only
+  in melee. ✅ The attacker's Mastery lowers both of the target's chances. ✅ A hero also dodges and parries
+  attacks of enemy stacks (stack shots can only be dodged). The chances are described
+  in [Stats](/wiki/stats).
+- ✅ Stacks hit harder if their hero has a high value in the stack's main stat
+  (Strength, Dexterity or Intellect), see [Stats](/wiki/stats).
 
-Пример: Воин с Силой 13 бьёт «Мощным ударом» (сила 1,7) со специализацией «Двуручное оружие» (+15%)
-и реликвией Воина (+10%): 1,7 × 1,5 × 13 × 1,25 ≈ **41** (от 37 до 46 из-за разброса).
+Example: a Warrior with Strength 13 uses "Power Strike" (power 1.7) with the "Two-Handed" specialization (+15%)
+and the Warrior relic (+10%): 1.7 × 1.5 × 13 × 1.25 ≈ **41** (37 to 46 because of the spread).
 
-## Конец боя
+## End of battle
 
-- Бой заканчивается, когда у одного из участников здоровье падает до 0, или когда вы сдаётесь.
-- Награда — опыт героя, см. [Героя](/wiki/hero). Находок артефактов и осколков больше нет.
-- ✅ Бой с ботом даёт ещё очки гильдии **Союз Наёмников**: 3 за победу, 1 за поражение (см. [Гильдии](/wiki/guilds)).
-- Результат боя появляется в общем чате: «Имя победил Имя».
+- The battle ends when one of the participants drops to 0 health, or when you surrender.
+- The reward is hero experience, see [Hero](/wiki/hero). There are no more artifact and shard drops.
+- ✅ A bot battle also gives **Mercenary Union** guild points: 3 for a win, 1 for a loss (see [Guilds](/wiki/guilds)).
+- The battle result appears in the general chat: "Name defeated Name".
 
-## Бот
+## The bot
 
-- Если здоровье ниже 50% или броня ниже 40%, бот сначала лечится или восстанавливает броню.
-- Иначе бьёт самым выгодным доступным умением. Если никого не достаёт — подходит ближе,
-  на клетку, откуда виден герой.
+- If its health is below 50% or its armor below 40%, the bot heals or restores armor first.
+- Otherwise it hits with the most profitable available skill. If it can't reach anyone, it moves closer,
+  to a cell from which it can see the hero.

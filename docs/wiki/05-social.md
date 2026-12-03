@@ -1,28 +1,28 @@
-# Общение
+# Social
 
-## Онлайн ✅ В игре
+## Online ✅ In game
 
-- Число игроков онлайн показано в правом верхнем углу, в том числе на странице входа.
-- Онлайн — это все, у кого открыта вкладка игры после входа.
+- The number of players online is shown in the top right corner, including on the login page.
+- Online means everyone who has a game tab open after logging in.
 
-## Общий чат ✅ В игре
+## General chat ✅ In game
 
-- В бою вместо общего чата работает боевой чат только для участников боя (см. [Бой](/wiki/battle)).
-- Панель чата можно свернуть. Чат стоит в раскладке страницы и не закрывает другие блоки: на главной — в правой колонке, на остальных страницах — внизу.
-- Автор сообщения показан как «Имя героя [уровень]». Клик по имени открывает профиль героя.
-- Время сообщения в формате ЧЧ:ММ:СС дд-мм-гг.
-- Длина сообщения до 200 символов, не чаще одного сообщения в 2 секунды.
-- При входе видны последние 20 сообщений.
-- Системные сообщения: о новом игроке ✅ и об исходе боя («Имя победил Имя (бой с ботом)») ✅.
-- ✅ О новой PvP-заявке («Имя [уровень] ищет соперника для PvP 1×1») и об исходе PvP-боя
-  («Имя победил Имя (PvP 1×1)»).
+- In battle, the general chat is replaced by a battle chat for the battle's participants only (see [Battle](/wiki/battle)).
+- The chat panel can be collapsed. The chat is part of the page layout and doesn't cover other blocks: on the main page it is in the right column, on other pages at the bottom.
+- The author of a message is shown as "Hero name [level]". Clicking the name opens the hero's profile.
+- Message time is shown as HH:MM:SS dd-mm-yy.
+- Messages are up to 200 characters, at most one message every 2 seconds.
+- On login you see the last 20 messages.
+- System messages: about a new player ✅ and about a battle result ("Name defeated Name (bot battle)") ✅.
+- ✅ About a new PvP challenge ("Name [level] is looking for a PvP 1×1 opponent") and about a PvP battle result
+  ("Name defeated Name (PvP 1×1)").
 
-## Профиль героя ✅ В игре
+## Hero profile ✅ In game
 
-- Страница `/heroes/имя` показывает уровень, характеристики и статистику любого героя.
+- The `/heroes/name` page shows the level, stats and record of any hero.
 
-## В планах 📝
+## Planned 📝
 
-- Отдельные каналы чата.
-- Личные сообщения.
-- Модерация чата.
+- Separate chat channels.
+- Private messages.
+- Chat moderation.
