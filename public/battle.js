@@ -246,6 +246,21 @@ async function cellAnim(x, y, cls, ms, vars = {}) {
   c.classList.remove(cls);
 }
 
+/**
+ * Painted animation of a stack (models.js → hbAnimate) inside `el`: resolves true after one run,
+ * false at once when the unit has no such clip. GIFs play at their own pace, so the battle speed does not change them.
+ */
+async function playClip(id, kind, el) {
+  const st = isHeroId(id) ? null : stackById(id);
+  if (!st || !el || skipping || !speed) return false;
+  const clip = await hbAnimate(el, st.unitId, kind);
+  if (!clip) return false;
+  await new Promise((r) => setTimeout(r, skipping ? 0 : Math.min(clip.ms, 2000)));
+  clip.done();
+  return true;
+}
+const hasClip = (id, kind) => !isHeroId(id) && !!stackById(id) && hbHasAnim(stackById(id).unitId, kind);
+
 /** Where an actor stands on the copy being played: hero side or stack id. */
 function posOf(s, id) {
   if (isHeroId(id)) return [s.units[id].x, s.units[id].y];
@@ -264,6 +279,7 @@ async function animateMove(s, id, path) {
   const src = cellEl(from[0], from[1]);
   const ghost = fxEl(`ghost ${[...src.classList].filter((c) => ["player", "bot", "hero", "stack"].includes(c)).join(" ")}`, src.innerHTML, from[0], from[1]);
   src.classList.add("vacant");
+  const walk = !isHeroId(id) && stackById(id) ? await hbAnimate(ghost, stackById(id).unitId, "move") : null;
   const step = 210;
   ghost.style.transition = `left ${step / speed}ms linear, top ${step / speed}ms linear`;
   for (const [x, y] of path) {
@@ -275,6 +291,7 @@ async function animateMove(s, id, path) {
   }
   setPos(path[path.length - 1]);
   renderGrid();
+  walk?.done();
   ghost.remove();
 }
 
@@ -282,14 +299,18 @@ async function animateMove(s, id, path) {
 async function animateAttack(s, id, target, ranged, icon) {
   const from = posOf(s, id);
   if (!from) return;
+  const swing = hasClip(id, "attack") ? playClip(id, "attack", cellEl(from[0], from[1])) : null;
   if (!ranged) {
     const b1 = cellBox(from[0], from[1]);
     const b2 = cellBox(target[0], target[1]);
-    if (!b1 || !b2) return;
-    await cellAnim(from[0], from[1], "lunge", 320, { "--dx": `${(b2.left - b1.left) * 0.45}px`, "--dy": `${(b2.top - b1.top) * 0.45}px` });
+    if (!b1 || !b2) return swing;
+    const reach = swing ? 0.25 : 0.45; // a painted swing already moves the figure
+    await Promise.all([swing, cellAnim(from[0], from[1], "lunge", 320, { "--dx": `${(b2.left - b1.left) * reach}px`, "--dy": `${(b2.top - b1.top) * reach}px` })]);
     return;
   }
-  if (skipping || !speed) return;
+  if (skipping || !speed) return swing;
+  // With a painted shot the missile leaves mid-animation.
+  if (swing) await sleep(350);
   const missile = fxEl("missile", icon ? `<span>${icon}</span>` : `<i></i>`, from[0], from[1]);
   const b = cellBox(target[0], target[1]);
   const b0 = cellBox(from[0], from[1]);
@@ -301,6 +322,7 @@ async function animateAttack(s, id, target, ranged, icon) {
   missile.style.top = `${b.top}px`;
   await sleep(ms);
   missile.remove();
+  await swing;
 }
 
 function skillInfo(side, skillId) {
@@ -408,8 +430,12 @@ async function playEvent(s, e, next) {
       floatAt(st.x, st.y, `-${e.amount}`, "dmg");
       if (e.killed) floatAt(st.x, st.y, `† ${e.killed}`, "killed");
       const left = Math.max(0, st.count - e.killed);
-      await cellAnim(st.x, st.y, "hit", 380);
-      if (left <= 0) await cellAnim(st.x, st.y, "dying", 700);
+      const cell = cellEl(st.x, st.y);
+      if (left <= 0 && hasClip(st.id, "death")) await playClip(st.id, "death", cell);
+      else {
+        await Promise.all([cellAnim(st.x, st.y, "hit", 380), hasClip(st.id, "hit") ? playClip(st.id, "hit", cell) : null]);
+        if (left <= 0) await cellAnim(st.x, st.y, "dying", 700);
+      }
       st.count = left;
       renderGrid();
       redrawSides();
@@ -587,6 +613,7 @@ $("again").onclick = async () => {
   for (const f of factions) for (const t of f.tiers) for (const u of t.units) unitDefs.set(u.id, { unit: u, faction: f });
   if (!data.battle) return location.assign("/hero");
   setBattle(data.battle);
+  hbPreloadAnims((data.battle.state.stacks ?? []).map((st) => st.unitId));
   lastSeq = data.battle.eventSeq ?? 0;
   render();
 })();

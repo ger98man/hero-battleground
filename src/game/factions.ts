@@ -1,6 +1,6 @@
 /**
  * Factions 0.1: the hero belongs to one faction and leads one of its four heroes.
- * Every faction has a fixed roster of 7 tiers with two unit variants each; the player chooses
+ * Every faction has a fixed roster of 7 tiers with one to three unit variants each; the player chooses
  * which units and how many to take, within the hero's leadership.
  *
  * All names are working titles until the game owner approves them.
@@ -160,7 +160,7 @@ export type BonusEffect = { stat: "attack" | "defense" | "speed" | "hp" | "damag
  */
 export type ArmyBonusRule = { tags: UnitTag[]; enemies?: boolean; effect?: BonusEffect };
 
-export type FactionTier = { tier: number; unlockLevel: number; units: [UnitDef, UnitDef] };
+export type FactionTier = { tier: number; unlockLevel: number; units: UnitDef[] };
 
 export type Faction = {
   id: FactionId;
@@ -266,8 +266,8 @@ function unit(faction: FactionId, tier: number, input: UnitInput): UnitDef {
   };
 }
 
-function tiers(faction: FactionId, pairs: [UnitInput, UnitInput][]): FactionTier[] {
-  return pairs.map(([a, b], i) => ({ tier: i + 1, unlockLevel: TIER_UNLOCK_LEVEL[i], units: [unit(faction, i + 1, a), unit(faction, i + 1, b)] }));
+function tiers(faction: FactionId, variants: UnitInput[][]): FactionTier[] {
+  return variants.map((list, i) => ({ tier: i + 1, unlockLevel: TIER_UNLOCK_LEVEL[i], units: list.map((u) => unit(faction, i + 1, u)) }));
 }
 
 const M = ModelBody;
@@ -281,7 +281,7 @@ export const FACTIONS: readonly Faction[] = [
     id: FactionId.Dawn,
     name: "Орден Рассвета",
     motto: "Сталь и свет",
-    description: "Люди королевств: стойкая пехота, стрелки, рыцари и небесные стражи.",
+    description: "Союз людей, дворфов и эльфов: стойкая пехота, стрелки, маги, рыцари и небесные стражи.",
     color: "#2f5fb3",
     accent: "#e8c66a",
     heroes: [
@@ -291,7 +291,7 @@ export const FACTIONS: readonly Faction[] = [
       { id: "dawn_archmage", classes: [{ id: "mage", spec: "mage_fire" }], name: "Архимаг", title: "Хранитель башни", description: "Сильнейший заклинатель ордена, усиливает магов.",
         relic: { name: "Посох Семи Звёзд", description: "Заклинания стоят меньше маны." }, armyBonus: "+20% урона заклинателей", bonus: { tags: [T.Caster], effect: { stat: "damage", value: 0.2 } },
         model: { body: M.Robed, weapon: W.Staff, head: H.Hood, cape: true, tint: "#3b62b8" } },
-      { id: "dawn_marshal", classes: [{ id: "warrior", spec: "warrior_dual" }], name: "Маршал", title: "Командир стрелков", description: "Мастер строя и залпов, ведёт арбалетчиков.",
+      { id: "dawn_marshal", classes: [{ id: "warrior", spec: "warrior_dual" }], name: "Маршал", title: "Командир стрелков", description: "Мастер строя и залпов, ведёт стрелков.",
         relic: { name: "Знамя Первого Полка", description: "Стрелки получают +1 к инициативе." }, armyBonus: "+1 к атаке стрелков", bonus: { tags: [T.Shooter], effect: { stat: "attack", value: 1 } },
         model: { body: M.Soldier, weapon: W.Crossbow, head: H.Feather, cape: true, tint: "#8a6a3c" } },
       { id: "dawn_inquisitor", classes: [{ id: "monk", spec: "monk_light" }, { id: "warrior", spec: "warrior_twohand" }], name: "Инквизитор", title: "Карающая длань", description: "Охотник на нечисть, ослабляет вражескую магию.",
@@ -299,12 +299,11 @@ export const FACTIONS: readonly Faction[] = [
         model: { body: M.Soldier, weapon: W.Hammer, head: H.Hood, cape: true, tint: "#7a2b25" } },
     ],
     tiers: tiers(FactionId.Dawn, [
-      [{ id: "dawn_militia", name: "Ополченец", role: R.Melee, description: "Дешёвая пехота с копьём.", model: { body: M.Soldier, weapon: W.Spear, head: H.Helm, tint: "#9aa1ad" } },
-       { id: "dawn_halberdier", name: "Алебардщик", role: R.Melee, description: "Медленнее, но крепче, держит строй.", defense: 2, speed: -1, model: { body: M.Soldier, weapon: W.Axe, head: H.Helm, shield: true, tint: "#b8bec9" } }],
-      [{ id: "dawn_crossbow", name: "Арбалетчик", role: R.Ranged, description: "Стреляет издалека, бьёт сквозь броню.", model: { body: M.Soldier, weapon: W.Crossbow, head: H.Helm, tint: "#8a6a3c" } },
-       { id: "dawn_archer", name: "Лучник", role: R.Ranged, description: "Быстрые выстрелы, слабее в ближнем бою.", initiative: 2, model: { body: M.Soldier, weapon: W.Bow, head: H.Feather, tint: "#5f7a3a" } }],
-      [{ id: "dawn_sister", name: "Сестра милосердия", role: R.Caster, description: "Лечит отряды рядом с собой.", model: { body: M.Robed, weapon: W.Staff, head: H.Halo, tint: "#e8e2d0" } },
-       { id: "dawn_battlemage", name: "Боевой маг", role: R.Caster, description: "Бросает огненные шары.", attack: 2, defense: -2, model: { body: M.Robed, weapon: W.Staff, head: H.Hood, tint: "#3b62b8" } }],
+      [{ id: "dawn_footman", name: "Пехотинец", role: R.Melee, description: "Латник с мечом и щитом, держит строй.", model: { body: M.Soldier, weapon: W.Sword, head: H.Helm, shield: true, tint: "#b8bec9" } }],
+      [{ id: "dawn_rifleman", name: "Дворф-стрелок", role: R.Ranged, description: "Стреляет из ружья издалека, бьёт сквозь броню.", model: { body: M.Soldier, weapon: W.Crossbow, head: H.Hood, tint: "#8a6a3c" } }],
+      [{ id: "dawn_priest", name: "Эльф-жрец", role: R.Caster, description: "Лечит отряды рядом с собой.", model: { body: M.Robed, weapon: W.Staff, head: H.Bare, tint: "#3a3a48" } },
+       { id: "dawn_sorceress", name: "Чародейка", role: R.Caster, description: "Бросает огненные шары.", attack: 2, defense: -2, model: { body: M.Robed, weapon: W.None, head: H.Crown, tint: "#4a3a9a" } },
+       { id: "dawn_blademaster", name: "Эльф-гвардеец", role: R.Melee, description: "Страж с глефой и щитом, крепче пехоты.", hp: 1.1, speed: -1, model: { body: M.Knight, weapon: W.Spear, head: H.Helm, shield: true, tint: "#d8b45a" } }],
       [{ id: "dawn_griffin", name: "Грифон", role: R.Flyer, description: "Летает и отвечает на каждую атаку.", model: { body: M.Flyer, weapon: W.Claws, head: H.Bare, wings: true, tint: "#b88a4a" } },
        { id: "dawn_pegasus", name: "Пегас", role: R.Flyer, description: "Самый быстрый отряд ордена.", speed: 2, hp: 0.85, model: { body: M.Flyer, weapon: W.None, head: H.Bare, wings: true, tint: "#e9ecf2" } }],
       [{ id: "dawn_knight", name: "Рыцарь", role: R.Melee, description: "Тяжёлая конница, удар с разбега.", model: { body: M.Rider, weapon: W.Spear, head: H.Helm, shield: true, tint: "#c9ced8" } },
@@ -447,15 +446,31 @@ export function isFactionId(value: string): value is FactionId {
   return factionById.has(value);
 }
 
-/** Normalizes untrusted input into army stacks (does not check game rules). */
+/** Units that were removed or replaced: saved armies with the old id get the new unit. */
+const RENAMED_UNITS: Record<string, string> = {
+  dawn_militia: "dawn_footman",
+  dawn_halberdier: "dawn_footman",
+  dawn_crossbow: "dawn_rifleman",
+  dawn_archer: "dawn_rifleman",
+  dawn_sister: "dawn_priest",
+  dawn_battlemage: "dawn_sorceress",
+};
+
+/** Normalizes untrusted input into army stacks (does not check game rules); stacks of a renamed unit are merged. */
 export function parseArmy(raw: unknown): ArmyStack[] {
   if (!Array.isArray(raw)) return [];
-  return raw.slice(0, 20).map((s: unknown) => {
+  const stacks: ArmyStack[] = [];
+  for (const s of raw.slice(0, 20) as unknown[]) {
     const isObject = typeof s === "object" && s !== null;
-    const unitId = isObject && "unitId" in s ? String(s.unitId) : "";
-    const count = isObject && "count" in s ? Math.floor(Number(s.count)) : 0;
-    return { unitId, count: Number.isFinite(count) ? count : 0 };
-  });
+    const given = isObject && "unitId" in s ? String(s.unitId) : "";
+    const unitId = RENAMED_UNITS[given] ?? given;
+    const parsed = isObject && "count" in s ? Math.floor(Number(s.count)) : 0;
+    const count = Number.isFinite(parsed) ? parsed : 0;
+    const same = unitId !== given ? stacks.find((x) => x.unitId === unitId) : undefined;
+    if (same) same.count += count;
+    else stacks.push({ unitId, count });
+  }
+  return stacks;
 }
 
 export const armyCost = (army: ArmyStack[]): number =>

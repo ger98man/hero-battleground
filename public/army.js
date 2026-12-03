@@ -155,7 +155,7 @@
       ${present.map((t) => tagChip(t, { active: filter === t, button: true })).join("")}`;
     $("roster").innerHTML = faction.tiers.map((t) => `
       <div class="tier ${isOpen(t) ? "" : "locked"}">
-        <div class="tier-label"><span class="tier-num">${ROMAN[t.tier]}</span><small>${isOpen(t) ? "ступень" : `с ${t.unlockLevel} ур.`}</small></div>
+        <div class="tier-label" style="grid-row: span ${Math.ceil(t.units.length / 2)}"><span class="tier-num">${ROMAN[t.tier]}</span><small>${isOpen(t) ? "ступень" : `с ${t.unlockLevel} ур.`}</small></div>
         ${t.units.map((u) => {
           const n = countOf(u.id);
           const dim = filter && !u.tags.includes(filter);

@@ -95,6 +95,8 @@ body.battle-page { background: radial-gradient(1400px 800px at 50% 45%, #2d251b,
 .fx-el { position: absolute; display: grid; place-items: center; pointer-events: none; }
 .fx-el.ghost { z-index: 2; }
 .fx-el.ghost .model, .fx-el.ghost img.figure { width: 118%; height: 118%; position: relative; top: -10%; }
+/* Painted figures look right; the bot side faces its enemies on the left. */
+.cell.bot img.figure, .fx-el.ghost.bot img.figure { transform: scaleX(-1); }
 .fx-el.ghost .glyph { font-size: clamp(14px, 3cqw, 30px); }
 .fx-el.ghost .count { position: absolute; right: 1px; bottom: 1px; min-width: 18px; padding: 0 3px; font-size: clamp(9px, 1.1cqw, 13px); font-weight: 700; text-align: center; color: #fff; border-radius: 3px; border: 1px solid #000; background: #2f5fb3; }
 .fx-el.ghost.bot .count { background: #9b2a1e; }

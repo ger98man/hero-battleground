@@ -316,18 +316,6 @@
 
   const SHAPES = {
     // ---------------- Орден Рассвета ----------------
-    dawn_militia: (s, c) => humanoid({ ...s, head: "helm", weapon: "spear" }, c, { w: .95 }) + P(`M38 46h24l-2 16H40Z`, "#b8a27a", 'opacity=".9"'),
-    dawn_halberdier: (s, c) => humanoid({ ...s, weapon: "none" }, c, { w: 1.1 }) +
-      limb([68, 88, 66, 10], 2.4, WOOD) + P(`M66 14q10 -2 12 8q-4 6 -12 4Z`, `url(#steel${c.id})`) + P(`M66 10l-1 -7l3 7Z`, `url(#steel${c.id})`),
-    dawn_crossbow: (s, c) => humanoid({ ...s, weapon: "crossbow" }, c) + P(`M34 34l-6 20l5 1l5 -19Z`, "#6a4a2a") + `<path d="M30 36l-2 -5M32 36l0 -5M34 37l1 -5" stroke="#e8e0c8" stroke-width="1"/>`,
-    dawn_archer: (s, c) => humanoid({ ...s, head: "hood", weapon: "none" }, c, { w: .9 }) +
-      `<path d="M66 18Q84 40 66 66" fill="none" stroke="${WOOD}" stroke-width="3"/><path d="M66 18L56 42L66 66" stroke="#e8e0c8" stroke-width=".9" fill="none"/><path d="M56 42h22" stroke="#d8c8a0" stroke-width="1.2"/><path d="M78 42l-4 -2v4Z" fill="${STEEL}"/>`,
-    dawn_sister: (s, c) => humanoid({ ...s, weapon: "none", head: "hood" }, c, { robe: true }) +
-      P(`M60 50h12v10H60Z`, "#7a2a1a") + `<path d="M66 50v10" stroke="${c.accent}" stroke-width="1.4"/>` + `<ellipse cx="50" cy="10" rx="9" ry="2.6" fill="none" stroke="#ffe9a0" stroke-width="2" filter="url(#glow${c.id})"/>` +
-      `<circle cx="66" cy="55" r="9" fill="#fff6c0" opacity=".25" filter="url(#glow${c.id})"/>`,
-    dawn_battlemage: (s, c) => humanoid({ ...s, weapon: "none", head: "bare" }, c, { robe: true }) +
-      P(`M38 22L50 -2L62 22Q50 18 38 22Z`, shade(c.tint, -.2)) + `<path d="M40 20h20" stroke="${c.accent}" stroke-width="2"/>` +
-      `<circle cx="70" cy="34" r="7" fill="#ff8a2a" filter="url(#glow${c.id})"/><circle cx="70" cy="34" r="3.5" fill="#fff0a0"/>` + limb([61, 37, 68, 40], 4, shade(c.tint, -.15)),
     dawn_griffin: (s, c) => quad(c, { head: "eagle", tail: "lion", wings: true, wingFill: "#c8a070", bentLegs: true, paws: true, rx: 19, ry: 10, neck: 6, neckW: 10 }).svg,
     dawn_pegasus: (s, c) => quad(c, { head: "horse", tail: "horse", wings: true, wingFill: "#ffffff", mane: "#dfe6f2", hoof: "#b8a070", rx: 20, ry: 9, neck: 8, y: 54 }).svg,
     dawn_knight: (s, c) => mounted(s, c, quad({ ...c, tint: "#e9ecf2" }, { head: "horse", tail: "horse", mane: "#8a7a6a", cloth: c.trim, solid: "#e9ecf2", fill: "#e9ecf2", hoof: "#3a3028", rx: 20, ry: 9, neck: 8 }),
@@ -527,4 +515,59 @@
     missing.add(id);
     img.outerHTML = window.hbModel(entry.spec, entry.faction);
   }, true);
+})();
+
+// Painted animations: public/img/units/<id>/<kind>.gif (move, attack, crit, hit, death), only for units listed here.
+// hbAnimate(root, unitId, kind) swaps the painted figure inside `root` to the clip and returns { ms, done }.
+(() => {
+  const ANIMS = {
+    dawn_footman: ["move", "attack", "crit", "hit", "death"],
+    dawn_rifleman: ["move", "attack", "crit", "hit", "death"],
+    dawn_priest: ["attack", "crit", "hit"],
+    dawn_sorceress: ["attack", "crit", "hit"],
+    dawn_blademaster: ["attack", "crit", "hit", "death"],
+  };
+  const clips = new Map();
+  const urlOf = (id, kind) => `/img/units/${encodeURIComponent(id)}/${kind}.gif`;
+
+  /** One run of a GIF in ms: the sum of its frame delays (browsers play 0-1 as 100 ms). */
+  function gifLength(bytes) {
+    let ms = 0;
+    for (let i = 0; i + 5 < bytes.length; i++) {
+      if (bytes[i] !== 0x21 || bytes[i + 1] !== 0xf9 || bytes[i + 2] !== 0x04) continue;
+      const cs = bytes[i + 4] | (bytes[i + 5] << 8);
+      ms += (cs <= 1 ? 10 : cs) * 10;
+      i += 7;
+    }
+    return ms || 800;
+  }
+
+  function load(id, kind) {
+    const url = urlOf(id, kind);
+    if (!clips.has(url)) {
+      clips.set(url, fetch(url).then(async (r) => {
+        if (!r.ok) throw new Error(`${url}: ${r.status}`);
+        const buf = await r.arrayBuffer();
+        return { blob: new Blob([buf], { type: "image/gif" }), ms: gifLength(new Uint8Array(buf)) };
+      }));
+      clips.get(url).catch(() => {});
+    }
+    return clips.get(url);
+  }
+
+  window.hbHasAnim = (id, kind) => !!ANIMS[id]?.includes(kind);
+  window.hbPreloadAnims = (ids) => {
+    for (const id of new Set(ids)) for (const kind of ANIMS[id] ?? []) load(id, kind);
+  };
+  window.hbAnimate = async (root, id, kind) => {
+    const img = root?.querySelector("img.figure");
+    if (!img || img.dataset.figure !== id || !window.hbHasAnim(id, kind)) return null;
+    let clip;
+    try { clip = await load(id, kind); } catch { return null; }
+    const still = img.getAttribute("src");
+    // A fresh object URL makes the GIF start from its first frame every time.
+    const src = URL.createObjectURL(clip.blob);
+    img.src = src;
+    return { ms: clip.ms, done: () => { if (img.getAttribute("src") === src) img.src = still; URL.revokeObjectURL(src); } };
+  };
 })();

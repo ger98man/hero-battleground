@@ -43,41 +43,9 @@ Half-body portrait of a hero of a human knightly kingdom; polished steel, blue a
 
 ### Войска
 
-#### `dawn_militia` — Ополченец (ступень 1)
-
-```text
-Full-body figure of a tier 1 of 7 unit (melee fighter) of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Unit: Ополченец — Дешёвая пехота с копьём. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
-```
-
-#### `dawn_halberdier` — Алебардщик (ступень 1)
-
-```text
-Full-body figure of a tier 1 of 7 unit (melee fighter) of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Unit: Алебардщик — Медленнее, но крепче, держит строй. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
-```
-
-#### `dawn_crossbow` — Арбалетчик (ступень 2)
-
-```text
-Full-body figure of a tier 2 of 7 unit (ranged shooter) of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Unit: Арбалетчик — Стреляет издалека, бьёт сквозь броню. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
-```
-
-#### `dawn_archer` — Лучник (ступень 2)
-
-```text
-Full-body figure of a tier 2 of 7 unit (ranged shooter) of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Unit: Лучник — Быстрые выстрелы, слабее в ближнем бою. Simple, common soldier look. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
-```
-
-#### `dawn_sister` — Сестра милосердия (ступень 3)
-
-```text
-Full-body figure of a tier 3 of 7 unit (spellcaster) of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Unit: Сестра милосердия — Лечит отряды рядом с собой. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
-```
-
-#### `dawn_battlemage` — Боевой маг (ступень 3)
-
-```text
-Full-body figure of a tier 3 of 7 unit (spellcaster) of a human knightly kingdom; polished steel, blue and gold heraldry with a rising-sun emblem, white cloaks. Unit: Боевой маг — Бросает огненные шары. Square 1:1 game portrait for a dark-fantasy browser strategy game, painted digital art, rich detail, dramatic rim light, plain dark background with a soft glow in the faction color. No text, no logo, no frame, no border. Original design, not based on any existing game, film or book character.
-```
+Ступени 1–3 уже нарисованы (картинки в `public/img/figures/`, анимации в `public/img/units/<id>/`):
+`dawn_footman` — Пехотинец, `dawn_rifleman` — Дворф-стрелок, `dawn_priest` — Эльф-жрец,
+`dawn_sorceress` — Чародейка, `dawn_blademaster` — Эльф-гвардеец.
 
 #### `dawn_griffin` — Грифон (ступень 4)
 
