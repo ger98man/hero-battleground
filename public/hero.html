@@ -25,7 +25,7 @@
             <h1 class="char-name">★ <span id="hero-name">…</span></h1>
             <div class="info-row">Faction: <span id="faction-line"></span></div>
             <div class="info-row">Hero: <b id="class-title"></b></div>
-            <button type="button" class="btn-secondary change-btn" id="change-faction">⇄ Change faction or hero</button>
+            <button type="button" class="btn-secondary change-btn" id="change-faction"><span class="btn-ico">⇄</span>Change faction or hero</button>
             <div class="info-row"><b id="level"></b> <span class="muted" id="xp-text"></span></div>
             <div class="xp"><div id="xp-bar" style="width:0"></div></div>
             <div class="info-row muted" id="class-line"></div>
@@ -46,8 +46,7 @@
           <div class="army-label">⚑ Army:<br><b id="army-total"></b></div>
           <div class="army-strip" id="army-strip"></div>
           <div class="army-links">
-            <a href="/army">Recruit army »</a>
-            <button type="button" class="link" id="change-hero">Change faction or hero »</button>
+            <a href="/army" class="button-link army-btn"><span class="btn-ico">⚑</span>Recruit army</a>
           </div>
         </div>
       </section>
@@ -75,7 +74,6 @@
         <h2 class="panel-title">Services</h2>
         <nav class="services">
           <a href="/army"><span>⚑</span>Recruit army</a>
-          <button type="button" class="service-btn" id="side-change"><span>⇄</span>Change faction or hero</button>
           <a href="/pvp"><span>⚔</span>Arena (PvP)</a>
           <a href="/guilds"><span>🏛</span>Guilds <b class="badge hidden" id="guild-badge"></b></a>
           <a href="/wiki"><span>📜</span>About the game</a>

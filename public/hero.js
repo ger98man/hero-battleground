@@ -420,6 +420,4 @@ $("faction-body").onclick = async (e) => {
 };
 
 $("faction-close").onclick = () => $("faction-modal").classList.add("hidden");
-$("change-hero").onclick = openFactionModal;
 $("change-faction").onclick = openFactionModal;
-$("side-change").onclick = openFactionModal;

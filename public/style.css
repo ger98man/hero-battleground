@@ -698,12 +698,11 @@ body:not(.battle-page) .bar, body:not(.battle-page) .xp { background: #3a2c1c; }
 .char-bottom { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; margin-top: 14px; }
 @media (max-width: 760px) { .char-bottom { grid-template-columns: 1fr; } }
 .char-bottom .vitals, .char-bottom .derived { margin-top: 0; }
-.char-army { display: grid; grid-template-columns: 90px minmax(0, 1fr) 150px; gap: 12px; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.char-army { display: grid; grid-template-columns: 90px minmax(0, 1fr) 160px; gap: 12px; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 @media (max-width: 760px) { .char-army { grid-template-columns: 1fr; } }
 .army-label { font-family: var(--font-head); font-size: 17px; }
 .army-label b { font-size: 20px; color: var(--gold-hi); }
-.char-army .army-links { flex-direction: column; align-items: flex-start; gap: 6px; margin: 0; }
-.char-army .army-links a, .char-army .army-links .link { font-family: var(--font-head); font-weight: 700; font-size: 16px; padding: 0; }
+.char-army .army-links { flex-direction: column; align-items: stretch; gap: 6px; margin: 0; }
 .char-army .slot, .char-army .slot.empty { border: 2px solid #7a5c2e; box-shadow: inset 0 0 0 1px #e0c27a; }
 .char-army .slot.empty { background: #fbf6e8; border-style: solid; }
 
@@ -769,12 +768,24 @@ body .brand { text-decoration: none; }
 .wiki .overview { margin: 18px 0 24px; }
 .wiki .overview .faction-banner { font-size: 17px; }
 .wiki .overview .hero-row b { font-size: 17px; }
-.change-btn { width: 100%; margin: 6px 0 4px; padding: 5px 10px; font-size: 15px; }
-body:not(.battle-page) .services .service-btn {
-  display: flex; gap: 10px; align-items: center; padding: 5px 4px; font: inherit; font-size: 15px; text-align: left;
-  background: none; border: 0; border-bottom: 1px dashed var(--line); border-radius: 0; box-shadow: none; color: #7a2a14; text-decoration: underline; cursor: pointer;
+/* compact parchment action buttons on the hero page */
+.change-btn, a.button-link.army-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 6px 10px; font-size: 15px; line-height: 1.2; letter-spacing: .03em; white-space: nowrap;
+  transition: transform .08s ease, box-shadow .12s ease, border-color .12s ease;
 }
-.services .service-btn span { width: 24px; text-align: center; text-decoration: none; }
+.change-btn { width: 100%; margin: 8px 0 6px; }
+.btn-ico {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 22px; height: 22px; border-radius: 50%; font-size: 13px; font-weight: 400;
+  color: #fff4d6; background: linear-gradient(180deg, #a5823e, #6e4f1f); box-shadow: inset 0 1px 0 rgba(255, 240, 200, .5), 0 1px 1px rgba(60, 40, 10, .4);
+}
+body:not(.battle-page) .change-btn:hover:not(:disabled), body:not(.battle-page) a.army-btn:hover {
+  color: #000; border-color: var(--gold); transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 #fff, 0 3px 6px rgba(60, 40, 10, .35);
+}
+body:not(.battle-page) .change-btn:active, body:not(.battle-page) a.army-btn:active { transform: none; box-shadow: inset 0 1px 3px rgba(60, 40, 10, .35); }
+body:not(.battle-page) a.army-btn { text-decoration: none; }
 
 /* ---------------------------------------------------------------- Guilds */
 .badge { display: inline-block; min-width: 18px; padding: 0 6px; border-radius: 9px; background: #b0412e; color: #fff; font-size: 12px; line-height: 18px; text-align: center; margin-left: 6px; }

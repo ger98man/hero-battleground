@@ -3,6 +3,13 @@
 Everything that changes in the game is recorded here. Newest entries first.
 The 🧪 mark means an update is being prepared and isn't out yet.
 
+## 0.14.6 — Tidier hero page buttons (2026-12-04) ✅
+
+- **"Change faction or hero" now appears only once**, as the button under your hero's name.
+  The extra link under the army and the copy in the Services menu are gone.
+- **"Recruit army"** under your army slots is now a proper button instead of an underlined link.
+- Both buttons got a cleaner parchment look with a round icon badge and a light lift on hover.
+
 ## 0.14.5 — A real battlefield (2026-12-04) ✅
 
 - Battles are now fought on a **painted grass field** instead of plain brown tiles. The grid is drawn
