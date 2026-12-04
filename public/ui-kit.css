@@ -1,0 +1,191 @@
+/* =====================================================================
+   UI kit: the one shared set of controls for every page.
+   - Tokens (CSS variables) first; components only read tokens.
+   - Light parchment tokens are the default; body.battle-page swaps in the dark set.
+   - Every page loads this file right after style.css, so page CSS can still tune sizes.
+   - Review every component and state on /ui-kit.
+   Button markup: class="btn btn-primary|btn-secondary|btn-danger|btn-ghost [btn-sm|btn-lg|btn-block|btn-icon]".
+   A plain <button> without classes looks like btn-secondary.
+   ===================================================================== */
+:root {
+  /* spacing and shape */
+  --ui-space-1: 4px; --ui-space-2: 8px; --ui-space-3: 12px; --ui-space-4: 16px; --ui-space-5: 24px;
+  --ui-radius-sm: 4px; --ui-radius: 6px; --ui-radius-pill: 999px;
+  --ui-font-sm: 13px; --ui-font: 15px; --ui-font-lg: 18px;
+  --ui-focus: 0 0 0 3px rgba(217, 162, 26, .5);
+  --ui-ease: .12s ease;
+
+  /* accents */
+  --ui-crimson: linear-gradient(180deg, #d24a3c, #a52a1e 52%, #6e1810);
+  --ui-crimson-hover: linear-gradient(180deg, #e05a4a, #b8352a 52%, #7c1c13);
+  --ui-crimson-edge: #5a1e0c;
+  --ui-gold-ring: #e0c27a;
+  --ui-success: #2f7d3e;
+  --ui-warning: #b07a12;
+  --ui-danger: #b3261e;
+
+  /* buttons: secondary is the base, variants only reassign these */
+  --btn-fg: #4a2f0e;
+  --btn-bg: linear-gradient(180deg, #fffaf0, #f3e6c4 55%, #e4cf9c);
+  --btn-bd: #a9864a;
+  --btn-shadow: inset 0 1px 0 #fff, 0 1px 0 rgba(255, 250, 240, .8), 0 2px 3px rgba(60, 40, 10, .28);
+  --btn-hover-fg: #241604;
+  --btn-hover-bg: linear-gradient(180deg, #fffdf6, #f7ecd0 55%, #ead7a8);
+  --btn-hover-bd: #7a5c2e;
+  --btn-text-shadow: 0 1px 0 rgba(255, 255, 255, .6);
+  --btn-disabled-fg: #a8987a;
+  --btn-disabled-bg: #ece2ca;
+  --btn-disabled-bd: #d3c4a0;
+
+  /* tooltips */
+  --tip-bg: #fffaf0; --tip-fg: #2c2216; --tip-bd: #b89a5e;
+}
+body.battle-page {
+  --btn-fg: #f0d595;
+  --btn-bg: linear-gradient(180deg, #2f251a, #17120d);
+  --btn-bd: #7a5c2e;
+  --btn-shadow: inset 0 1px 0 rgba(255, 220, 150, .12), 0 2px 4px rgba(0, 0, 0, .5);
+  --btn-hover-fg: #fff3cf;
+  --btn-hover-bg: linear-gradient(180deg, #3a2e20, #1d1610);
+  --btn-hover-bd: #c9a45c;
+  --btn-text-shadow: 0 1px 1px #000;
+  --btn-disabled-fg: #6f644f;
+  --btn-disabled-bg: #1a1612;
+  --btn-disabled-bd: #3a2d1b;
+  --tip-bg: #1d1711; --tip-fg: #ece1c8; --tip-bd: #7a5c2e;
+}
+
+/* ---------- Buttons ---------- */
+/* Base look for every button (zero specificity, so component rules like .kind-tab win). */
+:where(button, .btn, .btn-primary, .btn-secondary, .btn-danger, .btn-ghost, .button-link, .small-btn, .btn-fight, .icon-btn) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 8px 16px; font-family: var(--font-head); font-weight: 700; font-size: 16px; line-height: 1.15; letter-spacing: .03em;
+  color: var(--btn-fg); background: var(--btn-bg); border: 1px solid var(--btn-bd); border-radius: var(--ui-radius-sm);
+  box-shadow: var(--btn-shadow); text-shadow: var(--btn-text-shadow); text-decoration: none; text-align: center; cursor: pointer;
+  white-space: nowrap;
+  transition: transform var(--ui-ease), box-shadow var(--ui-ease), border-color var(--ui-ease), color var(--ui-ease), filter var(--ui-ease);
+}
+:where(button, .btn, .btn-primary, .btn-secondary, .btn-danger, .btn-ghost, .button-link, .small-btn, .btn-fight, .icon-btn):where(:hover:not(:disabled, .is-disabled)) {
+  color: var(--btn-hover-fg); background: var(--btn-hover-bg); border-color: var(--btn-hover-bd);
+}
+/* Only real kit buttons lift on hover; tiles and tabs that are buttons stay put. */
+:where(.btn, .btn-primary, .btn-secondary, .btn-danger, .button-link, .btn-fight):where(:hover:not(:disabled, .is-disabled)) {
+  transform: translateY(-1px); box-shadow: var(--btn-shadow), 0 4px 8px rgba(60, 40, 10, .22);
+}
+:where(.btn, .btn-primary, .btn-secondary, .btn-danger, .btn-ghost, .button-link, .small-btn, .btn-fight, .icon-btn):where(:active:not(:disabled, .is-disabled)) {
+  transform: translateY(0); box-shadow: inset 0 2px 4px rgba(40, 25, 5, .35);
+}
+:where(button, .btn, .button-link, .small-btn, .icon-btn):where(:focus-visible) { outline: none; box-shadow: var(--btn-shadow), var(--ui-focus); }
+:where(button, .btn, .button-link, .small-btn):where(:disabled, .is-disabled) {
+  color: var(--btn-disabled-fg); background: var(--btn-disabled-bg); border-color: var(--btn-disabled-bd);
+  box-shadow: none; text-shadow: none; cursor: not-allowed; transform: none; opacity: 1;
+}
+
+/* Variants */
+.btn-secondary { /* the base look; kept as an explicit name */ }
+.btn-primary, .btn-fight, form button[type=submit] {
+  --btn-fg: #fff4d6; --btn-bg: var(--ui-crimson); --btn-bd: var(--ui-crimson-edge);
+  --btn-hover-fg: #fff; --btn-hover-bg: var(--ui-crimson-hover); --btn-hover-bd: #3a1206;
+  --btn-shadow: inset 0 1px 0 rgba(255, 210, 180, .45), inset 0 0 0 1px rgba(224, 194, 122, .35), 0 2px 4px rgba(60, 20, 5, .4);
+  --btn-text-shadow: 0 1px 1px rgba(0, 0, 0, .7);
+}
+.btn-danger {
+  --btn-fg: #9a2418; --btn-bd: #c0705f;
+  --btn-hover-fg: #fff4d6; --btn-hover-bg: linear-gradient(180deg, #c74436, #8e2219); --btn-hover-bd: #6e1810;
+}
+body.battle-page .btn-danger { --btn-fg: #ff8b7a; --btn-bd: #8e2219; }
+.btn-ghost {
+  --btn-fg: var(--muted); --btn-bg: transparent; --btn-bd: transparent; --btn-shadow: none; --btn-text-shadow: none;
+  --btn-hover-fg: var(--gold-hi); --btn-hover-bg: rgba(169, 134, 74, .14); --btn-hover-bd: var(--line);
+}
+.btn-ghost:is(:disabled, .is-disabled) { background: transparent; border-color: transparent; }
+/* text link that behaves like a button: no frame at all */
+:where(button.link, .link) {
+  display: inline; padding: 2px 0; background: none; border: 0; box-shadow: none; text-shadow: none;
+  font-family: var(--font-body); font-weight: 400; font-size: 14px; letter-spacing: 0; color: #7a2a14; text-decoration: underline;
+}
+body.battle-page :where(button.link, .link) { color: var(--gold); }
+:where(button.link, .link):where(:hover:not(:disabled)) { color: var(--gold-hi); background: none; border: 0; }
+:where(button.link):where(:disabled) { color: var(--btn-disabled-fg); background: none; cursor: not-allowed; }
+
+/* Sizes and shapes */
+.btn-sm, .small-btn { padding: 4px 10px; font-size: 13px; gap: 6px; }
+.btn-lg, .btn-fight { padding: 12px 20px; font-size: 20px; }
+.btn-block, .btn-fight, form button[type=submit] { display: flex; width: 100%; }
+form button[type=submit] { margin-top: 18px; font-size: 19px; }
+.btn-icon, .icon-btn { width: 36px; height: 36px; padding: 0; font-size: 17px; line-height: 1; }
+.btn-icon.btn-sm { width: 28px; height: 28px; font-size: 14px; }
+.full { width: 100%; }
+a.button-link.full, .btn-secondary.full { display: flex; margin-top: 10px; }
+/* toggle state (filters, Auto battle) */
+.btn.on, .small-btn.on, .btn[aria-pressed="true"] {
+  --btn-fg: #fff4d6; --btn-bg: linear-gradient(180deg, #8a6524, #5e4318); --btn-bd: #4a2f0e; --btn-text-shadow: 0 1px 1px #000;
+  --btn-hover-fg: #fff; --btn-hover-bg: linear-gradient(180deg, #9a7530, #6e4f1f); --btn-hover-bd: #4a2f0e;
+}
+/* round icon inside a button */
+.btn-ico {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 22px; height: 22px; border-radius: 50%; font-size: 13px; font-weight: 400; text-shadow: none;
+  color: #fff4d6; background: linear-gradient(180deg, #a5823e, #6e4f1f); box-shadow: inset 0 1px 0 rgba(255, 240, 200, .5), 0 1px 1px rgba(60, 40, 10, .4);
+}
+button[data-tip] { cursor: pointer; }
+button[data-tip]:disabled { cursor: not-allowed; }
+.btn-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn-group .spacer { flex: 1; }
+
+/* ---------- Tabs ---------- */
+.tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+.tabs button, .tabs a.tab {
+  flex: 1; min-width: 90px; padding: 8px 12px; font-size: 17px; color: var(--muted);
+  background: linear-gradient(180deg, #fbf3dc, #e7d6ae); border-color: var(--line); box-shadow: inset 0 1px 0 #fff; text-shadow: none;
+}
+.tabs button.active, .tabs a.tab.active, .tabs button.active:hover {
+  color: #fff4d6; background: var(--ui-crimson); border-color: var(--ui-crimson-edge); text-shadow: 0 1px 1px #000;
+  box-shadow: inset 0 0 0 1px rgba(224, 194, 122, .35);
+}
+body.battle-page .tabs button, body.battle-page .tabs a.tab { background: linear-gradient(180deg, #221b13, #120e0a); }
+
+/* ---------- Form controls ---------- */
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label, .field-label { margin: 0; font-size: 13px; color: var(--muted); }
+.field-hint { font-size: 12px; color: var(--muted); }
+.field.invalid input, input.invalid { border-color: var(--ui-danger); box-shadow: 0 0 0 2px rgba(179, 38, 30, .2); }
+.field.invalid .field-hint { color: var(--ui-danger); }
+input:disabled, select:disabled { opacity: .6; cursor: not-allowed; }
+input:focus-visible, select:focus-visible { box-shadow: var(--ui-focus); }
+input[type=range] { padding: 0; border: 0; box-shadow: none; background: none; accent-color: var(--gold); }
+input[type=range]:focus-visible { box-shadow: none; outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* ---------- Badges, pills ---------- */
+.badge { display: inline-block; min-width: 18px; padding: 0 6px; border-radius: var(--ui-radius-pill); background: #b0412e; color: #fff;
+  font-size: 12px; font-weight: 700; line-height: 18px; text-align: center; }
+.badge.badge-gold { background: linear-gradient(180deg, #ffe08a, #e5b440); color: #4a2f0e; border: 1px solid #a9864a; line-height: 16px; }
+.badge.badge-green { background: var(--ui-success); }
+.badge.badge-muted { background: #8a7a5a; }
+.status-mark { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; font-size: 12px; font-weight: 700; border-radius: var(--ui-radius-pill);
+  border: 1px solid var(--line); background: var(--inset); }
+
+/* ---------- Tooltip (static one for markup; [data-tip] uses the floating .float-tip) ---------- */
+.float-tip, .tooltip { background: var(--tip-bg); color: var(--tip-fg); border-color: var(--tip-bd); }
+.tooltip { position: relative; display: inline-block; max-width: 300px; padding: 8px 11px; border: 1px solid var(--tip-bd); border-radius: var(--ui-radius);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .25); font-size: 13px; line-height: 1.4; }
+
+/* ---------- Status texts ---------- */
+.save-state { font-size: 13px; color: var(--muted); font-style: italic; }
+.save-state.dirty { color: var(--ui-warning); font-style: normal; font-weight: 700; }
+
+/* ---------- UI kit review page ---------- */
+.kit-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.kit-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 8px 0 14px; }
+.kit-row.top { align-items: flex-start; }
+.kit-cell { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.kit-cell > code, .kit-label { font-size: 12px; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+.kit-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.kit-table th, .kit-table td { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.kit-table th { font-family: var(--font-head); font-size: 16px; color: var(--gold-hi); }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+.swatch { border: 1px solid var(--line); border-radius: var(--ui-radius); overflow: hidden; font-size: 12px; background: var(--inset); }
+.swatch i { display: block; height: 44px; border-bottom: 1px solid var(--line); }
+.swatch span { display: block; padding: 4px 6px; font-family: ui-monospace, Menlo, monospace; word-break: break-all; }
+.kit-demo-slot { width: 72px; height: 72px; }
+body.battle-page.kit-page { min-height: 100vh; }

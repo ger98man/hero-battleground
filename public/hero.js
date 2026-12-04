@@ -389,7 +389,7 @@ function renderFactionModal() {
         <div class="muted">${esc(h.relic.description)}</div>
         <div class="bonus-line">★ ${esc(h.armyBonus)}</div>
         <div class="muted bonus-units">${esc(bonusUnits(h, f))}</div>
-        <button type="button" class="btn-primary" data-hero="${h.id}" ${h.id === hero.factionHero ? "disabled" : ""}>
+        <button type="button" class="btn btn-primary" data-hero="${h.id}" ${h.id === hero.factionHero ? "disabled" : ""}>
           ${h.id === hero.factionHero ? "Your hero" : f.id === hero.faction || !hero.faction ? "Choose" : "Change faction"}</button>
       </article>`).join("")}</div>
     <h3 class="section-title">Faction troops</h3>

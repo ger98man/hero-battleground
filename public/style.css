@@ -80,38 +80,9 @@ input:focus, select:focus { outline: none; border-color: var(--gold); }
 select { width: auto; padding: 6px 8px; margin: 4px 0; font-size: 14px; }
 input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--gold); box-shadow: none; }
 
-button, .btn-secondary, a.button-link {
-  font-family: var(--font-head); font-weight: 700; font-size: 17px; letter-spacing: .02em; cursor: pointer;
-  padding: 8px 16px; border-radius: var(--radius); color: var(--gold-hi); text-decoration: none; display: inline-block; text-align: center;
-  border: 1px solid var(--gold-dark); background: linear-gradient(180deg, #2b2218, #17120d);
-  box-shadow: inset 0 1px 0 rgba(255, 220, 150, .12), 0 2px 4px rgba(0, 0, 0, .5);
-}
-button:hover:not(:disabled), .btn-secondary:hover, a.button-link:hover { border-color: var(--gold); color: #fff3cf; }
-button:disabled { opacity: .45; cursor: not-allowed; }
-.btn-primary, .btn-fight, form button[type=submit] {
-  background: linear-gradient(180deg, var(--red-hi), var(--red) 50%, var(--red-dark)); border-color: var(--gold);
-  color: #fff1d0; text-shadow: 0 1px 1px #000;
-}
-.btn-fight { width: 100%; font-size: 22px; padding: 12px 16px; }
-form button[type=submit] { width: 100%; margin-top: 18px; font-size: 19px; }
-.full { width: 100%; }
-a.button-link.full, .btn-secondary.full { display: block; margin-top: 10px; }
-button.link, .link {
-  background: none; border: 0; box-shadow: none; color: var(--muted); padding: 4px 0; font-family: var(--font-body); font-weight: 400; font-size: 14px;
-}
-button.link:hover:not(:disabled) { color: var(--gold-hi); }
-.icon-btn { width: 36px; height: 36px; padding: 0; font-size: 17px; line-height: 1; }
+/* Buttons live in ui-kit.css. */
 
-/* ---------- Tabs (red active, gold frame) ---------- */
-.tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
-.tabs button, .tabs a.tab {
-  flex: 1; min-width: 90px; padding: 8px 12px; text-align: center; text-decoration: none; font-size: 17px;
-  color: var(--muted); background: linear-gradient(180deg, #221b13, #120e0a); border: 1px solid var(--line); border-radius: var(--radius);
-}
-.tabs button.active, .tabs a.tab.active {
-  color: #fff1d0; border-color: var(--gold); background: linear-gradient(180deg, var(--red-hi), var(--red) 55%, var(--red-dark));
-  text-shadow: 0 1px 1px #000;
-}
+/* Tabs live in ui-kit.css. */
 
 /* ---------- Top bar ---------- */
 .topbar {
@@ -318,7 +289,6 @@ label.check input { width: 16px; }
 .challenge .who a { color: var(--gold-hi); font-family: var(--font-head); font-weight: 700; font-size: 18px; text-decoration: none; }
 .challenge .timer { font-variant-numeric: tabular-nums; }
 .challenge button { padding: 6px 14px; font-size: 16px; }
-.challenge button:not(.link) { background: linear-gradient(180deg, var(--red-hi), var(--red) 50%, var(--red-dark)); border-color: var(--gold); color: #fff1d0; }
 .challenge.other-level { opacity: .6; }
 .challenge .icon { width: 38px; height: 38px; font-size: 18px; }
 
@@ -626,19 +596,6 @@ body:not(.battle-page) .panel-title {
 }
 body:not(.battle-page) .panel-title::before, body:not(.battle-page) .panel-title::after { content: " ❦ "; color: var(--gold); font-size: 16px; }
 
-/* buttons on parchment */
-body:not(.battle-page) button, body:not(.battle-page) .btn-secondary, body:not(.battle-page) a.button-link {
-  color: var(--gold-hi); background: linear-gradient(180deg, #fff8e6, #e6d3a6); border-color: var(--gold-dark);
-  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(60, 40, 10, .35);
-}
-body:not(.battle-page) button:hover:not(:disabled) { border-color: var(--gold); color: #000; }
-body:not(.battle-page) .btn-primary, body:not(.battle-page) .btn-fight, body:not(.battle-page) form button[type=submit],
-body:not(.battle-page) .challenge button:not(.link) {
-  color: #fff4d6; background: linear-gradient(180deg, #c0392b, #8e2219 55%, #5c140e); border-color: #5a3c12; text-shadow: 0 1px 1px #000;
-}
-body:not(.battle-page) button.link, body:not(.battle-page) .link { background: none; box-shadow: none; color: var(--gold); text-decoration: underline; }
-body:not(.battle-page) .tabs button, body:not(.battle-page) .tabs a.tab { color: var(--muted); background: linear-gradient(180deg, #fbf3dc, #e7d6ae); border-color: var(--line); }
-body:not(.battle-page) .tabs button.active, body:not(.battle-page) .tabs a.tab.active { color: #fff4d6; background: linear-gradient(180deg, #c0392b, #8e2219 55%, #5c140e); border-color: #5a3c12; }
 body:not(.battle-page) input, body:not(.battle-page) select { background: #fffdf5; border-color: var(--line); box-shadow: inset 0 1px 2px rgba(60, 40, 10, .2); }
 body:not(.battle-page) a { color: #7a2a14; }
 body:not(.battle-page) .bar, body:not(.battle-page) .xp { background: #3a2c1c; }
@@ -770,26 +727,11 @@ body .brand { text-decoration: none; }
 .wiki .overview .faction-banner { font-size: 17px; }
 .wiki .overview .hero-row b { font-size: 17px; }
 /* compact parchment action buttons on the hero page */
-.change-btn, a.button-link.army-btn {
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 6px 10px; font-size: 15px; line-height: 1.2; letter-spacing: .03em; white-space: nowrap;
-  transition: transform .08s ease, box-shadow .12s ease, border-color .12s ease;
-}
+.change-btn, a.button-link.army-btn { display: flex; padding: 6px 10px; font-size: 15px; white-space: nowrap; }
 .change-btn { width: 100%; margin: 8px 0 6px; }
-.btn-ico {
-  display: inline-flex; align-items: center; justify-content: center; flex: none;
-  width: 22px; height: 22px; border-radius: 50%; font-size: 13px; font-weight: 400;
-  color: #fff4d6; background: linear-gradient(180deg, #a5823e, #6e4f1f); box-shadow: inset 0 1px 0 rgba(255, 240, 200, .5), 0 1px 1px rgba(60, 40, 10, .4);
-}
-body:not(.battle-page) .change-btn:hover:not(:disabled), body:not(.battle-page) a.army-btn:hover {
-  color: #000; border-color: var(--gold); transform: translateY(-1px);
-  box-shadow: inset 0 1px 0 #fff, 0 3px 6px rgba(60, 40, 10, .35);
-}
-body:not(.battle-page) .change-btn:active, body:not(.battle-page) a.army-btn:active { transform: none; box-shadow: inset 0 1px 3px rgba(60, 40, 10, .35); }
-body:not(.battle-page) a.army-btn { text-decoration: none; }
 
 /* ---------------------------------------------------------------- Guilds */
-.badge { display: inline-block; min-width: 18px; padding: 0 6px; border-radius: 9px; background: #b0412e; color: #fff; font-size: 12px; line-height: 18px; text-align: center; margin-left: 6px; }
+.services .badge { margin-left: 6px; }
 .guild-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
 .guild-card { background: var(--inset); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
 .guild-card h3 { margin: 0; display: flex; align-items: center; gap: 8px; }
@@ -935,8 +877,6 @@ body:not(.battle-page) .col-portrait { background: radial-gradient(circle at 50%
 .col-cost { font-size: 11px; text-align: center; color: var(--muted); }
 .col-locked { font-size: 11px; text-align: center; color: var(--muted); font-style: italic; padding-top: 8px; }
 .recruit-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; align-items: center; margin-top: 12px; }
-.recruit-actions .btn-secondary:first-child { margin-right: auto; }
-.army-order { margin-top: 6px; display: flex; flex-direction: column; gap: 4px; }
 .slot.selected { box-shadow: 0 0 0 2px var(--gold); }
 
 .unit-view { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--gold-dark); border-radius: 6px;
@@ -963,11 +903,9 @@ body:not(.battle-page) .col-portrait { background: radial-gradient(circle at 50%
 .uv-about .unit-attr { font-style: normal; }
 .uv-army { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 14px; }
 .uv-buttons { margin-left: auto; display: flex; gap: 8px; align-items: center; }
-.small-btn { padding: 4px 10px; font-size: 13px; }
 
 /* ---------- battle history (history.html) ---------- */
 .history-filters { gap: 6px; margin-bottom: 10px; justify-content: flex-start; }
-.history-filters .small-btn.on { background: var(--gold); color: #1d150c; }
 .history-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .history-item {
   display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 10px; align-items: center;

@@ -24,7 +24,7 @@
       .join("")}</nav>
     <div class="topbar-right">
       <span id="topbar-online"></span>
-      ${isPublic ? "" : '<button type="button" class="icon-btn" id="logout" title="Log out">⏻</button>'}
+      ${isPublic ? "" : '<button type="button" class="btn-icon icon-btn" id="logout" title="Log out">⏻</button>'}
     </div>`;
   const logout = document.getElementById("logout");
   if (logout) {

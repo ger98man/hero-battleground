@@ -23,7 +23,7 @@
       : "";
     const pick = p.pendingPicks
       ? `<div><b>Pick a stat for each level (${p.pendingPicks}):</b></div><div class="guild-picks">${def.statChoice
-          .map((k) => `<button type="button" class="btn-secondary" data-guild="${def.id}" data-stat="${k}">${esc(data.statNames[k])} +${data.rules.statPerLevel}</button>`).join("")}</div>`
+          .map((k) => `<button type="button" class="btn btn-secondary btn-sm" data-guild="${def.id}" data-stat="${k}">${esc(data.statNames[k])} +${data.rules.statPerLevel}</button>`).join("")}</div>`
       : "";
     return `<div class="guild-card ${live ? "" : "planned"}">
       <h3><span class="guild-icon">${def.icon}</span>${esc(def.name)}</h3>

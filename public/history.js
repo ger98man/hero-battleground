@@ -29,9 +29,9 @@
   function item(b) {
     const result = b.status === "won" ? ["win", "Victory"] : b.status === "lost" ? ["loss", "Defeat"] : ["live", "In progress"];
     const action = b.status === "active"
-      ? `<a class="small-btn" href="/battle">To the battle</a>`
+      ? `<a class="btn btn-sm" href="/battle">To the battle</a>`
       : b.replay
-        ? `<a class="btn-primary small-btn" href="/replay?id=${b.id}">▶ Watch</a>`
+        ? `<a class="btn btn-primary btn-sm" href="/replay?id=${b.id}">▶ Watch</a>`
         : `<span class="muted" title="This battle was played before replays were added">No replay</span>`;
     const rewards = [
       b.experience != null ? `+${b.experience} XP` : "",

@@ -92,6 +92,8 @@ export function createApp() {
   });
   // Game docs and changelog, open to everyone (no login needed).
   app.get(["/wiki", "/wiki/:slug"], (_req, res) => res.sendFile(path.join(publicDir, "wiki.html")));
+  // UI kit: every shared control in every state, for design review (no login needed).
+  app.get("/ui-kit", (_req, res) => res.sendFile(path.join(publicDir, "ui-kit.html")));
   app.use(express.static(publicDir, { index: false }));
 
   const onError: ErrorRequestHandler = (err, _req, res, _next) => {

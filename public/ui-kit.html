@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hero Battleground — UI kit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/ui-kit.css">
+</head>
+<body class="kit-page">
+<header class="topbar" id="topbar" data-page="ui-kit" data-public></header>
+<main class="page">
+  <section class="panel">
+    <h2 class="panel-title">UI kit</h2>
+    <p>Every shared control of the game on one page, in every state. Pages use only these pieces, so a change here changes the whole game.
+      Styles: <code>public/ui-kit.css</code> (tokens first, then components). Names and art are placeholders.</p>
+    <div class="btn-group">
+      <span class="muted">Theme:</span>
+      <button type="button" class="btn btn-sm on" data-theme="light">Parchment (pages)</button>
+      <button type="button" class="btn btn-sm" data-theme="dark">Dark (battle screen)</button>
+      <span class="spacer"></span>
+      <nav class="kit-nav">
+        <a href="#buttons">Buttons</a> · <a href="#tabs">Tabs</a> · <a href="#forms">Forms</a> · <a href="#badges">Badges</a> ·
+        <a href="#tips">Tooltips</a> · <a href="#bars">Bars</a> · <a href="#cards">Cards</a> · <a href="#panels">Panels</a> · <a href="#tokens">Tokens</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="panel" id="buttons">
+    <h2 class="panel-title">Buttons</h2>
+    <table class="kit-table">
+      <thead><tr><th>Variant</th><th>Normal</th><th>Small</th><th>Large</th><th>Disabled</th><th>Use for</th></tr></thead>
+      <tbody>
+        <tr><td><code>btn-primary</code></td>
+          <td><button type="button" class="btn btn-primary">✔ Save army</button></td>
+          <td><button type="button" class="btn btn-primary btn-sm">▶ Watch</button></td>
+          <td><button type="button" class="btn btn-primary btn-lg">⚔ Fight a bot</button></td>
+          <td><button type="button" class="btn btn-primary" disabled>✔ Save army</button></td>
+          <td class="muted">The main action of a screen. One per area.</td></tr>
+        <tr><td><code>btn-secondary</code></td>
+          <td><button type="button" class="btn btn-secondary">⚖ Split evenly</button></td>
+          <td><button type="button" class="btn btn-secondary btn-sm">Take max (12)</button></td>
+          <td><button type="button" class="btn btn-secondary btn-lg">Open guilds</button></td>
+          <td><button type="button" class="btn btn-secondary" disabled>⚖ Split evenly</button></td>
+          <td class="muted">Every other action. A plain &lt;button&gt; looks like this too.</td></tr>
+        <tr><td><code>btn-danger</code></td>
+          <td><button type="button" class="btn btn-danger">✕ Clear all</button></td>
+          <td><button type="button" class="btn btn-danger btn-sm">🏳 Surrender</button></td>
+          <td><button type="button" class="btn btn-danger btn-lg">Leave the battle</button></td>
+          <td><button type="button" class="btn btn-danger" disabled>✕ Clear all</button></td>
+          <td class="muted">Actions that remove or give up something. Fills red on hover.</td></tr>
+        <tr><td><code>btn-ghost</code></td>
+          <td><button type="button" class="btn btn-ghost">↺ Undo changes</button></td>
+          <td><button type="button" class="btn btn-ghost btn-sm">Close</button></td>
+          <td><button type="button" class="btn btn-ghost btn-lg">Skip</button></td>
+          <td><button type="button" class="btn btn-ghost" disabled>↺ Undo changes</button></td>
+          <td class="muted">Quiet actions next to a primary one: undo, cancel, close.</td></tr>
+        <tr><td><code>link</code></td>
+          <td><button type="button" class="link">remove</button></td>
+          <td><button type="button" class="link">To main page</button></td>
+          <td></td>
+          <td><button type="button" class="link" disabled>remove</button></td>
+          <td class="muted">An action inside a sentence.</td></tr>
+      </tbody>
+    </table>
+    <h3 class="section-title">Icon buttons, toggles, icons inside buttons</h3>
+    <div class="kit-row">
+      <div class="kit-cell"><button type="button" class="btn btn-icon" title="Log out">⏻</button><code>btn-icon</code></div>
+      <div class="kit-cell"><button type="button" class="btn btn-icon btn-sm" title="Battle log">📜</button><code>btn-icon btn-sm</code></div>
+      <div class="kit-cell"><button type="button" class="btn btn-icon btn-primary" title="Attack">⚔</button><code>btn-icon btn-primary</code></div>
+      <div class="kit-cell"><button type="button" class="btn btn-sm" id="kit-toggle" aria-pressed="false">⚙ Auto battle</button><code>.on / aria-pressed (click it)</code></div>
+      <div class="kit-cell"><button type="button" class="btn btn-secondary"><span class="btn-ico">⇄</span>Change faction or hero</button><code>btn-ico</code></div>
+      <div class="kit-cell"><a href="#buttons" class="btn btn-secondary">A link that looks like a button</a><code>&lt;a class="btn"&gt;</code></div>
+    </div>
+    <h3 class="section-title">Full width and button groups</h3>
+    <div style="max-width: 260px"><button type="button" class="btn btn-primary btn-lg btn-block">⚔ Fight a bot</button></div>
+    <div class="btn-group" style="margin-top: 14px">
+      <button type="button" class="btn btn-danger">✕ Clear all</button>
+      <button type="button" class="btn btn-secondary">⚖ Split evenly</button>
+      <span class="spacer"></span>
+      <span class="save-state dirty">Unsaved changes</span>
+      <button type="button" class="btn btn-ghost">↺ Undo changes</button>
+      <button type="button" class="btn btn-primary">✔ Save army</button>
+    </div>
+    <p class="muted"><code>btn-group</code> with a <code>spacer</code>: destructive and helper actions on the left, the save pair on the right.</p>
+  </section>
+
+  <section class="panel" id="tabs">
+    <h2 class="panel-title">Tabs</h2>
+    <div class="tabs" id="kit-tabs">
+      <button type="button" class="active">Paths</button>
+      <button type="button">Skills</button>
+      <button type="button">Talents</button>
+      <button type="button">Relic</button>
+    </div>
+    <p class="muted">Click a tab. The same <code>.tabs</code> works with links (<code>a.tab</code>), as on the wiki page.</p>
+  </section>
+
+  <section class="panel" id="forms">
+    <h2 class="panel-title">Form controls</h2>
+    <div class="kit-row top">
+      <div class="field" style="min-width: 220px">
+        <label for="kit-name">Hero name</label>
+        <input id="kit-name" placeholder="Placeholder text">
+        <span class="field-hint">3 to 20 letters.</span>
+      </div>
+      <div class="field invalid" style="min-width: 220px">
+        <label for="kit-bad">With an error</label>
+        <input id="kit-bad" value="x">
+        <span class="field-hint">The name is too short.</span>
+      </div>
+      <div class="field" style="min-width: 220px">
+        <label for="kit-off">Disabled</label>
+        <input id="kit-off" value="Can't change" disabled>
+      </div>
+      <div class="field">
+        <label for="kit-select">Select</label>
+        <select id="kit-select"><option>1 vs 1</option><option>2 vs 2</option><option>3 vs 3</option></select>
+      </div>
+    </div>
+    <div class="kit-row">
+      <label class="check"><input type="checkbox" checked> Checkbox (on)</label>
+      <label class="check"><input type="checkbox"> Checkbox (off)</label>
+      <label class="check"><input type="checkbox" disabled> Disabled</label>
+    </div>
+    <div class="kit-row">
+      <div class="field" style="min-width: 240px">
+        <label for="kit-range">Slider: <b id="kit-range-val">40</b></label>
+        <input type="range" id="kit-range" min="0" max="100" value="40">
+      </div>
+      <div class="kit-cell">
+        <div class="stepper" style="width: 40px">
+          <button type="button" class="step">▲</button>
+          <input type="range" class="vslider" min="0" max="10" value="4">
+          <button type="button" class="step">▼</button>
+        </div>
+        <code>stepper + vslider</code>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="badges">
+    <h2 class="panel-title">Badges, tags and marks</h2>
+    <div class="kit-row">
+      <div class="kit-cell"><span class="badge">+2</span><code>badge</code></div>
+      <div class="kit-cell"><span class="badge badge-gold">Hero bonus</span><code>badge-gold</code></div>
+      <div class="kit-cell"><span class="badge badge-green">New</span><code>badge-green</code></div>
+      <div class="kit-cell"><span class="badge badge-muted">Soon</span><code>badge-muted</code></div>
+      <div class="kit-cell"><span class="status-mark">✅ In game</span><code>status-mark</code></div>
+      <div class="kit-cell"><span class="status-mark">🧪 Coming soon</span><code>status-mark</code></div>
+    </div>
+    <div class="tags">
+      <span class="tag tag-infantry">Infantry</span><span class="tag tag-shooter">Shooter</span><span class="tag tag-caster">Caster</span>
+      <span class="tag tag-flyer">Flyer</span><span class="tag tag-rider">Rider</span><span class="tag tag-beast">Beast</span>
+      <span class="tag tag-undead">Undead</span><span class="tag tag-infantry tag-bonus">With hero bonus</span>
+    </div>
+  </section>
+
+  <section class="panel" id="tips">
+    <h2 class="panel-title">Tooltips and notes</h2>
+    <div class="kit-row top">
+      <div class="kit-cell"><button type="button" class="btn btn-secondary" data-tip="Any element with data-tip gets this floating tip: hover with a mouse, tap on a phone.">Hover me</button><code>data-tip + tooltip.js</code></div>
+      <div class="kit-cell"><div class="tooltip"><b>Static tooltip</b><br>The same look, placed in the markup.</div><code>tooltip</code></div>
+      <div class="kit-cell" style="max-width: 280px"><div class="note">A note: hints and small print in a parchment box.</div><code>note</code></div>
+    </div>
+    <div class="kit-row">
+      <span class="error" style="margin: 0">Error text: not enough leadership.</span>
+      <span class="save-state">Saved</span>
+      <span class="save-state dirty">Unsaved changes</span>
+      <span class="muted">Muted text</span>
+    </div>
+  </section>
+
+  <section class="panel" id="bars">
+    <h2 class="panel-title">Progress bars</h2>
+    <div style="max-width: 420px; display: flex; flex-direction: column; gap: 8px">
+      <div class="bar hp"><div style="width: 72%"></div><span>Health 72 / 100</span></div>
+      <div class="bar mana"><div style="width: 45%"></div><span>Mana 45 / 100</span></div>
+      <div class="bar parmor"><div style="width: 60%"></div><span>Physical armor 30</span></div>
+      <div class="bar marmor"><div style="width: 30%"></div><span>Magic armor 15</span></div>
+      <div><span class="muted">Experience (xp)</span><div class="xp"><div style="width: 38%"></div></div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="cards">
+    <h2 class="panel-title">Portraits and unit cards</h2>
+    <div class="kit-row top">
+      <div class="kit-cell"><div class="token big"><img class="figure" src="/img/figures/dawn_paladin.png" alt="Placeholder hero"></div><code>token big</code></div>
+      <div class="kit-cell"><div class="token"><img class="figure" src="/img/figures/dawn_footman.png" alt="Placeholder unit"></div><code>token</code></div>
+      <div class="kit-cell" style="width: 88px"><button type="button" class="col-portrait in-army" style="width: 100%"><img class="figure" src="/img/figures/dawn_footman.png" alt=""></button><code>col-portrait</code></div>
+      <div class="kit-cell" style="width: 88px"><button type="button" class="col-portrait boosted" style="width: 100%"><img class="figure" src="/img/figures/dawn_paladin.png" alt=""></button><code>.boosted</code></div>
+      <div class="kit-cell"><div class="army-strip" style="grid-template-columns: repeat(3, 72px)">
+        <button type="button" class="slot boosted"><img class="figure" src="/img/figures/dawn_footman.png" alt=""><span class="slot-count">45</span><span class="slot-tier">I</span><span class="slot-star">★</span><span class="slot-name">Footman</span></button>
+        <button type="button" class="slot"><img class="figure" src="/img/figures/dawn_blademaster.png" alt=""><span class="slot-count">12</span><span class="slot-tier">III</span><span class="slot-name">Blademaster</span></button>
+        <div class="slot empty"><span>empty</span></div>
+      </div><code>army slot</code></div>
+    </div>
+    <div class="kit-row top">
+      <div class="unit-view" style="width: 300px">
+        <h3 class="uv-name">Footman <small>tier I</small></h3>
+        <span class="uv-bonus">★ Hero bonus</span>
+        <div class="uv-art"><img class="figure" src="/img/figures/dawn_footman.png" alt=""></div>
+        <div class="tags"><span class="tag tag-infantry">Infantry</span></div>
+        <div class="uv-stats">
+          <div class="vstat"><span class="stat-icon">⚔</span><span class="stat-name">Attack</span><b>4 <small>+1</small></b></div>
+          <div class="vstat"><span class="stat-icon">❤</span><span class="stat-name">Health</span><b>16</b></div>
+        </div>
+        <div class="uv-army">In army: <b>45</b><span class="uv-buttons"><button type="button" class="link">remove</button><button type="button" class="btn btn-secondary btn-sm">Take max (60)</button></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panels">
+    <h2 class="panel-title">Panels</h2>
+    <p>A <code>panel</code> with a <code>panel-title</code> holds every block of a page: gold frame, corner ornaments, parchment fill.</p>
+    <div class="kit-row top">
+      <div class="stat" style="min-width: 140px"><span>Inset box</span><b>42</b></div>
+      <div class="record" style="min-width: 140px"><span>Wins</span><b>12</b><small>record</small></div>
+    </div>
+  </section>
+
+  <section class="panel" id="tokens">
+    <h2 class="panel-title">Tokens</h2>
+    <p class="muted">The colors pages use. Swap a value in <code>ui-kit.css</code> or <code>style.css</code> and every component follows.</p>
+    <div class="swatches" id="swatches"></div>
+  </section>
+</main>
+<script src="/topbar.js"></script>
+<script src="/tooltip.js"></script>
+<script src="/ui-kit.js"></script>
+</body>
+</html>

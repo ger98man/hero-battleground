@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/ui-kit.css">
   <link rel="stylesheet" href="/social.css">
   <link rel="stylesheet" href="/battle.css">
 </head>
@@ -21,11 +22,11 @@
         <div class="skillbar" id="skillbar" title="Hero skills (keys 1–9)"></div>
         <div class="round" id="round"></div>
         <div class="tools">
-          <button type="button" class="small-btn" id="end-turn" title="End turn: skip this hero's or stack's action">⌛</button>
-          <button type="button" class="small-btn" id="auto" aria-pressed="false" title="The AI moves your hero and stacks until you turn it off">⚙ Auto battle</button>
-          <button type="button" class="small-btn" id="speed" title="Battle animation speed">▶ 1×</button>
-          <button type="button" class="small-btn" id="side-toggle" title="Log and battle chat">📜</button>
-          <button type="button" class="small-btn" id="surrender" title="Surrender">🏳</button>
+          <button type="button" class="btn btn-sm" id="end-turn" title="End turn: skip this hero's or stack's action">⌛</button>
+          <button type="button" class="btn btn-sm" id="auto" aria-pressed="false" title="The AI moves your hero and stacks until you turn it off">⚙ Auto battle</button>
+          <button type="button" class="btn btn-sm" id="speed" title="Battle animation speed">▶ 1×</button>
+          <button type="button" class="btn btn-sm" id="side-toggle" title="Log and battle chat">📜</button>
+          <button type="button" class="btn btn-sm btn-danger" id="surrender" title="Surrender">🏳</button>
         </div>
       </div>
     </div>
@@ -52,7 +53,7 @@
     <h2 class="panel-title" id="result-title"></h2>
     <div id="result-body"></div>
     <div class="row gap">
-      <button type="button" id="again" class="btn-primary">Fight again</button>
+      <button type="button" id="again" class="btn btn-primary">Fight again</button>
       <button type="button" class="link" id="to-hero">To main page</button>
     </div>
   </div>

@@ -57,7 +57,7 @@
             <span class="icon">⚔️</span>
             <div class="who"><a href="/heroes/${encodeURIComponent(c.heroName)}">${esc(c.heroName)} [${c.level}]</a>
               <div class="muted">${c.className ? esc(c.className) + " · " : ""}<span class="timer" data-exp="${c.expiresAt}">${left(c.expiresAt)}</span> left</div></div>
-            <button type="button" data-join="${c.id}" ${same && !busy && !data.inBattle ? "" : "disabled"}
+            <button type="button" class="btn btn-primary btn-sm" data-join="${c.id}" ${same && !busy && !data.inBattle ? "" : "disabled"}
               title="${same ? "" : `Only for level ${c.level} heroes`}">Join</button></li>`;
         }).join("")
       : `<li class="muted">${onlyMine ? `No level ${data.myLevel} challenges. Create one and everyone will see it.` : "No challenges yet."}</li>`;

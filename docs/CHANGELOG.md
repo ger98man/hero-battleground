@@ -3,6 +3,19 @@
 Everything that changes in the game is recorded here. Newest entries first.
 The 🧪 mark means an update is being prepared and isn't out yet.
 
+## 0.16.2 — One look for every button (2026-12-04) ✅
+
+- **Army page is shorter.** The "Your army in battle order" row under the columns is gone: the tier columns
+  already show every stack, and the stack count (up to 7) is under the leadership bar.
+- **New army buttons.** "✕ Clear all" (red outline) and "⚖ Split evenly" on the left; "↺ Undo changes" and
+  "✔ Save army" on the right, with a "Saved" / "Unsaved changes" note next to them. "Save army" now looks clearly
+  inactive when there is nothing to save and turns bright red as soon as you change something.
+- **All buttons, tabs and fields in the game now share one style** (main red, regular parchment, red-outline for
+  actions that remove something, quiet text buttons), with the same hover, press and disabled looks everywhere.
+  In battle, 🏳 Surrender uses the red-outline style.
+- New **UI kit** page at [/ui-kit](/ui-kit): every button, tab, field, badge, tooltip, bar and card in every state,
+  in the parchment and the dark battle look. It is for reviewing the design; names and art are still placeholders.
+
 ## 0.16.1 — Every move saved, play from anywhere (2026-12-04) ✅
 
 - **Each turn is saved on the server as it happens.** Reload, open a new window or pick up your phone:

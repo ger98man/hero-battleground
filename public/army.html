@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/ui-kit.css">
   <link rel="stylesheet" href="/social.css">
 </head>
 <body>
@@ -20,17 +21,15 @@
     <div class="recruit" id="recruit">
       <div class="recruit-main">
         <div class="tier-cols" id="tier-cols"></div>
-        <div class="recruit-actions">
-          <button type="button" class="btn-secondary" id="army-clear" data-tip="Remove every creature from the army (not saved until you press Save).">Clear all</button>
-          <button type="button" class="btn-secondary" id="army-even" data-tip="Take one kind from every open tier and split leadership evenly between them.">Split evenly</button>
-          <button type="button" class="link" id="army-reset">Undo changes</button>
-          <button type="button" class="btn-primary" id="army-save">Save army</button>
+        <div class="recruit-actions btn-group">
+          <button type="button" class="btn btn-danger" id="army-clear" data-tip="Remove every creature from the army (not saved until you press Save).">✕ Clear all</button>
+          <button type="button" class="btn btn-secondary" id="army-even" data-tip="Take one kind from every open tier and split leadership evenly between them.">⚖ Split evenly</button>
+          <span class="spacer"></span>
+          <span class="save-state" id="army-state" aria-live="polite"></span>
+          <button type="button" class="btn btn-ghost" id="army-reset" data-tip="Go back to the army you saved last time.">↺ Undo changes</button>
+          <button type="button" class="btn btn-primary" id="army-save">✔ Save army</button>
         </div>
         <div class="error" id="army-error"></div>
-        <div class="army-order">
-          <div class="muted">Your army in battle order (up to 7 stacks):</div>
-          <div class="army-strip" id="army-slots"></div>
-        </div>
       </div>
       <aside class="unit-view" id="unit-view" aria-live="polite"></aside>
     </div>
@@ -39,6 +38,7 @@
 </main>
 <script src="/topbar.js"></script>
 <script src="/models.js"></script>
+<script src="/tooltip.js"></script>
 <script src="/army.js"></script>
 <script src="/online.js"></script>
 <script src="/chat.js"></script>

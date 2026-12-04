@@ -28,7 +28,8 @@ The portraits are mostly drawn placeholders for now, but each creature has its o
   Click any portrait to see that creature on the big card on the right: its stats (with your hero bonus),
   tags, description, leadership cost and a "Take max" button. Leadership used and free is shown above the columns.
   "Clear all" empties the army, "Split evenly" builds the starter split, "Undo changes" returns to the saved army,
-  and nothing changes until you press "Save army". Locked tiers are greyed out with the level they open at.
+  and nothing changes until you press "Save army". Next to the buttons you see "Unsaved changes" or "Saved".
+  The number of stacks (up to 7) is shown under the leadership bar. Locked tiers are greyed out with the level they open at.
 - An army has up to **7 stacks**, one stack per kind of troop. You can take several kinds from one tier.
 - How many troops you can lead depends on **leadership**: 60 + 30 per hero level
   (level 1: 90, 5: 210, 10: 360, 12: 420, 20: 660).

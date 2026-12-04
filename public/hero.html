@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/ui-kit.css">
   <link rel="stylesheet" href="/social.css">
 </head>
 <body>
@@ -25,7 +26,7 @@
             <h1 class="char-name">★ <span id="hero-name">…</span></h1>
             <div class="info-row">Faction: <span id="faction-line"></span></div>
             <div class="info-row">Hero: <b id="class-title"></b></div>
-            <button type="button" class="btn-secondary change-btn" id="change-faction"><span class="btn-ico">⇄</span>Change faction or hero</button>
+            <button type="button" class="btn btn-secondary change-btn" id="change-faction"><span class="btn-ico">⇄</span>Change faction or hero</button>
             <div class="info-row"><b id="level"></b> <span class="muted" id="xp-text"></span></div>
             <div class="xp"><div id="xp-bar" style="width:0"></div></div>
             <div class="info-row muted" id="class-line"></div>
@@ -46,7 +47,7 @@
           <div class="army-label">⚑ Army:<br><b id="army-total"></b></div>
           <div class="army-strip" id="army-strip"></div>
           <div class="army-links">
-            <a href="/army" class="button-link army-btn"><span class="btn-ico">⚑</span>Recruit army</a>
+            <a href="/army" class="btn btn-secondary button-link army-btn"><span class="btn-ico">⚑</span>Recruit army</a>
           </div>
         </div>
       </section>
@@ -67,7 +68,7 @@
     <aside class="home-side">
       <section class="panel side-panel">
         <h2 class="panel-title">Services</h2>
-        <button type="button" id="fight" class="btn-fight">⚔ Fight a bot</button>
+        <button type="button" id="fight" class="btn btn-primary btn-lg btn-block btn-fight">⚔ Fight a bot</button>
         <div class="error" id="fight-error"></div>
         <nav class="services">
           <a href="/pvp"><span>⚔</span>Arena (PvP)</a>

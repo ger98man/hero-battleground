@@ -187,17 +187,8 @@
       <div class="uv-about"><b>About</b><p>${esc(u.description)}</p>
         ${attr ? `<p class="unit-attr" tabindex="0" data-tip="The stack's damage grows by 1% for each point of this hero stat above 10.">Damage scales with the hero's ${attr.icon} ${attr.name}.</p>` : ""}</div>
       <div class="uv-army">${open
-        ? `In army: <b>${n}</b>${n ? ` (${n * u.cost} 👑)` : ""} <span class="uv-buttons">${n ? `<button type="button" class="link" data-set="${u.id}" data-value="0">remove</button>` : ""}<button type="button" class="btn-secondary small-btn" data-max="${u.id}" ${maxFor(u.id) === n ? "disabled" : ""}>Take max (${maxFor(u.id)})</button></span>`
+        ? `In army: <b>${n}</b>${n ? ` (${n * u.cost} 👑)` : ""} <span class="uv-buttons">${n ? `<button type="button" class="link" data-set="${u.id}" data-value="0">remove</button>` : ""}<button type="button" class="btn btn-secondary btn-sm" data-max="${u.id}" ${maxFor(u.id) === n ? "disabled" : ""}>Take max (${maxFor(u.id)})</button></span>`
         : `🔒 Unlocks at hero level ${t.unlockLevel}`}</div>`;
-  }
-
-  function slotsStrip() {
-    const slots = Array.from({ length: rules.MAX_ARMY_STACKS }, (_, i) => draft[i]);
-    return slots.map((s) => {
-      if (!s) return `<div class="slot empty"><span>empty</span></div>`;
-      const u = unitOf(s.unitId);
-      return `<button type="button" class="slot ${boosted(u) ? "boosted" : ""} ${u.id === selected ? "selected" : ""}" data-pick="${u.id}" title="${esc(u.name)}">${hbFigure(u, faction)}<span class="slot-count">${s.count}</span><span class="slot-tier">${ROMAN[u.tier]}</span>${boosted(u) ? `<span class="slot-star" title="Hero bonus">★</span>` : ""}<span class="slot-name">${esc(u.name)}</span></button>`;
-    }).join("");
   }
 
   function render() {
@@ -211,10 +202,13 @@
       <div class="leadership" id="leadership">${leadershipBox()}</div>`;
     $("tier-cols").innerHTML = faction.tiers.map(tierColumn).join("");
     $("unit-view").innerHTML = unitView();
-    $("army-slots").innerHTML = slotsStrip();
     $("army-save").disabled = busy || over || !isDirty();
     $("army-reset").disabled = busy || !isDirty();
     $("army-clear").disabled = busy || draft.length === 0;
+    const state = $("army-state");
+    state.textContent = over ? "Over the leadership limit" : isDirty() ? "Unsaved changes" : "Saved";
+    state.classList.toggle("dirty", isDirty());
+    $("army-save").title = over ? "Remove some creatures first: the army costs more leadership than you have." : isDirty() ? "" : "Nothing to save: the army is the same as the saved one.";
   }
 
   /** While a slider is dragged only the numbers change; the whole screen is redrawn when it is released. */
@@ -239,7 +233,7 @@
     if (d.max) setCount(d.max, maxFor(d.max));
     if (d.set) setCount(d.set, Number(d.value));
   };
-  for (const id of ["army-summary", "tier-cols", "unit-view", "army-slots"]) $(id).addEventListener("click", onClick);
+  for (const id of ["army-summary", "tier-cols", "unit-view"]) $(id).addEventListener("click", onClick);
   $("tier-cols").addEventListener("input", (e) => {
     const id = e.target.dataset.slide;
     if (id && !liveCount(id, e.target.value)) {
@@ -273,26 +267,6 @@
       render();
     }
   };
-  // One floating tooltip for every [data-tip] element: hover with a mouse, tap (focus) on a phone.
-  const tip = document.createElement("div");
-  tip.className = "float-tip";
-  tip.hidden = true;
-  document.body.append(tip);
-  function showTip(el) {
-    tip.textContent = el.dataset.tip;
-    tip.hidden = false;
-    const r = el.getBoundingClientRect();
-    const w = tip.offsetWidth, h = tip.offsetHeight;
-    const left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
-    const top = r.bottom + 8 + h > innerHeight ? r.top - h - 8 : r.bottom + 8;
-    tip.style.left = `${left + scrollX}px`;
-    tip.style.top = `${top + scrollY}px`;
-  }
-  const tipTarget = (e) => e.target.closest?.("[data-tip]");
-  document.addEventListener("mouseover", (e) => { const el = tipTarget(e); if (el?.dataset.tip) showTip(el); });
-  document.addEventListener("mouseout", (e) => { if (tipTarget(e)) tip.hidden = true; });
-  document.addEventListener("focusin", (e) => { const el = tipTarget(e); if (el?.dataset.tip) showTip(el); });
-  document.addEventListener("focusout", () => { tip.hidden = true; });
   window.addEventListener("beforeunload", (e) => { if (hero && isDirty()) e.preventDefault(); });
 
   (async () => {
