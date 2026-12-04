@@ -217,11 +217,12 @@ const ARMY_OBSTACLES: Cell[] = [
 ];
 /** Heroes take a 2 × 2 square of cells. */
 export const HERO_SIZE = 2;
-/** Objects for 1-cell obstacles; the spring is the 2 × 2 one. */
-const SMALL_FEATURES = ["rocks_tall", "rocks_wide", "log", "fence", "well"];
-export const BIG_FEATURE = "spring";
-/** Chance that an obstacle bar becomes a 2 × 2 spring (it grows one row towards the field edge). */
-export const SPRING_CHANCE = 1 / 3;
+/** Objects for 1-cell obstacles. */
+const SMALL_FEATURES = ["rocks_tall", "rocks_wide", "log", "fence"];
+/** Objects that cover a 2 × 2 square: the magic spring and the well. */
+export const BIG_FEATURES = ["spring", "well"];
+/** Chance that an obstacle bar becomes one 2 × 2 object (it grows one row towards the field edge). */
+export const BIG_CHANCE = 1 / 2;
 /** Stack damage to heroes is scaled down so a hero is not one-shot by a full army. */
 export const STACK_VS_HERO = 0.35;
 /** Rows for stacks next to the hero, strongest first in the middle. */
@@ -251,15 +252,15 @@ export interface Fighter {
 
 /**
  * Objects on the obstacle bars: each bar (two cells side by side, mirror-symmetric) gets two small objects,
- * or becomes one 2 × 2 spring that also takes the row towards the nearer field edge.
+ * or becomes one 2 × 2 spring or well that also takes the row towards the nearer field edge.
  */
 function makeFeatures(bars: Cell[], height: number, rng: Rng): Feature[] {
   const features: Feature[] = [];
   for (let i = 0; i < bars.length; i += 2) {
     const [x, y] = bars[i];
-    if (rng() < SPRING_CHANCE) {
+    if (rng() < BIG_CHANCE) {
       const top = y < height / 2 ? y - 1 : y;
-      features.push({ kind: BIG_FEATURE, x, y: top, w: 2, h: 2 });
+      features.push({ kind: BIG_FEATURES[Math.floor(rng() * BIG_FEATURES.length)], x, y: top, w: 2, h: 2 });
       continue;
     }
     for (const [cx, cy] of [bars[i], bars[i + 1]]) {

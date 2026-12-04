@@ -25,14 +25,16 @@
     (no obstacles, creatures or field edge in the way).
   - Reach and sight count from the hero's **nearest** cell: a skill with range 1 hits anything touching the square.
   - Enemies hit the hero from **any cell touching its square**; any of its 4 cells can be clicked as a target.
-  - Battles that were already running keep their 1-cell heroes until they end.
+  - Battles that were already running keep their 1-cell heroes until they end: finish or surrender such a
+    battle to get the big heroes in the next one.
 - There are obstacles on the field. You can't walk through one.
 - ✅ The battle is fought on a painted grass field. Each obstacle is drawn as a rock pile, a fallen log,
-  a wooden fence or a well; every battle picks its own, and all of them work the same way
+  a wooden fence, a well or a magic spring; every battle picks its own, and all of them work the same way
   (they block movement and sight, like the rocks below).
-- ✅ Sometimes (about one obstacle bar in three) a bar becomes a **magic spring** that covers a **2 × 2** square:
-  it takes the bar's two cells plus the two cells next to them towards the field edge. That battle has a little
-  more cover. The spring is still mirror-symmetric, so neither side gets an advantage.
+- ✅ The **well** and the **magic spring** are big: each covers a **2 × 2** square. About every second obstacle bar
+  becomes one of them: it takes the bar's two cells plus the two cells next to them towards the field edge, so that
+  battle has a little more cover. They are still mirror-symmetric, so neither side gets an advantage.
+  Rock piles, logs and fences stay one cell each.
 - ✅ The rocks are placed **mirror-symmetrically**, so both sides get the same cover and lines of fire.
 - Distance is counted in cells; **a diagonal = 1 cell**.
 

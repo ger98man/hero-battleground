@@ -3,6 +3,13 @@
 Everything that changes in the game is recorded here. Newest entries first.
 The 🧪 mark means an update is being prepared and isn't out yet.
 
+## 0.15.2 — The well is big too (2026-12-04) ✅
+
+- The **well** now covers a **2 × 2** square, like the magic spring.
+- Big objects show up more often: about every second obstacle bar becomes a well or a spring (was one in three).
+- Still a one-cell hero in battle? That battle started before 0.15.1; finish or surrender it, and the next
+  battle has the big heroes.
+
 ## 0.15.1 — Big heroes (2026-12-04) ✅
 
 - **Heroes now cover a 2 × 2 square** on the battlefield and are drawn twice as big. Your army starts one column
