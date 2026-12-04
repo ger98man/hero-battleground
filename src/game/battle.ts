@@ -54,8 +54,11 @@ export interface Unit {
   parry: number;
   /** Mastery: lowers the enemy's parry and dodge chance. Missing in battles saved before 0.10. */
   mastery?: number;
+  /** Top-left cell of the hero; the hero covers `size` × `size` cells from there. */
   x: number;
   y: number;
+  /** Side of the hero's square in cells: 2 in new battles, missing (= 1) in battles saved before 0.15. */
+  size?: number;
   movesLeft: number;
   actionUsed: boolean;
   bonusUsed: boolean;
@@ -105,6 +108,15 @@ export interface Stack {
   retaliated: boolean;
 }
 
+/** A painted object on the field: `kind` names its picture, it covers `w` × `h` cells from (x, y). */
+export interface Feature {
+  kind: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
 export type BattleStatus = "active" | "won" | "lost";
 /** "bot": the "bot" side is played by the AI. "pvp": both sides are players, "player" is the challenge creator. */
 export type BattleMode = "bot" | "pvp";
@@ -116,6 +128,8 @@ export interface BattleState {
   width: number;
   height: number;
   obstacles: Cell[];
+  /** What stands on the obstacle cells (drawn by the client); missing in battles saved before 0.15. */
+  features?: Feature[];
   units: Record<Side, Unit>;
   /** Army stacks of both sides (missing in battles created before armies). Dead stacks stay with count 0. */
   stacks?: Stack[];
@@ -201,6 +215,13 @@ const ARMY_OBSTACLES: Cell[] = [
   [5, 5],
   [6, 5],
 ];
+/** Heroes take a 2 × 2 square of cells. */
+export const HERO_SIZE = 2;
+/** Objects for 1-cell obstacles; the spring is the 2 × 2 one. */
+const SMALL_FEATURES = ["rocks_tall", "rocks_wide", "log", "fence", "well"];
+export const BIG_FEATURE = "spring";
+/** Chance that an obstacle bar becomes a 2 × 2 spring (it grows one row towards the field edge). */
+export const SPRING_CHANCE = 1 / 3;
 /** Stack damage to heroes is scaled down so a hero is not one-shot by a full army. */
 export const STACK_VS_HERO = 0.35;
 /** Rows for stacks next to the hero, strongest first in the middle. */
@@ -227,6 +248,29 @@ export interface Fighter {
   /** Faction hero figure for the battle screen (optional). */
   figure?: { faction: string; hero: string };
 }
+
+/**
+ * Objects on the obstacle bars: each bar (two cells side by side, mirror-symmetric) gets two small objects,
+ * or becomes one 2 × 2 spring that also takes the row towards the nearer field edge.
+ */
+function makeFeatures(bars: Cell[], height: number, rng: Rng): Feature[] {
+  const features: Feature[] = [];
+  for (let i = 0; i < bars.length; i += 2) {
+    const [x, y] = bars[i];
+    if (rng() < SPRING_CHANCE) {
+      const top = y < height / 2 ? y - 1 : y;
+      features.push({ kind: BIG_FEATURE, x, y: top, w: 2, h: 2 });
+      continue;
+    }
+    for (const [cx, cy] of [bars[i], bars[i + 1]]) {
+      features.push({ kind: SMALL_FEATURES[Math.floor(rng() * SMALL_FEATURES.length)], x: cx, y: cy, w: 1, h: 1 });
+    }
+  }
+  return features;
+}
+
+const featureCells = (features: Feature[]): Cell[] =>
+  features.flatMap((f) => Array.from({ length: f.w * f.h }, (_, k): Cell => [f.x + (k % f.w), f.y + Math.floor(k / f.w)]));
 
 /** The army bonus of the fighter's faction hero, if any. */
 function bonusOf(f: Fighter): ArmyBonusRule | undefined {
@@ -307,6 +351,7 @@ function makeUnit(side: Side, f: Fighter, x: number, y: number): Unit {
     mastery: p.stats.mastery,
     x,
     y,
+    size: HERO_SIZE,
     movesLeft: p.moveRange,
     actionUsed: false,
     bonusUsed: false,
@@ -337,19 +382,22 @@ export function createBattle(player: Fighter, bot: Fighter, rng: Rng = Math.rand
   const pi = player.profile.stats.initiative;
   const bi = bot.profile.stats.initiative;
   const first: Side = pi > bi ? "player" : bi > pi ? "bot" : rng() < 0.5 ? "player" : "bot";
+  // The 2 × 2 hero stands at the edge, its army one column in front of it.
   const stacks = hasArmies
-    ? [...makeStacks("player", player.army ?? [], 1, "a", player.profile), ...makeStacks("bot", bot.army ?? [], width - 2, "b", bot.profile)]
+    ? [...makeStacks("player", player.army ?? [], HERO_SIZE, "a", player.profile), ...makeStacks("bot", bot.army ?? [], width - 1 - HERO_SIZE, "b", bot.profile)]
     : [];
+  const features = makeFeatures(hasArmies ? ARMY_OBSTACLES : OBSTACLES, height, rng);
   applyArmyBonuses(stacks, { player: bonusOf(player), bot: bonusOf(bot) });
   const state: BattleState = {
     version: 2,
     mode,
     width,
     height,
-    obstacles: (hasArmies ? ARMY_OBSTACLES : OBSTACLES).map((c): Cell => [c[0], c[1]]),
+    obstacles: featureCells(features),
+    features,
     units: {
       player: makeUnit("player", player, 0 + (hasArmies ? 0 : 1), mid),
-      bot: makeUnit("bot", bot, width - (hasArmies ? 1 : 2), mid),
+      bot: makeUnit("bot", bot, width - HERO_SIZE - (hasArmies ? 0 : 1), mid),
     },
     stacks,
     turn: first,
@@ -442,6 +490,42 @@ export function distance(ax: number, ay: number, bx: number, by: number): number
   return Math.max(Math.abs(ax - bx), Math.abs(ay - by));
 }
 
+/** A rectangle of cells: a hero's square or a single cell. */
+export type Box = { x: number; y: number; size: number };
+export const heroSize = (u: Pick<Unit, "size">): number => u.size ?? 1;
+export const heroBox = (u: Unit): Box => ({ x: u.x, y: u.y, size: heroSize(u) });
+const cellBox = (x: number, y: number): Box => ({ x, y, size: 1 });
+export const boxCells = (b: Box): Cell[] =>
+  Array.from({ length: b.size * b.size }, (_, k): Cell => [b.x + (k % b.size), b.y + Math.floor(k / b.size)]);
+const inBox = (b: Box, x: number, y: number) => x >= b.x && y >= b.y && x < b.x + b.size && y < b.y + b.size;
+
+/** Chebyshev distance between the nearest cells of two boxes (0 = overlapping, 1 = touching). */
+export function boxDistance(a: Box, b: Box): number {
+  const dx = Math.max(0, b.x - (a.x + a.size - 1), a.x - (b.x + b.size - 1));
+  const dy = Math.max(0, b.y - (a.y + a.size - 1), a.y - (b.y + b.size - 1));
+  return Math.max(dx, dy);
+}
+
+/** Whether some cell of `a` sees some cell of `b` within `range` (a big hero reaches from its nearest cell). */
+export function boxReaches(state: BattleState, a: Box, b: Box, range: number): boolean {
+  if (boxDistance(a, b) > range) return false;
+  for (const [ax, ay] of boxCells(a)) {
+    for (const [bx, by] of boxCells(b)) {
+      if (distance(ax, ay, bx, by) <= range && hasLineOfSight(state, ax, ay, bx, by)) return true;
+    }
+  }
+  return false;
+}
+
+/** The box of whoever stands on (x, y): a hero's whole square, otherwise the cell itself. */
+function targetBox(state: BattleState, x: number, y: number): Box {
+  for (const side of ["player", "bot"] as const) {
+    const b = heroBox(state.units[side]);
+    if (inBox(b, x, y)) return b;
+  }
+  return cellBox(x, y);
+}
+
 /**
  * Line of sight between two cell centers: blocked if the segment passes through an obstacle.
  * Touching an obstacle's corner does not block. Adjacent cells always see each other.
@@ -466,7 +550,7 @@ export function visibleCells(state: BattleState, side: Side): Cell[] {
   const cells: Cell[] = [];
   for (let y = 0; y < state.height; y++) {
     for (let x = 0; x < state.width; x++) {
-      if (hasLineOfSight(state, u.x, u.y, x, y)) cells.push([x, y]);
+      if (boxCells(heroBox(u)).some(([hx, hy]) => hasLineOfSight(state, hx, hy, x, y))) cells.push([x, y]);
     }
   }
   return cells;
@@ -491,8 +575,7 @@ function log(state: BattleState, line: string) {
 /** Who stands on the cell: a hero side, a living stack, or nothing. */
 export function bodyAt(state: BattleState, x: number, y: number): { hero: Side } | { stack: Stack } | null {
   for (const side of ["player", "bot"] as const) {
-    const u = state.units[side];
-    if (u.x === x && u.y === y) return { hero: side };
+    if (inBox(heroBox(state.units[side]), x, y)) return { hero: side };
   }
   const st = livingStacks(state).find((s) => s.x === x && s.y === y);
   return st ? { stack: st } : null;
@@ -508,7 +591,12 @@ function isBlocked(state: BattleState, x: number, y: number, mover: string): boo
   return "hero" in body ? body.hero !== mover : body.stack.id !== mover;
 }
 
-/** All cells the unit can reach with its remaining movement, with the shortest path to each (8 directions). */
+/** Whether the hero's whole square fits with its top-left cell on (x, y). */
+function heroFits(state: BattleState, side: Side, x: number, y: number): boolean {
+  return boxCells({ x, y, size: heroSize(state.units[side]) }).every(([cx, cy]) => !isBlocked(state, cx, cy, side));
+}
+
+/** All top-left cells the hero can move to with its remaining movement, with the shortest path to each (8 directions). */
 export function reachableCells(state: BattleState, side: Side): Map<string, Cell[]> {
   const u = state.units[side];
   const result = new Map<string, Cell[]>();
@@ -523,7 +611,7 @@ export function reachableCells(state: BattleState, side: Side): Map<string, Cell
         const nx = cell[0] + dx;
         const ny = cell[1] + dy;
         const key = `${nx},${ny}`;
-        if (seen.has(key) || isBlocked(state, nx, ny, side)) continue;
+        if (seen.has(key) || !heroFits(state, side, nx, ny)) continue;
         seen.add(key);
         const next: Cell[] = [...path, [nx, ny]];
         result.set(key, next);
@@ -620,7 +708,7 @@ function resolveEffects(state: BattleState, caster: Unit, target: Unit, skill: S
       log(state, `${enemy.name} dodges "${skill.name}".`);
       return;
     }
-    if (distance(caster.x, caster.y, enemy.x, enemy.y) <= 1 && rng() < effectiveDefense(enemy.parry, mastery)) {
+    if (boxDistance(heroBox(caster), heroBox(enemy)) <= 1 && rng() < effectiveDefense(enemy.parry, mastery)) {
       events.push({ type: "miss", side: enemy.side, reason: "parry" });
       log(state, `${enemy.name} parries "${skill.name}".`);
       return;
@@ -706,7 +794,7 @@ function skillOnStack(state: BattleState, caster: Unit, target: Stack, skill: Sk
       damageStack(state, target, raw, skill.name, events);
     }
   }
-  const melee = distance(caster.x, caster.y, target.x, target.y) <= 1;
+  const melee = boxDistance(heroBox(caster), cellBox(target.x, target.y)) <= 1;
   const physical = skill.effects.some((e) => e.type === "damage" && e.damageType === "physical");
   if (melee && physical) counterAttack(state, target, { hero: caster.side }, rng, events);
 }
@@ -745,7 +833,7 @@ function strike(state: BattleState, attacker: Stack, target: StrikeTarget, rng: 
     log(state, `${hero.name} dodges the attack of "${attacker.name}".`);
     return;
   }
-  if (!attacker.ranged && distance(attacker.x, attacker.y, hero.x, hero.y) <= 1 && rng() < hero.parry) {
+  if (!attacker.ranged && boxDistance(cellBox(attacker.x, attacker.y), heroBox(hero)) <= 1 && rng() < hero.parry) {
     events.push({ type: "miss", side: hero.side, reason: "parry" });
     log(state, `${hero.name} parries the attack of "${attacker.name}".`);
     return;
@@ -768,9 +856,11 @@ function opportunityAttack(state: BattleState, mover: Unit, path: Cell[], from: 
   const reactor = state.units[other(mover.side)];
   if (!reactor.talents.includes("opportunist") || reactor.reactionUsed || reactor.stunned > 0) return;
   let prev = from;
+  const size = heroSize(mover);
+  const near = (c: Cell) => boxDistance({ x: c[0], y: c[1], size }, heroBox(reactor)) <= 1;
   for (const step of path) {
-    const wasAdjacent = distance(prev[0], prev[1], reactor.x, reactor.y) <= 1;
-    const isAdjacent = distance(step[0], step[1], reactor.x, reactor.y) <= 1;
+    const wasAdjacent = near(prev);
+    const isAdjacent = near(step);
     if (wasAdjacent && !isAdjacent) {
       reactor.reactionUsed = true;
       const basicSkill = unitSkill(reactor.skills[0]);
@@ -802,7 +892,9 @@ function doMove(state: BattleState, side: Side, x: number, y: number, rng: Rng, 
  */
 export function heroApproach(state: BattleState, side: Side, skill: Skill, x: number, y: number): Cell[] | null {
   const u = state.units[side];
-  const hits = (cx: number, cy: number) => distance(cx, cy, x, y) <= skill.range && hasLineOfSight(state, cx, cy, x, y);
+  const target = targetBox(state, x, y);
+  const size = heroSize(u);
+  const hits = (cx: number, cy: number) => boxReaches(state, { x: cx, y: cy, size }, target, skill.range);
   if (hits(u.x, u.y)) return [];
   if (u.stunned > 0) return null;
   let best: Cell[] | null = null;
@@ -816,7 +908,7 @@ export function heroApproach(state: BattleState, side: Side, skill: Skill, x: nu
 /** Enemy cells (hero and stacks) of the other side. */
 function enemyCells(state: BattleState, side: Side): Cell[] {
   const foe = state.units[other(side)];
-  return [[foe.x, foe.y], ...livingStacks(state).filter((o) => o.side !== side).map((o): Cell => [o.x, o.y])];
+  return [...boxCells(heroBox(foe)), ...livingStacks(state).filter((o) => o.side !== side).map((o): Cell => [o.x, o.y])];
 }
 
 /** For each enemy skill the hero can use now: enemy cells it can hit, walking up first if needed. */
@@ -844,7 +936,7 @@ function doSkill(state: BattleState, side: Side, skillId: string, x: number, y: 
     if (!stackTarget && !isEnemyHero) throw new BattleError("Choose an enemy as the target");
     const path = heroApproach(state, side, skill, x, y);
     if (!path) {
-      throw new BattleError(distance(u.x, u.y, x, y) > skill.range ? "The target is too far to reach this turn" : "The target is blocked by an obstacle");
+      throw new BattleError(boxDistance(heroBox(u), targetBox(state, x, y)) > skill.range ? "The target is too far to reach this turn" : "The target is blocked by an obstacle");
     }
     // Walk-up attack: the walk and the skill together are the turn's one action.
     if (path.length) {
@@ -969,8 +1061,12 @@ const enemyAt = (state: BattleState, side: Side, x: number, y: number): StrikeTa
 };
 
 /** Whether the stack standing on (cx, cy) can hit (x, y): anyone in sight for shooters, adjacent for melee. */
-const stackHits = (state: BattleState, st: Stack, cx: number, cy: number, x: number, y: number) =>
-  st.ranged ? hasLineOfSight(state, cx, cy, x, y) : distance(cx, cy, x, y) <= 1;
+const stackHits = (state: BattleState, st: Stack, cx: number, cy: number, x: number, y: number) => {
+  const target = targetBox(state, x, y);
+  return st.ranged
+    ? boxCells(target).some(([tx, ty]) => hasLineOfSight(state, cx, cy, tx, ty))
+    : boxDistance(cellBox(cx, cy), target) <= 1;
+};
 
 /**
  * Walk-up attack: the shortest path to a cell from which the stack can hit (x, y).
@@ -1013,7 +1109,7 @@ function doStackAttack(state: BattleState, st: Stack, x: number, y: number, rng:
     doStackMove(state, st, tx, ty, events);
   }
   st.attacked = true;
-  const melee = distance(st.x, st.y, x, y) <= 1;
+  const melee = boxDistance(cellBox(st.x, st.y), targetBox(state, x, y)) <= 1;
   events.push({ type: "stack-attack", side: st.side, id: st.id, target: [x, y], ranged: !melee });
   const label = `"${st.name}" (${st.count})`;
   log(state, `${label} ${melee ? "attacks" : "shoots"}.`);
@@ -1025,11 +1121,12 @@ function doStackAttack(state: BattleState, st: Stack, x: number, y: number, rng:
 /** Simple AI for a stack (one action): shoot or hit (walking up if needed), the enemy hero first, otherwise walk towards the nearest enemy. */
 export function stackAi(state: BattleState, st: Stack, rng: Rng, events: BattleEvent[]) {
   const foeHero = state.units[other(st.side)];
-  const score = ([x, y]: Cell) => (x === foeHero.x && y === foeHero.y ? 0 : 1);
+  const foeBox = heroBox(foeHero);
+  const score = ([x, y]: Cell) => (inBox(foeBox, x, y) ? 0 : 1);
   const now = [...stackTargets(state, st)].sort((a, b) => score(a) - score(b))[0];
   if (now) return doStackAttack(state, st, now[0], now[1], rng, events);
-  const enemies: Cell[] = [[foeHero.x, foeHero.y], ...livingStacks(state).filter((o) => o.side !== st.side).map((o): Cell => [o.x, o.y])];
-  const nearest = (x: number, y: number) => Math.min(...enemies.map(([ex, ey]) => distance(x, y, ex, ey) + (ex === foeHero.x && ey === foeHero.y ? -0.5 : 0)));
+  const enemies: Box[] = [foeBox, ...livingStacks(state).filter((o) => o.side !== st.side).map((o) => cellBox(o.x, o.y))];
+  const nearest = (x: number, y: number) => Math.min(...enemies.map((b) => boxDistance(cellBox(x, y), b) + (b === foeBox ? -0.5 : 0)));
   const options = [...stackReachable(state, st).keys()].map((k) => k.split(",").map(Number));
   const best = options.sort((a, b) => nearest(a[0], a[1]) - nearest(b[0], b[1]))[0];
   // Nothing to hit this turn: walking closer is the whole turn.

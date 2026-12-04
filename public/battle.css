@@ -77,6 +77,13 @@ body.battle-page { background: radial-gradient(1400px 800px at 50% 45%, #2d251b,
 /* Obstacles: painted objects (public/img/objects), standing a little out of their cell like the figures. */
 .cell .obstacle { position: absolute; left: -6%; top: -14%; width: 112%; height: 112%; object-fit: contain; pointer-events: none; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .55)); }
 .cell.rock-cell { background: rgba(20, 16, 10, .18); }
+/* A 2 × 2 hero is drawn from its top-left cell over the whole square; its other cells stay empty but clickable. */
+.cell.anchor.big .model, .cell.anchor.big img.figure { left: -18%; top: -38%; width: 236%; height: 236%; }
+.cell.anchor.big::before { left: 20%; right: -80%; bottom: -94%; height: 52%; }
+.cell.hero-part::before, .cell.hero-part::after { display: none; }
+.cell.anchor.big { z-index: 2; }
+.cell .obstacle.big { left: -12%; top: -28%; width: 224%; height: 224%; }
+.cell:has(> .obstacle.big) { z-index: 1; }
 .cell.unit::before { content: ""; position: absolute; left: 10%; right: 10%; bottom: 6%; height: 26%; border-radius: 50%; pointer-events: none; }
 .cell.unit.player::before { border: 2px solid #5fa2f0; box-shadow: 0 0 8px #5fa2f0, inset 0 0 6px #5fa2f0; }
 .cell.unit.bot::before { border: 2px solid #e0503f; box-shadow: 0 0 8px #e0503f, inset 0 0 6px #e0503f; }

@@ -2,9 +2,11 @@ import type { Skill } from "./classes.js";
 import { CLASSES, TALENTS } from "./classes.js";
 import { classPoints, classSlots, talentSlots, validateBuild, type HeroBuild } from "./build.js";
 import {
-  distance,
-  hasLineOfSight,
+  boxDistance,
+  boxReaches,
   heroApproach,
+  heroBox,
+  heroSize,
   reachableCells,
   skillBlocker,
   unitSkill,
@@ -103,12 +105,14 @@ export function heroAi(state: BattleState, side: Side, act: (a: BattleAction) =>
   const offensive = skills.filter((s) => s.target === "enemy" && usable(s));
   if (!offensive.length) return;
   const wantRange = Math.max(...offensive.map((s) => s.range));
-  const reaches = (x: number, y: number) => distance(x, y, foe.x, foe.y) <= wantRange && hasLineOfSight(state, x, y, foe.x, foe.y);
-  const current = distance(me.x, me.y, foe.x, foe.y);
+  const foeBox = heroBox(foe);
+  const at = (x: number, y: number) => ({ x, y, size: heroSize(me) });
+  const reaches = (x: number, y: number) => boxReaches(state, at(x, y), foeBox, wantRange);
+  const current = boxDistance(at(me.x, me.y), foeBox);
   let best: { x: number; y: number; score: number } | null = null;
   for (const [key, path] of reachableCells(state, side)) {
     const [x, y] = key.split(",").map(Number);
-    const d = distance(x, y, foe.x, foe.y);
+    const d = boxDistance(at(x, y), foeBox);
     const score = (reaches(x, y) ? 0 : 100 + d) + path.length * 0.1;
     if (!best || score < best.score) best = { x, y, score };
   }

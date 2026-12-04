@@ -3,6 +3,13 @@
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const dist = (ax, ay, bx, by) => Math.max(Math.abs(ax - bx), Math.abs(ay - by));
+/** Heroes cover a square of `size` cells (2 in new battles, 1 in older ones) from their top-left (x, y). */
+const heroSizeOf = (u) => u.size ?? 1;
+/** Distance from the nearest cell of a hero's square to a cell (the same rule the server uses for reach). */
+const distFromHero = (u, x, y) => {
+  const n = heroSizeOf(u);
+  return Math.max(Math.max(0, u.x - x, x - (u.x + n - 1)), Math.max(0, u.y - y, y - (u.y + n - 1)));
+};
 const AUTO_KEY = "hb.autoBattle";
 
 let battle = null;
@@ -49,9 +56,16 @@ function portraitOfHero(side) {
 const figureOfActor = (id) => (isHeroId(id) ? portraitOfHero(id) : stackById(id) ? figureOfStack(stackById(id)) : "");
 
 // ---------- battlefield objects ----------
-/** Painted obstacles (public/img/objects); every battle picks its own, the cells still block the same way. */
+/** Painted obstacles (public/img/objects). The server says what stands where (`features`); a 2 × 2 object is drawn once, from its top-left cell. */
 const OBSTACLE_ART = ["rocks_tall", "rocks_wide", "log", "fence", "spring", "well"];
 function obstacleArt(x, y) {
+  const features = battle.state.features;
+  if (features?.length) {
+    const f = features.find((o) => x >= o.x && y >= o.y && x < o.x + o.w && y < o.y + o.h);
+    if (!f || f.x !== x || f.y !== y) return "";
+    return `<img class="obstacle${f.w > 1 ? " big" : ""}" src="/img/objects/${f.kind}.png" alt="">`;
+  }
+  // Battles started before objects were chosen by the server.
   const i = battle.state.obstacles.findIndex(([ox, oy]) => ox === x && oy === y);
   const name = OBSTACLE_ART[(Math.abs(Number(battle.id) || 0) * 2 + i) % OBSTACLE_ART.length];
   return `<img class="obstacle" src="/img/objects/${name}.png" alt="">`;
@@ -130,7 +144,14 @@ function renderGrid() {
   const heroSkill = skill?.target === "enemy" ? skill : !skill ? battle.skills[0] : null;
   const heroTargets = new Set((heroSkill && battle.skillTargets?.[heroSkill.id] || []).map(([x, y]) => `${x},${y}`));
   const bodies = new Map();
-  for (const side of ["player", "bot"]) bodies.set(`${s.units[side].x},${s.units[side].y}`, { side, hero: true, id: side });
+  // A hero covers its whole square; it is drawn once, from the top-left ("anchor") cell.
+  for (const side of ["player", "bot"]) {
+    const u = s.units[side];
+    const n = heroSizeOf(u);
+    for (let dy = 0; dy < n; dy++) for (let dx = 0; dx < n; dx++) {
+      bodies.set(`${u.x + dx},${u.y + dy}`, { side, hero: true, id: side, anchor: !dx && !dy, big: n > 1 });
+    }
+  }
   for (const x of stacks()) bodies.set(`${x.x},${x.y}`, { side: x.side, hero: false, id: x.id, st: x });
   const grid = $("grid");
   grid.style.gridTemplateColumns = `repeat(${s.width}, minmax(0, 1fr))`;
@@ -144,12 +165,14 @@ function renderGrid() {
       const body = bodies.get(key);
       const content = obstacles.has(key)
         ? obstacleArt(x, y)
-        : body ? `${body.hero ? figureOfHero(body.side) : figureOfStack(body.st)}${body.st ? `<span class="count">${body.st.count}</span>` : ""}` : "";
+        : body?.hero ? (body.anchor ? figureOfHero(body.side) : "")
+        : body ? `${figureOfStack(body.st)}<span class="count">${body.st.count}</span>` : "";
       if (obstacles.has(key)) cls.push("rock-cell");
       if (body) cls.push("unit", body.side, body.hero ? "hero" : "stack");
+      if (body?.hero) cls.push(body.anchor ? "anchor" : "hero-part", ...(body.big ? ["big"] : []));
       if (body && body.id === battle.active) cls.push("acting");
       if (mine && !st && heroTargets.has(key)) cls.push("target");
-      else if (mine && !st && skill?.target === "enemy" && dist(me.x, me.y, x, y) <= skill.range && visible.has(key) && !obstacles.has(key)) cls.push("in-range");
+      else if (mine && !st && skill?.target === "enemy" && distFromHero(me, x, y) <= skill.range && visible.has(key) && !obstacles.has(key)) cls.push("in-range");
       else if (mine && st && targets.has(key)) cls.push("target");
       else if (mine && !skill && reachable.has(key)) cls.push("reach");
       cells.push(`<div class="${cls.join(" ")}" data-x="${x}" data-y="${y}">${content}</div>`);
@@ -218,6 +241,8 @@ function cellBox(x, y) {
 function fxEl(cls, html, x, y) {
   const b = cellBox(x, y);
   if (!b) return null;
+  // On a big hero's anchor cell, effects cover the hero's whole square.
+  if (cellEl(x, y)?.classList.contains("big") && cellEl(x, y).classList.contains("anchor")) { b.w *= 2; b.h *= 2; }
   const el = document.createElement("div");
   el.className = `fx-el ${cls}`;
   el.innerHTML = html;

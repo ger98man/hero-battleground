@@ -19,17 +19,27 @@
   Everything else sits in one row under the turn queue: your hero's skills (keys 1–9; dimmed when it isn't
   your hero's turn), the round, and the buttons ⌛ End turn, ⚙ Auto battle, ▶ speed and 🏳 Surrender.
   Hints ("Enemy is moving…", what a chosen skill does) and errors pop up over the bottom edge of the field.
+- ✅ **Heroes are big: each hero covers a 2 × 2 square of cells.** It starts at the edge of the field, in the
+  two middle rows, and its army stands one column in front of it.
+  - When you move the hero, the blue cells show where its **top-left** cell can go; the whole square has to fit
+    (no obstacles, creatures or field edge in the way).
+  - Reach and sight count from the hero's **nearest** cell: a skill with range 1 hits anything touching the square.
+  - Enemies hit the hero from **any cell touching its square**; any of its 4 cells can be clicked as a target.
+  - Battles that were already running keep their 1-cell heroes until they end.
 - There are obstacles on the field. You can't walk through one.
 - ✅ The battle is fought on a painted grass field. Each obstacle is drawn as a rock pile, a fallen log,
-  a wooden fence, a magic spring or a well; every battle picks its own, and all of them work the same way
+  a wooden fence or a well; every battle picks its own, and all of them work the same way
   (they block movement and sight, like the rocks below).
+- ✅ Sometimes (about one obstacle bar in three) a bar becomes a **magic spring** that covers a **2 × 2** square:
+  it takes the bar's two cells plus the two cells next to them towards the field edge. That battle has a little
+  more cover. The spring is still mirror-symmetric, so neither side gets an advantage.
 - ✅ The rocks are placed **mirror-symmetrically**, so both sides get the same cover and lines of fire.
 - Distance is counted in cells; **a diagonal = 1 cell**.
 
 ## Army in battle ✅ In game
 
 - The hero goes into battle with their army from the [Army](/army) page: up to 7 stacks. The stacks stand in a column
-  next to the hero, the strongest in the center. The bot takes the starter army of a random faction at its level.
+  in front of the hero, the strongest in the center. The bot takes the starter army of a random faction at its level.
 - A stack is a pile of identical creatures. The number on the figure is how many creatures are left. Damage takes
   the health of the top creature first, then the next ones; the dead leave the stack.
 - Stacks move **on their own** on the same initiative queue as the heroes. A stack's turn lasts 1000 / initiative

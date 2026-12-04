@@ -8,6 +8,14 @@ import {
   BattleError,
   createBattle,
   distance,
+  boxDistance,
+  heroBox,
+  HERO_SIZE,
+  BIG_FEATURE,
+  bodyAt,
+  heroApproach,
+  stackTargets,
+  unitSkill,
   hasLineOfSight,
   reachableCells,
   startBattle,
@@ -95,7 +103,8 @@ test("bot AI takes one action per turn", () => {
   const state = createBattle(fighter("P", WARRIOR, 1, 3), fighter("B", WARRIOR), seeded(4));
   assert.equal(state.turn, "player");
   const events = applyPlayerAction(state, { type: "end_turn" }, simpleBot, seeded(4));
-  const botActions = events.filter((e) => (e.type === "move" || e.type === "skill") && e.side === "bot");
+  // A walk-up attack (a move right before a skill) is one action.
+  const botActions = events.filter((e, i) => e.side === "bot" && (e.type === "skill" || (e.type === "move" && events[i + 1]?.type !== "skill")));
   const botTurns = events.filter((e) => e.type === "turn" && e.side === "bot").length;
   assert.ok(botTurns >= 1);
   assert.ok(botActions.length <= botTurns, `${botActions.length} actions in ${botTurns} turns`);
@@ -105,7 +114,7 @@ test("stun only lands when the matching armor is broken, then gives immunity", (
   const rng = () => 0.99; // no dodge/parry
   const state = createBattle(fighter("A", WARRIOR, 1, 1), fighter("B", MAGE));
   const { player, bot } = state.units;
-  player.x = bot.x - 1;
+  player.x = bot.x - HERO_SIZE;
   player.y = bot.y;
   applyPlayerAction(state, { type: "skill", skillId: "warrior_bash", x: bot.x, y: bot.y }, simpleBot, rng);
   if (bot.armor.physical.current > 0) assert.equal(bot.stunned, 0);
@@ -114,7 +123,7 @@ test("stun only lands when the matching armor is broken, then gives immunity", (
   bot.armor.physical.current = 0;
   bot.stunned = 0;
   bot.stunImmune = 0;
-  player.x = bot.x - 1;
+  player.x = bot.x - HERO_SIZE;
   player.y = bot.y;
   delete player.cooldowns.warrior_bash;
   applyPlayerAction(state, { type: "skill", skillId: "warrior_bash", x: bot.x, y: bot.y }, simpleBot, rng);
@@ -145,7 +154,7 @@ test("bot opening turn is played by startBattle", () => {
 test("Opportunist attacks an enemy leaving melee range", () => {
   const state = createBattle(fighter("P", MONK, 4, 1), fighter("B", build([["warrior", 1, "warrior_twohand"]], ["opportunist"]), 4));
   const { player, bot } = state.units;
-  player.x = bot.x - 1;
+  player.x = bot.x - HERO_SIZE;
   player.y = bot.y;
   const hpBefore = player.hp + player.armor.physical.current;
   const events = applyPlayerAction(state, { type: "move", x: player.x - 2, y: player.y }, simpleBot, () => 0.99);
@@ -160,8 +169,12 @@ test("obstacles block line of sight", () => {
   assert.equal(hasLineOfSight(state, 2, 3, 6, 3), false);
   assert.equal(hasLineOfSight(state, 2, 2, 6, 2), true);
   assert.equal(hasLineOfSight(state, 3, 1, 6, 4), true); // only touches the corner
+  // A 2 × 2 hero sees past a one-cell rock with its other row: wall off both rows for the skill check.
+  state.obstacles = [[4, 3], [4, 4]];
   state.units.player.x = 2;
+  state.units.player.y = 3;
   state.units.bot.x = 6;
+  state.units.bot.y = 3;
   state.units.player.movesLeft = 0; // no walk-up possible
   assert.throws(() => applyPlayerAction(state, { type: "skill", skillId: "mage_basic", x: 6, y: 3 }, simpleBot), /obstacle/);
 });
@@ -171,12 +184,12 @@ test("walk-up attack: a hero steps into range and uses the skill in one action",
   const state = createBattle(fighter("A", WARRIOR, 1, 3), fighter("B", MAGE), rng, "pvp");
   const { player, bot } = state.units;
   assert.equal(state.turn, "player");
-  bot.x = player.x + 3;
+  bot.x = player.x + HERO_SIZE + 2;
   bot.y = player.y;
   const events = applySideAction(state, "player", { type: "skill", skillId: player.skills[0], x: bot.x, y: bot.y }, rng);
   assert.ok(events.some((e) => e.type === "move" && e.side === "player"), "walked up");
   assert.ok(events.some((e) => e.type === "skill" && e.side === "player"), "then struck");
-  assert.equal(distance(player.x, player.y, bot.x, bot.y), 1);
+  assert.equal(boxDistance(heroBox(player), heroBox(bot)), 1, "the 2 × 2 heroes now touch");
   assert.equal(state.turn, "bot", "the walk and the strike were one action");
 });
 
@@ -225,8 +238,8 @@ test("pvp: sides alternate, nobody acts on the other's turn", () => {
   applySideAction(state, "player", { type: "move", x: 2, y: 3 });
   assert.equal(state.turn, "bot");
   // The second player moves themselves: no AI turn was played.
-  assert.equal(state.units.bot.x, 8);
-  applySideAction(state, "bot", { type: "move", x: 7, y: 3 });
+  assert.equal(state.units.bot.x, 7);
+  applySideAction(state, "bot", { type: "move", x: 6, y: 3 });
   assert.equal(state.turn, "player");
 });
 
@@ -335,7 +348,7 @@ test("auto battle: the AI plays the player's hero and stacks until the battle en
 test("attacker's Mastery cancels the defender's dodge and parry", () => {
   const state = createBattle(fighter("A", WARRIOR, 1, 1), fighter("B", WARRIOR));
   const { player, bot } = state.units;
-  player.x = bot.x - 1;
+  player.x = bot.x - HERO_SIZE;
   player.y = bot.y;
   bot.dodge = 0.2;
   bot.parry = 0.2;
@@ -348,7 +361,7 @@ test("attacker's Mastery cancels the defender's dodge and parry", () => {
   const state2 = createBattle(fighter("A", WARRIOR, 1, 1), fighter("B", WARRIOR));
   const a = state2.units.player;
   const b = state2.units.bot;
-  a.x = b.x - 1;
+  a.x = b.x - HERO_SIZE;
   a.y = b.y;
   b.dodge = 0.2;
   b.parry = 0.2;
@@ -386,4 +399,47 @@ test("hero army bonus: +15% shaman damage only on shamans, enemy defense bonus o
   const lich = createBattle(ash(), { ...ash(), figure: { faction: "rot", hero: "rot_lich" } }, seeded(1));
   assert.equal(find(lich, "player", "ash_raider").defense, find(plain, "player", "ash_raider").defense - 1);
   assert.equal(find(lich, "bot", "ash_raider").defense, find(plain, "bot", "ash_raider").defense);
+});
+
+test("2 × 2 heroes: four cells, army in front, hit from any side, reach from the nearest cell", () => {
+  const army = [{ unitId: "dawn_footman", count: 10 }];
+  const state = createBattle({ ...fighter("A", WARRIOR, 1, 3), army }, { ...fighter("B", WARRIOR), army }, () => 0.99, "pvp");
+  const { player, bot } = state.units;
+  assert.equal(player.size, 2);
+  assert.deepEqual([player.x, player.y, bot.x, bot.y], [0, 3, state.width - 2, 3]);
+  for (const [x, y] of [[0, 3], [1, 3], [0, 4], [1, 4]]) assert.deepEqual(bodyAt(state, x, y), { hero: "player" });
+  // Stacks start one column in front of their hero.
+  for (const st of state.stacks!) assert.equal(st.x, st.side === "player" ? 2 : state.width - 3);
+  // The hero cannot move where its square would cover a stack or leave the field.
+  const reach = reachableCells(state, "player");
+  assert.ok(!reach.has(`1,3`), "would cover the stack in column 2");
+  assert.ok(![...reach.keys()].some((k) => k.split(",").map(Number)[1] >= state.height - 1), "square stays on the field");
+  // A melee stack standing next to any hero cell can hit the hero.
+  const foe = state.stacks!.find((st) => st.side === "bot")!;
+  Object.assign(foe, { x: 2, y: 5 }); // touches the hero's bottom-right cell diagonally
+  state.stacks = state.stacks!.filter((st) => st.side === "bot");
+  assert.ok(stackTargets(state, foe).some(([x, y]) => x === 1 && y === 4));
+  // A range-1 skill reaches an enemy touching only the square's top-right corner (2 cells from its top-left one).
+  bot.x = 2;
+  bot.y = 1;
+  assert.equal(distance(player.x, player.y, 2, 2), 2);
+  assert.deepEqual(heroApproach(state, "player", unitSkill(player.skills[0]), 2, 1), []);
+});
+
+test("field objects: obstacle bars get small objects or become a 2 × 2 spring, mirror-symmetric", () => {
+  let springs = 0;
+  for (let seed = 1; seed <= 40; seed++) {
+    const army = [{ unitId: "dawn_footman", count: 5 }];
+    const state = createBattle({ ...fighter("A", WARRIOR), army }, { ...fighter("B", WARRIOR), army }, seeded(seed));
+    const cells = new Set(state.obstacles.map(([x, y]) => `${x},${y}`));
+    for (const [x, y] of state.obstacles) assert.ok(cells.has(`${state.width - 1 - x},${y}`), "left-right mirror");
+    for (const f of state.features!) {
+      if (f.kind === BIG_FEATURE) {
+        springs++;
+        assert.deepEqual([f.w, f.h], [2, 2]);
+      } else assert.deepEqual([f.w, f.h], [1, 1]);
+    }
+    assert.equal(state.obstacles.length, state.features!.reduce((n, f) => n + f.w * f.h, 0));
+  }
+  assert.ok(springs > 0, "the spring shows up sometimes");
 });

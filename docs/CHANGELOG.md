@@ -3,6 +3,19 @@
 Everything that changes in the game is recorded here. Newest entries first.
 The 🧪 mark means an update is being prepared and isn't out yet.
 
+## 0.15.1 — Big heroes (2026-12-04) ✅
+
+- **Heroes now cover a 2 × 2 square** on the battlefield and are drawn twice as big. Your army starts one column
+  in front of your hero.
+- A big hero reaches from its nearest cell, so melee skills hit anything touching its square, and enemies can
+  attack it from any side of the square. Click any of its 4 cells to target it.
+- When you move your hero, the blue cells show where its top-left cell can go; the whole square must fit.
+- The **magic spring** is now a big obstacle: about one obstacle bar in three turns into a 2 × 2 spring.
+  The other objects stay one cell each.
+- In 400 test battles between identical heroes with armies, the left and right side now win about equally
+  often (197 to 203); battles last about as long as before.
+- Battles that were already running finish with 1-cell heroes.
+
 ## 0.15.0 — A handier army screen (2026-12-04) ✅
 
 - **The Army page is rebuilt for quick recruiting.** Every tier I–VII is now a column with the creature's
