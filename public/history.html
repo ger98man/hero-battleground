@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hero Battleground — Battle history</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/social.css">
+</head>
+<body>
+<header class="topbar" id="topbar" data-page="history"></header>
+<main class="page">
+  <section class="panel history">
+    <h2 class="panel-title">Battle history</h2>
+    <div class="row wrap history-filters" role="group" aria-label="Show battles">
+      <button type="button" class="small-btn on" data-filter="all">All</button>
+      <button type="button" class="small-btn" data-filter="pvp">PvP</button>
+      <button type="button" class="small-btn" data-filter="bot">Vs bots</button>
+    </div>
+    <ul class="history-list" id="history-list"></ul>
+    <p class="muted hidden" id="history-empty">No battles yet. Fight a bot from the Hero page or join the Arena.</p>
+    <button type="button" class="small-btn hidden" id="history-more">Show older battles</button>
+    <p class="error" id="error"></p>
+  </section>
+  <section class="chat-slot" id="chat-slot"></section>
+</main>
+<script src="/topbar.js"></script>
+<script src="/models.js"></script>
+<script src="/history.js"></script>
+<script src="/online.js"></script>
+<script src="/chat.js"></script>
+</body>
+</html>

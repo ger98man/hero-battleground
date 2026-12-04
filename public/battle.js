@@ -11,6 +11,10 @@ const distFromHero = (u, x, y) => {
   return Math.max(Math.max(0, u.x - x, x - (u.x + n - 1)), Math.max(0, u.y - y, y - (u.y + n - 1)));
 };
 const AUTO_KEY = "hb.autoBattle";
+/** The replay page (replay.html, <body data-replay>) reuses this screen to watch a finished battle. */
+const replayMode = "replay" in document.body.dataset;
+/** Binds a handler if the page has the element (the replay page has no live battle controls). */
+const on = (id, fn) => { const el = $(id); if (el) el.onclick = fn; };
 
 let battle = null;
 let selectedSkill = null;
@@ -23,7 +27,7 @@ let playing = false; // events are being played on the field; input waits
 let lastSeq = 0; // PvP: last event already shown
 
 const SPEED_KEY = "hb.battleSpeed";
-const SPEEDS = [1, 2, 0]; // 0 = no animations
+const SPEEDS = replayMode ? [1, 2, 4, 0] : [1, 2, 0]; // 0 = no animations
 let speed = 1;
 
 const isPvp = () => battle?.mode === "pvp";
@@ -31,7 +35,7 @@ const isHeroId = (id) => id === "player" || id === "bot";
 const stacks = () => (battle.state.stacks ?? []).filter((st) => st.count > 0);
 const stackById = (id) => (battle.state.stacks ?? []).find((st) => st.id === id);
 const activeStack = () => (isHeroId(battle.active) ? null : stackById(battle.active));
-const myTurn = () => !playing && battle.state.status === "active" && battle.state.turn === "player";
+const myTurn = () => !replayMode && !playing && battle.state.status === "active" && battle.state.turn === "player";
 
 // ---------- figures ----------
 const unitDefs = new Map();
@@ -183,6 +187,7 @@ function renderGrid() {
 
 /** Hero skills (top centre), floating hint over the field and the control buttons. */
 function renderBottom() {
+  if (replayMode) return renderReplayControls();
   const s = battle.state;
   const st = activeStack();
   const mine = myTurn();
@@ -216,6 +221,7 @@ function render() {
   const log = $("log");
   log.innerHTML = battle.state.log.map((l) => `<div>${esc(l)}</div>`).join("");
   log.scrollTop = log.scrollHeight;
+  if (replayMode) return;
   if (battle.state.status !== "active") {
     setAuto(false);
     showResult();
@@ -498,7 +504,11 @@ async function playEvents(from, events) {
   skipping = false;
   try {
     render();
-    for (let i = 0; i < events.length && !skipping; i++) await playEvent(battle.state, events[i], events[i + 1]);
+    for (let i = 0; i < events.length && !skipping; i++) {
+      if (replayMode) await holdWhilePaused();
+      if (skipping) break;
+      await playEvent(battle.state, events[i], events[i + 1]);
+    }
   } catch (err) {
     console.error("battle animation failed", err);
   } finally {
@@ -552,7 +562,7 @@ function scheduleAuto() {
   if (!auto || !battle || !myTurn() || busy) return;
   autoTimer = setTimeout(() => { if (auto && myTurn() && !busy) act({ type: "auto" }); }, 450);
 }
-$("auto").onclick = () => { setAuto(!auto); scheduleAuto(); };
+on("auto", () => { setAuto(!auto); scheduleAuto(); });
 
 // ---------- input ----------
 function selectSkill(id) {
@@ -569,10 +579,10 @@ function selectSkill(id) {
   render();
 }
 
-$("skillbar").onclick = (e) => {
+on("skillbar", (e) => {
   const btn = e.target.closest("[data-skill]");
   if (btn) selectSkill(btn.dataset.skill);
-};
+});
 
 $("grid").onclick = (e) => {
   if (playing) { skipping = true; return; }
@@ -603,10 +613,10 @@ document.addEventListener("keydown", (e) => {
   if (n >= 1 && n <= battle.skills.length) selectSkill(battle.skills[n - 1].id);
 });
 
-$("end-turn").onclick = () => act({ type: "end_turn" });
-$("surrender").onclick = () => {
+on("end-turn", () => act({ type: "end_turn" }));
+on("surrender", () => {
   if (confirm("Surrender? The battle will count as a defeat.")) act({ type: "surrender" });
-};
+});
 
 // Log / battle chat tabs; on narrow screens the side panel opens over the field.
 document.querySelector(".side-tabs").onclick = (e) => {
@@ -646,6 +656,7 @@ $("again").onclick = async () => {
 };
 
 (async () => {
+  if (replayMode) return;
   try { auto = sessionStorage.getItem(AUTO_KEY) === "1"; } catch {}
   const params = new URLSearchParams(location.search);
   const [catalog, data] = await Promise.all([
@@ -665,7 +676,7 @@ $("again").onclick = async () => {
 let refreshing = false;
 let refreshAgain = false;
 async function refresh() {
-  if (!battle || !isPvp()) return;
+  if (!battle || !isPvp() || replayMode) return;
   // An own action or a replay is running: look again right after it.
   if (refreshing || busy) { refreshAgain = true; return; }
   refreshing = true;

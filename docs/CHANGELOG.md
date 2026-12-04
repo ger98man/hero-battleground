@@ -3,6 +3,14 @@
 Everything that changes in the game is recorded here. Newest entries first.
 The 🧪 mark means an update is being prepared and isn't out yet.
 
+## 0.16.0 — Battle history and replays (2026-12-04) ✅
+
+- New **Battles** page in the top menu: every battle you fought, bot and PvP, newest first, with the result,
+  the opponent, the date, the number of rounds and the XP and guild points you got. Filter by PvP or bots.
+- **Watch any battle again.** ▶ Watch replays a finished battle with the same animations, from your side.
+  Play, pause, step forward or back, change the speed (up to 4×) or jump anywhere with the slider.
+- Replays are saved for battles played from now on; older battles are listed without a replay.
+
 ## 0.15.3 — Big heroes in running battles too (2026-12-04) ✅
 
 - Battles that started before big heroes now switch to them as well: when you open such a battle, each hero

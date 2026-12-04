@@ -8,6 +8,7 @@ import { pool } from "../db/pool.js";
 import { parseBuild } from "../game/build.js";
 import { getGuild, GUILD_RULES, GuildId } from "../game/guilds.js";
 import { createBattle, other, recordEvents, timeoutTurn, type BattleEvent, type BattleState, type Side } from "../game/battle.js";
+import { beginStep, startReplay, type ReplayStep } from "../game/replay.js";
 import { broadcastEvent, postSystemMessage, sendToUser } from "../realtime/chat.js";
 import {
   getHeroById,
@@ -58,6 +59,31 @@ export interface BattleRow {
   state: BattleState;
   rewards: Rewards | PvpRewards | null;
   turn_deadline: Date | null;
+  /** Replay steps made since the row was loaded, appended to `battles.replay` on save. Not a column. */
+  pendingSteps?: ReplayStep[];
+}
+
+/**
+ * SQL that appends the steps in parameter `$n` (a JSON array) to the battle's replay.
+ * Battles from before replays (replay IS NULL) stay without one.
+ */
+export const appendReplaySql = (n: number) =>
+  `replay = CASE WHEN replay IS NULL THEN NULL ELSE jsonb_set(replay, '{steps}', (replay->'steps') || $${n}::jsonb) END`;
+
+/** Takes the pending replay steps of the row as the JSON parameter for `appendReplaySql`. */
+export function takeReplaySteps(row: BattleRow): string {
+  const steps = row.pendingSteps ?? [];
+  row.pendingSteps = [];
+  return JSON.stringify(steps);
+}
+
+/** Runs a change of the battle and remembers it as a replay step. */
+export function recordStep(row: BattleRow, change: () => BattleEvent[]): BattleEvent[] {
+  const step = beginStep(row.state);
+  const events = change();
+  const done = step.finish(events);
+  if (done) (row.pendingSteps ??= []).push(done);
+  return events;
 }
 
 export const BATTLE_COLUMNS =
@@ -234,9 +260,9 @@ export async function joinChallenge(userId: number, challengeId: number): Promis
     );
     const state = createBattle(creatorStats, meStats, Math.random, "pvp");
     const { rows: battleRows } = await client.query<{ id: number }>(
-      `INSERT INTO battles (hero_id, opponent_hero_id, mode, state, turn_deadline)
-       VALUES ($1, $2, 'pvp', $3, now() + make_interval(secs => $4)) RETURNING id::int`,
-      [creator.id, me.id, state, PVP_RULES.turnSeconds],
+      `INSERT INTO battles (hero_id, opponent_hero_id, mode, state, turn_deadline, replay)
+       VALUES ($1, $2, 'pvp', $3, now() + make_interval(secs => $4), $5) RETURNING id::int`,
+      [creator.id, me.id, state, PVP_RULES.turnSeconds, JSON.stringify(startReplay(state))],
     );
     const battleId = battleRows[0].id;
     await client.query(
@@ -297,9 +323,9 @@ export async function savePvp(client: PoolClient, row: BattleRow, newTurn: boole
   row.status = row.state.status;
   await client.query(
     `UPDATE battles SET state = $2, status = $3, rewards = $4, turn_deadline = $5, updated_at = now(),
-            finished_at = CASE WHEN $3 = 'active' THEN NULL ELSE now() END
+            finished_at = CASE WHEN $3 = 'active' THEN NULL ELSE now() END, ${appendReplaySql(6)}
       WHERE id = $1`,
-    [row.id, row.state, row.status, row.rewards, row.turn_deadline],
+    [row.id, row.state, row.status, row.rewards, row.turn_deadline, takeReplaySteps(row)],
   );
 }
 
@@ -316,7 +342,7 @@ export function announcePvpResult(row: BattleRow) {
 export async function applyTimeout(client: PoolClient, row: BattleRow, events: BattleEvent[] = []): Promise<boolean> {
   if (row.mode !== "pvp" || row.state.status !== "active" || !row.turn_deadline) return false;
   if (row.turn_deadline.getTime() > Date.now()) return false;
-  const happened = timeoutTurn(row.state);
+  const happened = recordStep(row, () => timeoutTurn(row.state));
   recordEvents(row.state, happened);
   events.push(...happened);
   // The next turn always gets the full time, even if the server was asleep for a while.

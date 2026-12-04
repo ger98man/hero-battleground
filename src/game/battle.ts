@@ -145,6 +145,8 @@ export interface BattleState {
   round: number;
   status: BattleStatus;
   log: string[];
+  /** How many log lines were ever written (the log keeps only the latest). Missing in battles saved before replays. */
+  logTotal?: number;
   /** PvP: number of the last recorded event, so a client can replay the opponent's moves. */
   eventSeq?: number;
   /** PvP: the most recent events (numbered), oldest first. Not sent to clients as part of the state. */
@@ -569,6 +571,7 @@ export function turnQueue(state: BattleState, count = 6): Side[] {
 }
 
 function log(state: BattleState, line: string) {
+  state.logTotal = (state.logTotal ?? state.log.length) + 1;
   state.log.push(line);
   if (state.log.length > LOG_LIMIT) state.log.splice(0, state.log.length - LOG_LIMIT);
 }

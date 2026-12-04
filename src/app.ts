@@ -78,6 +78,14 @@ export function createApp() {
     if (await hasActiveBattle(req.session.userId)) return res.redirect("/battle");
     res.sendFile(path.join(publicDir, "guilds.html"));
   });
+  // Battle history and replays of finished battles (the battle comes first while one is on).
+  for (const [route, file] of [["/history", "history.html"], ["/replay", "replay.html"]]) {
+    app.get(route, async (req, res) => {
+      if (!req.session.userId) return res.redirect("/login");
+      if (await hasActiveBattle(req.session.userId)) return res.redirect("/battle");
+      res.sendFile(path.join(publicDir, file));
+    });
+  }
   app.get("/heroes/:name", (req, res) => {
     if (!req.session.userId) return res.redirect("/login");
     res.sendFile(path.join(publicDir, "profile.html"));

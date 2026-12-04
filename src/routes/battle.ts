@@ -45,7 +45,11 @@ import {
   type BattleRow,
   type PvpRewards,
   type Rewards,
+  appendReplaySql,
+  recordStep,
+  takeReplaySteps,
 } from "../services/pvp.js";
+import { beginStep, diff, replayPositions, startReplay, type Replay } from "../game/replay.js";
 
 export const battleRouter = Router();
 battleRouter.use(requireAuth);
@@ -186,7 +190,11 @@ battleRouter.post("/", async (req, res) => {
       ...botArmy(hero),
     },
   );
+  const replay = startReplay(state);
+  const opening = beginStep(state);
   const events = startBattle(state, simpleBot);
+  const firstStep = opening.finish(events);
+  if (firstStep) replay.steps.push(firstStep);
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
@@ -198,8 +206,8 @@ battleRouter.post("/", async (req, res) => {
       return;
     }
     const { rows } = await client.query<BattleRow>(
-      `INSERT INTO battles AS b (hero_id, state) VALUES ($1, $2) RETURNING ${BATTLE_COLUMNS}`,
-      [hero.id, state],
+      `INSERT INTO battles AS b (hero_id, state, replay) VALUES ($1, $2, $3) RETURNING ${BATTLE_COLUMNS}`,
+      [hero.id, state, JSON.stringify(replay)],
     );
     await client.query("COMMIT");
     res.status(201);
@@ -215,6 +223,107 @@ battleRouter.post("/", async (req, res) => {
   } finally {
     client.release();
   }
+});
+
+/** How many battles one page of the history shows. */
+const HISTORY_PAGE = 20;
+
+/**
+ * The hero's battle history, newest first: bot and PvP battles, finished or still on.
+ * `?before=<battle id>` gives the next page, `?mode=pvp|bot` shows one kind only.
+ */
+battleRouter.get("/history", async (req, res) => {
+  const hero = await getHeroByUser(req.session.userId!);
+  if (!hero) {
+    res.status(404).json({ error: "Hero not found" });
+    return;
+  }
+  const before = Number(req.query.before);
+  const mode = req.query.mode === "pvp" || req.query.mode === "bot" ? req.query.mode : null;
+  const unit = (side: string) =>
+    `b.state->'units'->'${side}'->>'name' AS ${side}_name, (b.state->'units'->'${side}'->>'level')::int AS ${side}_level,
+     b.state->'units'->'${side}'->>'className' AS ${side}_class, b.state->'units'->'${side}'->'figure' AS ${side}_figure`;
+  const { rows } = await pool.query(
+    `SELECT b.id::int, b.mode, b.status, b.hero_id::int, b.opponent_hero_id::int, b.rewards, b.created_at, b.finished_at,
+            (b.state->>'round')::int AS round, ${unit("player")}, ${unit("bot")},
+            (b.replay IS NOT NULL) AS has_replay
+       FROM battles b
+      WHERE (b.hero_id = $1 OR b.opponent_hero_id = $1) AND ($2::bigint IS NULL OR b.id < $2)
+        AND ($4::text IS NULL OR b.mode = $4)
+      ORDER BY b.id DESC LIMIT $3`,
+    [hero.id, Number.isInteger(before) && before > 0 ? before : null, HISTORY_PAGE + 1, mode],
+  );
+  const battles = rows.slice(0, HISTORY_PAGE).map((r) => {
+    const side: Side = r.mode === "pvp" && r.opponent_hero_id === hero.id ? "bot" : "player";
+    const foe = other(side);
+    const status = side === "player" ? r.status : flipStatus(r.status);
+    const rewards = r.mode === "pvp" ? (r.rewards as PvpRewards | null)?.byHero[hero.id] ?? null : (r.rewards as Rewards | null);
+    return {
+      id: r.id,
+      mode: r.mode,
+      /** "won" / "lost" for the viewer, or "active" while the battle is on. */
+      status,
+      createdAt: r.created_at,
+      finishedAt: r.finished_at,
+      rounds: r.round,
+      me: { name: r[`${side}_name`], level: r[`${side}_level`], className: r[`${side}_class`], figure: r[`${side}_figure`] },
+      opponent: { name: r[`${foe}_name`], level: r[`${foe}_level`], className: r[`${foe}_class`], figure: r[`${foe}_figure`] },
+      experience: rewards?.experience ?? null,
+      guild: rewards?.guild ? { name: rewards.guild.name, points: rewards.guild.points } : null,
+      /** Battles played before replays existed (0.16) cannot be watched again. */
+      replay: r.has_replay && r.status !== "active",
+    };
+  });
+  res.json({ battles, more: rows.length > HISTORY_PAGE });
+});
+
+/**
+ * Replay of a finished battle, from the viewer's side (the viewer is always `units.player`).
+ * `start` is the first frame; each step has the events to animate, a patch from the previous frame
+ * to the next one (state without the log, the turn queue and the acting actor) and new log lines.
+ */
+battleRouter.get("/:id/replay", async (req, res) => {
+  const { rows } = await pool.query<BattleRow & { viewer: number; replay: Replay | null; created_at: Date }>(
+    `SELECT ${BATTLE_COLUMNS}, b.replay, b.created_at, h.id::int AS viewer FROM battles b JOIN heroes h ON ${PARTICIPANT}
+      WHERE b.id = $1 AND h.user_id = $2`,
+    [Number(req.params.id) || 0, req.session.userId],
+  );
+  const row = rows[0];
+  if (!row) {
+    res.status(404).json({ error: "Battle not found" });
+    return;
+  }
+  if (!row.replay || row.status === "active") {
+    res.status(404).json({ error: row.status === "active" ? "The battle is still on" : "This battle was played before replays existed" });
+    return;
+  }
+  const side = sideOf(row, row.viewer);
+  const frames = replayPositions(row.replay).map(({ state }) => {
+    const { log: _log, ...s } = asSeenBy(state, side);
+    return { state: s, queue: s.status === "active" ? actorQueue(s as BattleState, 10) : [], active: activeActor(s as BattleState) };
+  });
+  const skillsOf = (ids: string[]) => ids.map((id) => {
+    const sk = unitSkill(id);
+    return { id: sk.id, name: sk.name, icon: sk.icon };
+  });
+  const start = frames[0];
+  const rewards = row.mode === "pvp" ? ((row.rewards as PvpRewards | null)?.byHero[row.viewer] ?? null) : row.rewards;
+  res.json({
+    id: row.id,
+    mode: row.mode,
+    status: side === "player" ? row.status : flipStatus(row.status as BattleState["status"]),
+    createdAt: row.created_at,
+    rewards,
+    skills: skillsOf(start.state.units.player.skills),
+    botSkills: skillsOf(start.state.units.bot.skills),
+    start,
+    log: row.replay.start.log ?? [],
+    steps: row.replay.steps.map((step, i) => ({
+      events: eventsSeenBy(step.events, side),
+      patch: diff(frames[i] as never, frames[i + 1] as never),
+      log: step.log,
+    })),
+  });
 });
 
 /** Current active battle, or null. */
@@ -298,7 +407,7 @@ battleRouter.post("/:id/action", async (req, res) => {
 
     let events: BattleEvent[];
     try {
-      events = applyPlayerAction(row.state, action, simpleBot);
+      events = recordStep(row, () => applyPlayerAction(row.state, action, simpleBot));
     } catch (err) {
       await client.query("ROLLBACK");
       if (err instanceof BattleError) {
@@ -315,9 +424,9 @@ battleRouter.post("/:id/action", async (req, res) => {
 
     await client.query(
       `UPDATE battles SET state = $2, status = $3, rewards = $4, updated_at = now(),
-              finished_at = CASE WHEN $3 = 'active' THEN NULL ELSE now() END
+              finished_at = CASE WHEN $3 = 'active' THEN NULL ELSE now() END, ${appendReplaySql(5)}
         WHERE id = $1`,
-      [row.id, row.state, row.status, row.rewards],
+      [row.id, row.state, row.status, row.rewards, takeReplaySteps(row)],
     );
     await client.query("COMMIT");
     if (row.state.status !== "active") {
@@ -341,7 +450,7 @@ async function pvpAction(client: PoolClient, res: Response, row: BattleRow, hero
   const timedOut = await applyTimeout(client, row, events);
   const actorBefore = `${row.state.turn}:${activeActor(row.state)}:${row.state.time}`;
   try {
-    const happened = applySideAction(row.state, sideOf(row, heroId), action, Math.random, simpleBot);
+    const happened = recordStep(row, () => applySideAction(row.state, sideOf(row, heroId), action, Math.random, simpleBot));
     recordEvents(row.state, happened);
     events.push(...happened);
   } catch (err) {

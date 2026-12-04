@@ -186,6 +186,23 @@ and the Warrior relic (+10%): 1.7 × 1.5 × 13 × 1.25 ≈ **41** (37 to 46 beca
 - ✅ A bot battle also gives **Mercenary Union** guild points: 3 for a win, 1 for a loss (see [Guilds](/wiki/guilds)).
 - The battle result appears in the general chat: "Name defeated Name".
 
+## Battle history and replays ✅ In game (since 0.16.0)
+
+- The **Battles** page (top menu) lists all your own battles, newest first: bot battles and PvP, won, lost
+  or still going. Each line shows the result, the opponent (portrait, name, level, class), the mode, the date,
+  how many rounds it lasted and what you got for it (hero XP and guild points).
+- Filters: **All**, **PvP** or **Vs bots**. 20 battles are shown at first; "Show older battles" loads more.
+- **▶ Watch** opens the replay of a finished battle. It plays exactly what happened, with the same animations
+  as in the battle, always from your side (you are on the left, as in your own battle).
+- Replay controls: ⏮ from the start, ◀◀ step back, ▶ / ⏸ play and pause (Space), ▶▶ step forward (→),
+  speed 1× / 2× / 4× / no animations, and a slider to jump to any moment. The log on the right grows as
+  the replay goes. Clicking the field skips the current animation.
+- One replay step is one change of the battle: your action together with everything the enemy did until your next
+  turn (in PvP: each player's action, and a turn that ran out of time).
+- Replays are kept for every battle played from 0.16.0 on. Older battles stay in the list but have no replay.
+- Only the two participants can watch a battle. While you are in a battle, the battle stays your main screen,
+  so the history opens after it ends.
+
 ## The bot
 
 - If its health is below 50% or its armor below 40%, the bot heals or restores armor first.

@@ -1,5 +1,5 @@
 // Shared top bar: logo, main sections, online counter slot, logout.
-// Pages put <header class="topbar" id="topbar" data-page="hero|pvp|wiki|profile" [data-public]></header>
+// Pages put <header class="topbar" id="topbar" data-page="hero|pvp|history|wiki|profile" [data-public]></header>
 // and load this script before online.js (the counter goes into #topbar-online).
 (() => {
   const bar = document.getElementById("topbar");
@@ -11,6 +11,7 @@
     ["army", "/army", "Army"],
     ["pvp", "/pvp", "Arena (PvP)"],
     ["guilds", "/guilds", "Guilds"],
+    ["history", "/history", "Battles"],
     ["wiki", "/wiki", "About"],
   ];
   bar.innerHTML = `
