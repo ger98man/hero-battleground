@@ -27,6 +27,7 @@ import {
   type Side,
 } from "../game/battle.js";
 import { randomBuild, simpleBot } from "../game/bot.js";
+import { upgradeHeroSize } from "../game/upgrade.js";
 import { combatProfile } from "../game/build.js";
 import { defaultArmy, FACTIONS, type ArmyStack } from "../game/factions.js";
 import { postSystemMessage } from "../realtime/chat.js";
@@ -83,6 +84,7 @@ function eventsSeenBy(events: BattleEvent[], side: Side): BattleEvent[] {
 
 /** What the client needs to draw the battle screen, from the viewing hero's side. */
 function battleView(row: BattleRow, heroId: number) {
+  upgradeHeroSize(row.state);
   const side = sideOf(row, heroId);
   const { feed: _feed, ...state } = row.state;
   const s = asSeenBy(state, side);
@@ -290,6 +292,8 @@ battleRouter.post("/:id/action", async (req, res) => {
       return;
     }
 
+    // Old battles get 2 × 2 heroes before the move, exactly as their screen showed them.
+    upgradeHeroSize(row.state);
     if (row.mode === "pvp") return await pvpAction(client, res, row, hero.id, action);
 
     let events: BattleEvent[];

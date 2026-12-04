@@ -3,6 +3,12 @@
 Everything that changes in the game is recorded here. Newest entries first.
 The 🧪 mark means an update is being prepared and isn't out yet.
 
+## 0.15.3 — Big heroes in running battles too (2026-12-04) ✅
+
+- Battles that started before big heroes now switch to them as well: when you open such a battle, each hero
+  grows to a 2 × 2 square on the nearest free spot around it (at most 2 cells away, on its own half).
+  No need to finish or surrender the old battle any more.
+
 ## 0.15.2 — The well is big too (2026-12-04) ✅
 
 - The **well** now covers a **2 × 2** square, like the magic spring.

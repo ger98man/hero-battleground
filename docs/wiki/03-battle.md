@@ -25,8 +25,9 @@
     (no obstacles, creatures or field edge in the way).
   - Reach and sight count from the hero's **nearest** cell: a skill with range 1 hits anything touching the square.
   - Enemies hit the hero from **any cell touching its square**; any of its 4 cells can be clicked as a target.
-  - Battles that were already running keep their 1-cell heroes until they end: finish or surrender such a
-    battle to get the big heroes in the next one.
+  - Battles that were already running before big heroes also get 2 × 2 heroes the next time they are opened:
+    each hero takes the nearest free square around its old cell (at most 2 cells away, on its own half).
+    If there is no room yet, it grows as soon as there is.
 - There are obstacles on the field. You can't walk through one.
 - ✅ The battle is fought on a painted grass field. Each obstacle is drawn as a rock pile, a fallen log,
   a wooden fence, a well or a magic spring; every battle picks its own, and all of them work the same way
