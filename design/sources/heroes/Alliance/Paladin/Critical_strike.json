@@ -1,0 +1,26 @@
+{
+  "frame_width": 512,
+  "frame_height": 512,
+  "frame_count": 11,
+  "frame_durations_ms": [
+    90,
+    90,
+    100,
+    100,
+    130,
+    130,
+    65,
+    120,
+    160,
+    120,
+    180
+  ],
+  "loop": false,
+  "anchor": {
+    "x": 256,
+    "y": 470
+  },
+  "sheet": "Critical_strike_sprites.png",
+  "gif": "Critical_strike.gif",
+  "apng": "Critical_strike.apng"
+}

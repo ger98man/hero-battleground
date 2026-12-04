@@ -1,0 +1,23 @@
+{
+  "frame_width": 512,
+  "frame_height": 512,
+  "frame_count": 8,
+  "frame_durations_ms": [
+    90,
+    95,
+    90,
+    100,
+    120,
+    105,
+    90,
+    160
+  ],
+  "loop": false,
+  "anchor": {
+    "x": 256,
+    "y": 470
+  },
+  "sheet": "Attack_sprites.png",
+  "gif": "Attack.gif",
+  "apng": "Attack.apng"
+}

@@ -1,0 +1,23 @@
+{
+  "frame_width": 512,
+  "frame_height": 512,
+  "frame_count": 8,
+  "frame_durations_ms": [
+    105,
+    105,
+    105,
+    105,
+    105,
+    105,
+    105,
+    105
+  ],
+  "loop": true,
+  "anchor": {
+    "x": 256,
+    "y": 470
+  },
+  "sheet": "Movement_sprites.png",
+  "gif": "Movement.gif",
+  "apng": "Movement.apng"
+}
