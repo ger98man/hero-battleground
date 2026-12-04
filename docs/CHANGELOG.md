@@ -3,6 +3,12 @@
 Everything that changes in the game is recorded here. Newest entries first.
 The 🧪 mark means an update is being prepared and isn't out yet.
 
+## 0.14.7 — Shorter Services menu (2026-12-04) ✅
+
+- **⚔ Fight a bot** moved into the **Services** panel, at the top. The separate "Battles" panel is gone.
+- Removed duplicates from Services: **Recruit army** (the button is already under your army slots) and
+  **Factions and armies** (the same content is in "About the game").
+
 ## 0.15.3 — Big heroes in running battles too (2026-12-04) ✅
 
 - Battles that started before big heroes now switch to them as well: when you open such a battle, each hero
