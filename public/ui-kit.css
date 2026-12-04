@@ -136,7 +136,8 @@ button[data-tip]:disabled { cursor: not-allowed; }
 /* ---------- Tabs ---------- */
 .tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
 .tabs button, .tabs a.tab {
-  flex: 1; min-width: 90px; padding: 8px 12px; font-size: 17px; color: var(--muted);
+  flex: 1; min-width: 90px; padding: 8px 12px; font-family: var(--font-head); font-weight: 700; font-size: 17px; color: var(--muted);
+  text-align: center; text-decoration: none; border: 1px solid; border-radius: var(--ui-radius-sm);
   background: linear-gradient(180deg, #fbf3dc, #e7d6ae); border-color: var(--line); box-shadow: inset 0 1px 0 #fff; text-shadow: none;
 }
 .tabs button.active, .tabs a.tab.active, .tabs button.active:hover {
@@ -170,6 +171,10 @@ input[type=range]:focus-visible { box-shadow: none; outline: 2px solid var(--gol
 .tooltip { position: relative; display: inline-block; max-width: 300px; padding: 8px 11px; border: 1px solid var(--tip-bd); border-radius: var(--ui-radius);
   box-shadow: 0 6px 20px rgba(0, 0, 0, .25); font-size: 13px; line-height: 1.4; }
 
+/* ---------- Stat icon: a plain icon in a fixed box, so names and numbers line up in every row ---------- */
+.stat-icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px;
+  font-size: 16px; line-height: 1; background: none; border: 0; border-radius: 0; box-shadow: none; }
+
 /* ---------- Status texts ---------- */
 .save-state { font-size: 13px; color: var(--muted); font-style: italic; }
 .save-state.dirty { color: var(--ui-warning); font-style: normal; font-weight: 700; }
@@ -189,3 +194,51 @@ input[type=range]:focus-visible { box-shadow: none; outline: 2px solid var(--gol
 .swatch span { display: block; padding: 4px 6px; font-family: ui-monospace, Menlo, monospace; word-break: break-all; }
 .kit-demo-slot { width: 72px; height: 72px; }
 body.battle-page.kit-page { min-height: 100vh; }
+
+/* ---------- One-screen layout (desktop) ----------
+   Pages with <body class="fit"> never scroll as a whole on a desktop screen: the page fills the window under the
+   top bar, the chat becomes a right column, and only a long block (a list, the wiki text) scrolls inside itself.
+   Phones and small windows keep the normal scrolling page. */
+@media (min-width: 1100px) and (min-height: 600px) {
+  body.fit { height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
+  body.fit > .topbar { flex: none; }
+  body.fit > .page { flex: 1; min-height: 0; width: 100%; max-width: 1480px; padding: 12px 16px; gap: 12px; }
+  body.fit > .page:has(> .chat-slot) { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: stretch; }
+  body.fit > .page > .panel { min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+  body.fit .panel-title { padding-top: 5px; padding-bottom: 5px; margin-bottom: 10px; }
+  body.fit > .page > .chat-slot, body.fit .home-side > .chat-slot { min-height: 0; flex: 1; display: flex; flex-direction: column; }
+  body.fit .chat-slot .chat.docked { flex: 1; min-height: 0; }
+  body.fit .chat-slot .chat.docked:not(.collapsed) .chat-body { height: auto; flex: 1; min-height: 0; }
+
+  /* hero page: character on top, the build tabs take the rest; services, news and chat on the right */
+  body.fit .home-grid { height: 100%; min-height: 0; grid-template-columns: minmax(0, 1fr) 270px; align-items: stretch; }
+  body.fit .home-main, body.fit .home-side { min-height: 0; gap: 12px; }
+  body.fit .home-main > .char-panel { flex: none; }
+  body.fit .home-main > .build-panel { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+  body.fit .home-side > .panel { flex: 0 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+  body.fit .home-side > .chat-slot { flex: 1 0 180px; }
+  body.fit .home-side > .panel:first-child { flex: none; }
+  body.fit .char-bottom .derived .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  /* compact character block so the build tabs get room */
+  body.fit .char-bottom { margin-top: 10px; }
+  body.fit .char-bottom .derived { gap: 6px; }
+  body.fit .char-bottom .stat { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 4px 10px; }
+  body.fit .char-bottom .stat span { display: inline; }
+  body.fit .char-army { margin-top: 10px; padding-top: 10px; }
+  body.fit .char-army .army-strip { grid-template-columns: repeat(7, minmax(0, 76px)); }
+
+  /* army page: the unit card and sliders follow the window height */
+  body.fit .uv-art { max-width: min(260px, 20vh); }
+  body.fit .vslider { height: clamp(56px, 10vh, 96px); }
+  body.fit .army-hero .token.big { width: clamp(72px, 10vh, 104px); height: clamp(72px, 10vh, 104px); }
+  body.fit .unit-view { gap: 6px; padding: 10px 12px; }
+  body.fit .vstat { padding: 1px 2px; }
+  body.fit .uv-name { font-size: 22px; }
+  body.fit .uv-about p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* wiki: tabs and section list stay, the text scrolls */
+  body.fit .wiki-panel { display: flex; flex-direction: column; overflow: hidden; }
+  body.fit .wiki-layout { flex: 1; min-height: 0; }
+  body.fit .wiki-nav, body.fit .wiki { max-height: 100%; overflow-y: auto; scrollbar-width: thin; }
+  body.fit .wiki { padding-right: 8px; }
+}

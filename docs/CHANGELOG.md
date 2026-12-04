@@ -3,6 +3,15 @@
 Everything that changes in the game is recorded here. Newest entries first.
 The 🧪 mark means an update is being prepared and isn't out yet.
 
+## 0.16.3 — Everything on one screen (2026-12-04) ✅
+
+- **No more page scrolling on a computer screen.** The Hero, Army, Arena, Guilds, Battles and About pages now fill
+  the window exactly: the general chat moved into a column on the right, and only a long block (a list, the wiki
+  text, the Paths / Skills / Talents tabs on a short screen) scrolls inside itself. Phones keep the normal page.
+- **Army page fits too**: the unit card and the sliders shrink a little on shorter screens.
+- **Stat icons are plain icons** (no dark circle behind them), so the Health / Attack / Defense rows no longer shift.
+  The same look is used for the hero's stats. See "Stat rows" on [/ui-kit](/ui-kit).
+
 ## 0.16.2 — One look for every button (2026-12-04) ✅
 
 - **Army page is shorter.** The "Your army in battle order" row under the columns is gone: the tier columns

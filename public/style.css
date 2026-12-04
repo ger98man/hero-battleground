@@ -184,10 +184,7 @@ main.login { max-width: 420px; margin: 0 auto; padding: 48px 16px; }
 .stat-list { display: flex; flex-direction: column; }
 .stat-row { display: flex; align-items: center; gap: 10px; padding: 5px 4px; border-bottom: 1px solid rgba(58, 45, 27, .6); }
 .stat-row:last-child { border-bottom: 0; }
-.stat-icon {
-  width: 28px; height: 28px; display: grid; place-items: center; font-size: 15px; border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #3a2d1b, #120e0a); border: 1px solid var(--gold-dark);
-}
+/* .stat-icon lives in ui-kit.css */
 .stat-name { flex: 1; font-size: 16px; }
 .stat-row b { font-family: var(--font-head); font-size: 22px; color: var(--gold-hi); min-width: 34px; text-align: right; }
 .vitals { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
@@ -636,7 +633,7 @@ body:not(.battle-page) .bar, body:not(.battle-page) .xp { background: #3a2c1c; }
 .char-info .xp { margin: 2px 0 6px; }
 .char-stats { border-left: 1px solid var(--line); padding-left: 14px; }
 .stat-list.compact .stat-row { padding: 3px 2px; border-bottom: 1px dashed var(--line); }
-.stat-list.compact .stat-icon { width: 24px; height: 24px; font-size: 13px; background: radial-gradient(circle at 40% 35%, #fff6dc, #e2cc96); }
+.stat-list.compact .stat-icon { font-size: 15px; }
 .stat-list.compact .stat-name { font-size: 14px; }
 .stat-list.compact .stat-row b { font-size: 18px; }
 .char-relic { border-left: 1px solid var(--line); padding-left: 14px; display: flex; flex-direction: column; gap: 6px; }
@@ -893,7 +890,6 @@ body:not(.battle-page) .col-portrait { background: radial-gradient(circle at 50%
 .unit-view .tags { justify-content: center; }
 .uv-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; }
 .vstat { display: flex; align-items: center; gap: 6px; padding: 3px 2px; border-bottom: 1px dotted var(--line); font-size: 13.5px; }
-.vstat .stat-icon { width: 18px; text-align: center; }
 .vstat .stat-name { flex: 1; color: var(--muted); }
 .vstat b { white-space: nowrap; }
 .vstat b small { color: var(--green); font-size: 11px; }
