@@ -3,6 +3,15 @@
 Everything that changes in the game is recorded here. Newest entries first.
 The 🧪 mark means an update is being prepared and isn't out yet.
 
+## 0.16.1 — Every move saved, play from anywhere (2026-12-04) ✅
+
+- **Each turn is saved on the server as it happens.** Reload, open a new window or pick up your phone:
+  the battle continues exactly where it was.
+- **Your open tabs stay in sync**, in bot battles too (before, only PvP did): moves made in one tab play in the
+  others, a new battle opens in every tab, and a tab you return to catches up.
+- **Replays go turn by turn**: every hero or stack turn is its own step, so ◀◀ / ▶▶ move one turn at a time.
+- Replays are stored more compactly (each turn is added on its own instead of rewriting the whole record).
+
 ## 0.16.0 — Battle history and replays (2026-12-04) ✅
 
 - New **Battles** page (top menu, and "Battle history" under Services on the hero page): every battle you fought, bot and PvP, newest first, with the result,

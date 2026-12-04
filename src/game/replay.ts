@@ -4,9 +4,10 @@
  * from the previous position to the new one. Positions are rebuilt by applying the patches in order, so
  * a replay does not depend on the battle rules of the moment: later balance changes do not alter it.
  *
- * Pure logic, no DB. Stored in `battles.replay` (JSONB); steps are appended with SQL.
+ * Pure logic, no DB. The start is stored in `battles.replay`, each step in its own `battle_steps` row
+ * (append-only, written in the same transaction as the battle itself).
  */
-import type { BattleEvent, BattleState } from "./battle.js";
+import { watchTurnEnds, type BattleEvent, type BattleState } from "./battle.js";
 
 /** A JSON value. */
 type Json = null | boolean | number | string | Json[] | { [k: string]: Json };
@@ -31,6 +32,7 @@ export interface Replay {
   v: 1;
   /** Position at the start (without the PvP feed). */
   start: BattleState;
+  /** In the database the steps live in `battle_steps`; they are put here when a replay is loaded. */
   steps: ReplayStep[];
 }
 
@@ -92,21 +94,32 @@ export function startReplay(state: BattleState): Replay {
 }
 
 /**
- * Remembers the position before a change. Call `finish(events)` after the change to get the step
- * (null when nothing changed at all).
+ * Runs a change of the battle (an action, the bot's turns, a timeout) and returns it as replay steps:
+ * one step per actor turn (a hero or a stack), so a replay can go turn by turn even when one request
+ * played many turns. Steps where nothing happened are left out.
  */
-export function beginStep(state: BattleState) {
-  const before = positionOf(state);
-  const logBefore = state.logTotal ?? state.log.length;
-  return {
-    finish(events: BattleEvent[]): ReplayStep | null {
-      const patch = diff(before, positionOf(state));
-      const added = (state.logTotal ?? state.log.length) - logBefore;
-      const log = added > 0 ? state.log.slice(-added) : [];
-      if (!patch && !events.length && !log.length) return null;
-      return { events, patch, log };
-    },
+export function recordChange(state: BattleState, change: () => BattleEvent[]): { events: BattleEvent[]; steps: ReplayStep[] } {
+  const steps: ReplayStep[] = [];
+  let pos = positionOf(state);
+  let logTotal = state.logTotal ?? state.log.length;
+  let eventsDone = 0;
+  const cut = (events: BattleEvent[]) => {
+    const next = positionOf(state);
+    const total = state.logTotal ?? state.log.length;
+    const added = total - logTotal;
+    const step: ReplayStep = {
+      events: events.slice(eventsDone),
+      patch: diff(pos, next),
+      log: added > 0 ? state.log.slice(-added) : [],
+    };
+    if (step.patch || step.events.length || step.log.length) steps.push(step);
+    pos = next;
+    logTotal = total;
+    eventsDone = events.length;
   };
+  const events = watchTurnEnds(cut, change);
+  cut(events);
+  return { events, steps };
 }
 
 /** Every position of the replay: the start, then the position after each step, with the log so far. */

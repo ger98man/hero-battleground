@@ -672,11 +672,13 @@ $("again").onclick = async () => {
   render();
 })();
 
-// PvP: the opponent's moves arrive as "battle" events over the chat socket; polling is the fallback.
+// The server is the source of truth: every action is saved there at once, so the battle can be reloaded or
+// opened in another window or device. Changes made elsewhere (the PvP opponent's moves, or your own moves in
+// another tab) arrive as "battle" events over the chat socket and are played here; polling is the fallback.
 let refreshing = false;
 let refreshAgain = false;
 async function refresh() {
-  if (!battle || !isPvp() || replayMode) return;
+  if (!battle || replayMode) return;
   // An own action or a replay is running: look again right after it.
   if (refreshing || busy) { refreshAgain = true; return; }
   refreshing = true;
@@ -701,8 +703,14 @@ async function refresh() {
 }
 
 window.addEventListener("hb:ws", (e) => {
+  if (replayMode) return;
   if (e.detail.type === "battle" && battle && e.detail.battleId === battle.id) refresh();
+  // A new battle was started in another tab: show it here too.
+  // (Wait a moment: in the tab that pressed "Fight again" the new battle is about to arrive by itself.)
+  if (e.detail.type === "battle-start") setTimeout(() => { if (!battle || e.detail.battleId !== battle.id) location.reload(); }, 1500);
 });
+// Back to this tab after playing elsewhere: catch up.
+document.addEventListener("visibilitychange", () => { if (!document.hidden && battle?.state.status === "active") refresh(); });
 
 setInterval(() => {
   if (!battle || !isPvp() || battle.state.status !== "active") return;

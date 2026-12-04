@@ -8,7 +8,7 @@ import { pool } from "../db/pool.js";
 import { parseBuild } from "../game/build.js";
 import { getGuild, GUILD_RULES, GuildId } from "../game/guilds.js";
 import { createBattle, other, recordEvents, timeoutTurn, type BattleEvent, type BattleState, type Side } from "../game/battle.js";
-import { beginStep, startReplay, type ReplayStep } from "../game/replay.js";
+import { recordChange, startReplay, type ReplayStep } from "../game/replay.js";
 import { broadcastEvent, postSystemMessage, sendToUser } from "../realtime/chat.js";
 import {
   getHeroById,
@@ -59,31 +59,37 @@ export interface BattleRow {
   state: BattleState;
   rewards: Rewards | PvpRewards | null;
   turn_deadline: Date | null;
-  /** Replay steps made since the row was loaded, appended to `battles.replay` on save. Not a column. */
+  /** Replay steps made since the row was loaded, written to `battle_steps` on save. Not a column. */
   pendingSteps?: ReplayStep[];
 }
 
-/**
- * SQL that appends the steps in parameter `$n` (a JSON array) to the battle's replay.
- * Battles from before replays (replay IS NULL) stay without one.
- */
-export const appendReplaySql = (n: number) =>
-  `replay = CASE WHEN replay IS NULL THEN NULL ELSE jsonb_set(replay, '{steps}', (replay->'steps') || $${n}::jsonb) END`;
-
-/** Takes the pending replay steps of the row as the JSON parameter for `appendReplaySql`. */
-export function takeReplaySteps(row: BattleRow): string {
-  const steps = row.pendingSteps ?? [];
-  row.pendingSteps = [];
-  return JSON.stringify(steps);
+/** Runs a change of the battle and remembers it as replay steps (one per actor turn). */
+export function recordStep(row: BattleRow, change: () => BattleEvent[]): BattleEvent[] {
+  const { events, steps } = recordChange(row.state, change);
+  (row.pendingSteps ??= []).push(...steps);
+  return events;
 }
 
-/** Runs a change of the battle and remembers it as a replay step. */
-export function recordStep(row: BattleRow, change: () => BattleEvent[]): BattleEvent[] {
-  const step = beginStep(row.state);
-  const events = change();
-  const done = step.finish(events);
-  if (done) (row.pendingSteps ??= []).push(done);
-  return events;
+/**
+ * Appends the pending replay steps of the battle to `battle_steps`, numbered after the ones already saved.
+ * Call inside the transaction that holds the battle row locked. Battles from before replays get none.
+ */
+export async function saveReplaySteps(db: Db, battleId: number, steps: ReplayStep[]) {
+  if (!steps.length) return;
+  await db.query(
+    `INSERT INTO battle_steps (battle_id, seq, step)
+     SELECT b.id, COALESCE((SELECT max(seq) FROM battle_steps WHERE battle_id = b.id), 0) + s.ord, s.step
+       FROM battles b, jsonb_array_elements($2::jsonb) WITH ORDINALITY AS s(step, ord)
+      WHERE b.id = $1 AND b.replay IS NOT NULL`,
+    [battleId, JSON.stringify(steps)],
+  );
+}
+
+/** Saves the battle row's pending replay steps (see `saveReplaySteps`). */
+export async function flushReplaySteps(db: Db, row: BattleRow) {
+  const steps = row.pendingSteps ?? [];
+  row.pendingSteps = [];
+  await saveReplaySteps(db, row.id, steps);
 }
 
 export const BATTLE_COLUMNS =
@@ -111,16 +117,19 @@ export async function openChallengeOf(db: Db, heroId: number): Promise<number | 
   return rows[0]?.id ?? null;
 }
 
-async function userIdsOf(db: Db, heroIds: number[]): Promise<number[]> {
+export async function userIdsOf(db: Db, heroIds: number[]): Promise<number[]> {
   const { rows } = await db.query<{ user_id: number }>("SELECT user_id::int FROM heroes WHERE id = ANY($1)", [heroIds]);
   return rows.map((r) => r.user_id);
 }
 
-/** Tells both players' tabs that their battle changed, so they refetch it. */
+/**
+ * Tells the players' open tabs (any window or device) that their battle changed, so they refetch it.
+ * Bot battles too: the same player may have the battle open in another tab.
+ */
 export async function notifyBattle(row: BattleRow) {
-  if (row.mode !== "pvp") return;
   try {
-    for (const userId of await userIdsOf(pool, [row.hero_id, row.opponent_hero_id!])) {
+    const heroes = row.opponent_hero_id ? [row.hero_id, row.opponent_hero_id] : [row.hero_id];
+    for (const userId of await userIdsOf(pool, heroes)) {
       sendToUser(userId, { type: "battle", battleId: row.id });
     }
   } catch (err) {
@@ -323,10 +332,11 @@ export async function savePvp(client: PoolClient, row: BattleRow, newTurn: boole
   row.status = row.state.status;
   await client.query(
     `UPDATE battles SET state = $2, status = $3, rewards = $4, turn_deadline = $5, updated_at = now(),
-            finished_at = CASE WHEN $3 = 'active' THEN NULL ELSE now() END, ${appendReplaySql(6)}
+            finished_at = CASE WHEN $3 = 'active' THEN NULL ELSE now() END
       WHERE id = $1`,
-    [row.id, row.state, row.status, row.rewards, row.turn_deadline, takeReplaySteps(row)],
+    [row.id, row.state, row.status, row.rewards, row.turn_deadline],
   );
+  await flushReplaySteps(client, row);
 }
 
 export function announcePvpResult(row: BattleRow) {

@@ -96,6 +96,8 @@
       const msg = JSON.parse(e.data);
       // Game events (challenge list, battle updates) for the page scripts.
       window.dispatchEvent(new CustomEvent("hb:ws", { detail: msg }));
+      // A battle started in another tab or on another device: while it is on, it is the main screen everywhere.
+      if (msg.type === "battle-start" && !["/battle", "/replay"].includes(location.pathname)) location.assign("/battle");
       if (isBattle) {
         if (msg.type === "hello") ws.send(JSON.stringify({ type: "battle-history" }));
         if (msg.type === "battle-history") {

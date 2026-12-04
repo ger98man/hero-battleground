@@ -30,7 +30,7 @@ import { randomBuild, simpleBot } from "../game/bot.js";
 import { upgradeHeroSize } from "../game/upgrade.js";
 import { combatProfile } from "../game/build.js";
 import { defaultArmy, FACTIONS, type ArmyStack } from "../game/factions.js";
-import { postSystemMessage } from "../realtime/chat.js";
+import { postSystemMessage, sendToUser } from "../realtime/chat.js";
 import { getHeroByUser, grantGuildPoints, grantHeroBattleResult, heroProfile, heroTitle, type HeroRow } from "../services/heroes.js";
 import { getGuild, GUILD_RULES, GuildId } from "../game/guilds.js";
 import {
@@ -45,11 +45,11 @@ import {
   type BattleRow,
   type PvpRewards,
   type Rewards,
-  appendReplaySql,
+  flushReplaySteps,
   recordStep,
-  takeReplaySteps,
+  saveReplaySteps,
 } from "../services/pvp.js";
-import { beginStep, diff, replayPositions, startReplay, type Replay } from "../game/replay.js";
+import { diff, recordChange, replayPositions, startReplay, type Replay, type ReplayStep } from "../game/replay.js";
 
 export const battleRouter = Router();
 battleRouter.use(requireAuth);
@@ -191,10 +191,9 @@ battleRouter.post("/", async (req, res) => {
     },
   );
   const replay = startReplay(state);
-  const opening = beginStep(state);
-  const events = startBattle(state, simpleBot);
-  const firstStep = opening.finish(events);
-  if (firstStep) replay.steps.push(firstStep);
+  const { events, steps: openingSteps } = recordChange(state, () => startBattle(state, simpleBot));
+  // Other tabs of this player follow the battle through the event feed, like PvP.
+  recordEvents(state, events);
   const client = await pool.connect();
   try {
     await client.query("BEGIN");
@@ -209,7 +208,10 @@ battleRouter.post("/", async (req, res) => {
       `INSERT INTO battles AS b (hero_id, state, replay) VALUES ($1, $2, $3) RETURNING ${BATTLE_COLUMNS}`,
       [hero.id, state, JSON.stringify(replay)],
     );
+    await saveReplaySteps(client, rows[0].id, openingSteps);
     await client.query("COMMIT");
+    // The player's other tabs (windows, devices) switch to the battle too.
+    sendToUser(req.session.userId!, { type: "battle-start", battleId: rows[0].id });
     res.status(201);
     return sendBattle(res, rows[0], hero.id, events);
   } catch (err) {
@@ -297,6 +299,12 @@ battleRouter.get("/:id/replay", async (req, res) => {
     res.status(404).json({ error: row.status === "active" ? "The battle is still on" : "This battle was played before replays existed" });
     return;
   }
+  const { rows: stepRows } = await pool.query<{ step: ReplayStep }>(
+    "SELECT step FROM battle_steps WHERE battle_id = $1 ORDER BY seq",
+    [row.id],
+  );
+  // Replays saved in 0.16.0 kept their steps inside `replay`; they were moved to battle_steps by migration 009.
+  row.replay.steps = stepRows.map((r) => r.step);
   const side = sideOf(row, row.viewer);
   const frames = replayPositions(row.replay).map(({ state }) => {
     const { log: _log, ...s } = asSeenBy(state, side);
@@ -408,6 +416,7 @@ battleRouter.post("/:id/action", async (req, res) => {
     let events: BattleEvent[];
     try {
       events = recordStep(row, () => applyPlayerAction(row.state, action, simpleBot));
+      recordEvents(row.state, events);
     } catch (err) {
       await client.query("ROLLBACK");
       if (err instanceof BattleError) {
@@ -424,16 +433,18 @@ battleRouter.post("/:id/action", async (req, res) => {
 
     await client.query(
       `UPDATE battles SET state = $2, status = $3, rewards = $4, updated_at = now(),
-              finished_at = CASE WHEN $3 = 'active' THEN NULL ELSE now() END, ${appendReplaySql(5)}
+              finished_at = CASE WHEN $3 = 'active' THEN NULL ELSE now() END
         WHERE id = $1`,
-      [row.id, row.state, row.status, row.rewards, takeReplaySteps(row)],
+      [row.id, row.state, row.status, row.rewards],
     );
+    await flushReplaySteps(client, row);
     await client.query("COMMIT");
     if (row.state.status !== "active") {
       const { player, bot } = row.state.units;
       const [winner, loser] = row.state.status === "won" ? [player, bot] : [bot, player];
       void postSystemMessage(`${winner.name} defeated ${loser.name} (bot battle)`);
     }
+    void notifyBattle(row);
     return sendBattle(res, row, hero.id, events);
   } catch (err) {
     await client.query("ROLLBACK").catch(() => {});

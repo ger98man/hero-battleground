@@ -1016,8 +1016,23 @@ function startActorTurn(state: BattleState, id: string, events: BattleEvent[]): 
   return st ? startStackTurn(state, st, events) : false;
 }
 
-function endTurn(state: BattleState, id: string) {
+/** Called after every finished actor turn with the events so far (set by replay recording, see replay.ts). */
+let turnEndHook: ((events: BattleEvent[]) => void) | null = null;
+
+/** Lets the replay recorder see the battle after each actor's turn while `run` works. */
+export function watchTurnEnds<T>(hook: (events: BattleEvent[]) => void, run: () => T): T {
+  const before = turnEndHook;
+  turnEndHook = hook;
+  try {
+    return run();
+  } finally {
+    turnEndHook = before;
+  }
+}
+
+function endTurn(state: BattleState, id: string, events: BattleEvent[]) {
   state.nextTime[id] = (state.nextTime[id] ?? 0) + actorTurnLength(state, id);
+  turnEndHook?.(events);
 }
 
 // ---------- Stack actions ----------
@@ -1197,7 +1212,7 @@ export function applyPlayerAction(state: BattleState, action: BattleAction, botT
   else id = takeAction(state, "player", action, rng, events);
   // One action per turn: whatever the actor did, its turn is over.
   if (state.status !== "active") return events;
-  endTurn(state, id);
+  endTurn(state, id, events);
   advance(state, botTurn, rng, events);
   return events;
 }
@@ -1208,7 +1223,7 @@ export function startBattle(state: BattleState, botTurn: BotTurn, rng: Rng = Mat
   if (state.status === "active" && state.turn === "bot") {
     const first = activeActor(state);
     playBot(state, botTurn, rng, events);
-    endTurn(state, first);
+    endTurn(state, first, events);
     advance(state, botTurn, rng, events);
   }
   return events;
@@ -1246,7 +1261,7 @@ function advance(state: BattleState, botTurn: BotTurn, rng: Rng, events: BattleE
     if (canAct && actorSide(state, next) === "player") return;
     if (canAct) playBot(state, botTurn, rng, events);
     if (state.status !== "active") return;
-    endTurn(state, next);
+    endTurn(state, next, events);
   }
 }
 
@@ -1269,7 +1284,7 @@ export function applySideAction(state: BattleState, side: Side, action: BattleAc
   else id = takeAction(state, side, action, rng, events);
   // One action per turn: whatever the actor did, its turn is over.
   if (state.status !== "active") return events;
-  endTurn(state, id);
+  endTurn(state, id, events);
   advancePvp(state, events);
   return events;
 }
@@ -1280,7 +1295,7 @@ export function timeoutTurn(state: BattleState): BattleEvent[] {
   const events: BattleEvent[] = [];
   const id = activeActor(state);
   log(state, `${actorName(state, id)}: turn time is up.`);
-  endTurn(state, id);
+  endTurn(state, id, events);
   advancePvp(state, events);
   return events;
 }
@@ -1291,6 +1306,6 @@ function advancePvp(state: BattleState, events: BattleEvent[]) {
     const next = pickNextActor(state);
     if (startActorTurn(state, next, events)) return;
     if (state.status !== "active") return;
-    endTurn(state, next);
+    endTurn(state, next, events);
   }
 }

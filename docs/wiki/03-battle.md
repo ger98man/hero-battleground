@@ -9,6 +9,10 @@
   and talents (by the same rules as for players). Bot stats are counted separately from PvP.
 - A hero can only have one battle at a time. If you close the tab, the battle is saved
   and opens the next time you log in.
+- ✅ (since 0.16.1) **Every move is saved on the server the moment it happens.** Reload the page, open the game
+  in another window, or switch to another device, and the battle continues exactly where it was.
+  All your open tabs follow the battle live: a move made in one tab plays in the others, a battle started in
+  one tab opens in the others, and a tab you come back to catches up at once.
 - Battles started before the "Classes" update are closed with no reward.
 
 ## The field
@@ -197,8 +201,8 @@ and the Warrior relic (+10%): 1.7 × 1.5 × 13 × 1.25 ≈ **41** (37 to 46 beca
 - Replay controls: ⏮ from the start, ◀◀ step back, ▶ / ⏸ play and pause (Space), ▶▶ step forward (→),
   speed 1× / 2× / 4× / no animations, and a slider to jump to any moment. The log on the right grows as
   the replay goes. Clicking the field skips the current animation.
-- One replay step is one change of the battle: your action together with everything the enemy did until your next
-  turn (in PvP: each player's action, and a turn that ran out of time).
+- ✅ (since 0.16.1) **One replay step is one turn of one actor** (a hero or a stack), the same order you saw in
+  the turn queue. A turn that ran out of time in PvP is a step too.
 - Replays are kept for every battle played from 0.16.0 on. Older battles stay in the list but have no replay.
 - Only the two participants can watch a battle. While you are in a battle, the battle stays your main screen,
   so the history opens after it ends.

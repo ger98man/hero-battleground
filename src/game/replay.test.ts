@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { applyPlayerAction, applySideAction, createBattle, startBattle, timeoutTurn, type BattleState, type Fighter } from "./battle.js";
+import { applyPlayerAction, applySideAction, createBattle, startBattle, timeoutTurn, type BattleEvent, type BattleState, type Fighter } from "./battle.js";
 import { randomBuild, simpleBot } from "./bot.js";
 import { combatProfile } from "./build.js";
 import { defaultArmy, FactionId } from "./factions.js";
-import { applyPatch, beginStep, diff, replayPositions, startReplay, type Replay } from "./replay.js";
+import { applyPatch, diff, recordChange, replayPositions, startReplay, type Replay } from "./replay.js";
 
 function seeded(seed: number) {
   return () => {
@@ -26,11 +26,11 @@ const position = (s: BattleState) => {
   return rest;
 };
 
-function record(replay: Replay, state: BattleState, change: () => unknown) {
-  const step = beginStep(state);
-  const events = change() as never[];
-  const done = step.finish(events);
-  if (done) replay.steps.push(JSON.parse(JSON.stringify(done)));
+let requests = 0;
+function record(replay: Replay, state: BattleState, change: () => BattleEvent[]) {
+  requests++;
+  const { steps } = recordChange(state, change);
+  replay.steps.push(...JSON.parse(JSON.stringify(steps)));
 }
 
 test("diff / applyPatch round-trip nested objects and arrays", () => {
@@ -46,11 +46,14 @@ test("a bot battle replay rebuilds every position and ends at the final one", ()
     const rng = seeded(seed);
     const state = createBattle(fighter("P", FactionId.Dawn, 5, rng), fighter("B", FactionId.Rot, 5, rng), rng);
     const replay = startReplay(state);
+    requests = 0;
     record(replay, state, () => startBattle(state, simpleBot, rng));
     for (let i = 0; i < 500 && state.status === "active"; i++) {
       record(replay, state, () => applyPlayerAction(state, { type: "auto" }, simpleBot, rng));
     }
     assert.notEqual(state.status, "active");
+    // One step per actor turn: many more steps than requests.
+    assert.ok(replay.steps.length > requests * 2, `${replay.steps.length} steps for ${requests} requests`);
     // Stored as JSON, read back.
     const stored = JSON.parse(JSON.stringify(replay)) as Replay;
     const positions = replayPositions(stored);
