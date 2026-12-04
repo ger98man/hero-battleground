@@ -919,8 +919,16 @@ body:not(.battle-page) .col-portrait { background: radial-gradient(circle at 50%
 .history-mode { font-weight: 700; }
 .history-action a { text-decoration: none; white-space: nowrap; }
 #history-more { margin-top: 10px; }
+
+/* ---------- live battles (live.html) ---------- */
+.live-intro { margin: 0 0 8px; font-size: 14px; }
+.live-item { grid-template-columns: 48px minmax(0, 1fr) 48px auto; }
+.live-vs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.live-hp { display: inline-block; vertical-align: middle; width: 48px; height: 5px; border-radius: 3px; background: rgba(0, 0, 0, .15); overflow: hidden; }
+.live-hp i { display: block; height: 100%; background: #3f8f3a; }
 @media (max-width: 560px) {
   .history-item { grid-template-columns: 40px minmax(0, 1fr); }
   .history-face { width: 40px; height: 40px; }
   .history-action { grid-column: 1 / -1; justify-self: end; }
+  .live-item { grid-template-columns: 40px minmax(0, 1fr) 40px; }
 }

@@ -91,6 +91,8 @@
     connState = "connecting…";
     renderStatus();
     ws = new WebSocket(`${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws`);
+    // Page scripts can send game messages over the same socket (e.g. the spectator screen subscribing to a battle).
+    window.hbWsSend = (payload) => { if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify(payload)); };
     ws.onopen = () => { connState = ""; retryMs = 1000; window.hbOnlineLive = true; renderStatus(); };
     ws.onmessage = (e) => {
       const msg = JSON.parse(e.data);

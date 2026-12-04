@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hero Battleground — Watching a battle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/ui-kit.css">
+  <link rel="stylesheet" href="/social.css">
+  <link rel="stylesheet" href="/battle.css">
+</head>
+<body class="battle-page replay-page" data-spectate>
+<div class="bf no-bottom">
+  <header class="bf-top">
+    <div class="side-card" id="panel-player"></div>
+    <div class="bf-center">
+      <div class="queue" id="queue" title="Turn order by initiative"></div>
+      <div class="bf-controls">
+        <div class="replay-bar">
+          <a class="btn btn-sm" href="/live" title="Back to live battles">← Live</a>
+          <span class="replay-title" id="sp-title">👁 Spectating</span>
+        </div>
+        <div class="round" id="round"></div>
+        <div class="tools">
+          <button type="button" class="btn btn-sm" id="speed" title="Battle animation speed">▶ 1×</button>
+          <button type="button" class="btn btn-sm" id="side-toggle" title="Log and chat">📜</button>
+        </div>
+      </div>
+    </div>
+    <div class="side-card right" id="panel-bot"></div>
+  </header>
+
+  <div class="bf-mid">
+    <div class="board" id="board"><div class="grid-wrap" id="grid-wrap"><div class="grid" id="grid"></div><div class="fx" id="fx"></div></div>
+      <div class="board-hint"><span class="hint" id="hint">Loading the battle…</span><span class="error" id="error"></span></div></div>
+    <aside class="bf-side" id="bf-side">
+      <div class="side-tabs">
+        <button type="button" data-pane="log" class="active">Log</button>
+        <button type="button" data-pane="chat">General chat</button>
+      </div>
+      <div class="side-pane log" id="log"></div>
+      <div class="side-pane chat-pane hidden" id="chat-slot"></div>
+    </aside>
+  </div>
+</div>
+
+<div class="modal hidden" id="result">
+  <div class="modal-box result-box">
+    <h2 class="panel-title" id="result-title"></h2>
+    <div id="result-body"></div>
+    <div class="row gap">
+      <button type="button" id="again" class="btn btn-primary">Live battles</button>
+      <button type="button" class="link" id="result-close">Close</button>
+      <button type="button" class="link" id="to-hero">To main page</button>
+    </div>
+  </div>
+</div>
+<script src="/models.js"></script>
+<script src="/battle.js"></script>
+<script src="/chat.js"></script>
+</body>
+</html>

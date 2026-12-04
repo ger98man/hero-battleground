@@ -81,6 +81,10 @@ body.battle-page {
   box-shadow: none; text-shadow: none; cursor: not-allowed; transform: none; opacity: 1;
 }
 
+/* Links styled as buttons keep the button's text colour (style.css colours links with `body:not(.battle-page) a`). */
+body a:is(.btn, .btn-primary, .btn-secondary, .btn-danger, .btn-ghost, .button-link, .btn-fight) { color: var(--btn-fg); }
+body a:is(.btn, .btn-primary, .btn-secondary, .btn-danger, .btn-ghost, .button-link, .btn-fight):hover { color: var(--btn-hover-fg); }
+
 /* Variants */
 .btn-secondary { /* the base look; kept as an explicit name */ }
 .btn-primary, .btn-fight, form button[type=submit] {

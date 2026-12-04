@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hero Battleground — Live battles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/ui-kit.css">
+  <link rel="stylesheet" href="/social.css">
+</head>
+<body class="fit">
+<header class="topbar" id="topbar" data-page="live"></header>
+<main class="page">
+  <section class="panel history">
+    <h2 class="panel-title">Live battles</h2>
+    <p class="muted live-intro">Battles going on right now. Watch any of them as a spectator: you see the field and the log, but cannot act.</p>
+    <div class="row wrap history-filters" role="group" aria-label="Show battles">
+      <button type="button" class="btn btn-sm on" data-filter="all">All</button>
+      <button type="button" class="btn btn-sm" data-filter="pvp">PvP</button>
+      <button type="button" class="btn btn-sm" data-filter="bot">Vs bots</button>
+    </div>
+    <ul class="history-list" id="live-list"></ul>
+    <p class="muted hidden" id="live-empty">No battles right now. Check back later, or start one yourself.</p>
+    <p class="error" id="error"></p>
+  </section>
+  <section class="chat-slot" id="chat-slot"></section>
+</main>
+<script src="/topbar.js"></script>
+<script src="/models.js"></script>
+<script src="/live.js"></script>
+<script src="/online.js"></script>
+<script src="/chat.js"></script>
+</body>
+</html>

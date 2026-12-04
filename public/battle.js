@@ -13,6 +13,9 @@ const distFromHero = (u, x, y) => {
 const AUTO_KEY = "hb.autoBattle";
 /** The replay page (replay.html, <body data-replay>) reuses this screen to watch a finished battle. */
 const replayMode = "replay" in document.body.dataset;
+/** The spectator page (watch.html, <body data-spectate>) shows someone else's live battle, read-only. */
+const spectateMode = "spectate" in document.body.dataset;
+const spectateId = spectateMode ? new URLSearchParams(location.search).get("id") ?? "" : "";
 /** Binds a handler if the page has the element (the replay page has no live battle controls). */
 const on = (id, fn) => { const el = $(id); if (el) el.onclick = fn; };
 
@@ -35,7 +38,7 @@ const isHeroId = (id) => id === "player" || id === "bot";
 const stacks = () => (battle.state.stacks ?? []).filter((st) => st.count > 0);
 const stackById = (id) => (battle.state.stacks ?? []).find((st) => st.id === id);
 const activeStack = () => (isHeroId(battle.active) ? null : stackById(battle.active));
-const myTurn = () => !replayMode && !playing && battle.state.status === "active" && battle.state.turn === "player";
+const myTurn = () => !replayMode && !spectateMode && !playing && battle.state.status === "active" && battle.state.turn === "player";
 
 // ---------- figures ----------
 const unitDefs = new Map();
@@ -91,7 +94,9 @@ function secondsLeft() {
 function renderRound() {
   const s = battle.state;
   const left = s.status === "active" ? secondsLeft() : null;
-  const whose = s.status !== "active" ? "" : s.turn === "player" ? "your turn" : isPvp() ? "opponent's turn" : "enemy's turn";
+  const whose = s.status !== "active" ? ""
+    : spectateMode ? `${esc(s.units[s.turn].name)}'s turn`
+      : s.turn === "player" ? "your turn" : isPvp() ? "opponent's turn" : "enemy's turn";
   $("round").innerHTML = `<div class="round-title">Round ${s.round}</div><div class="round-sub">${whose}` +
     (left === null ? "" : `<span class="turn-timer ${left <= 10 ? "low" : ""}">⏱ ${left} s</span>`) + `</div>`;
 }
@@ -188,6 +193,11 @@ function renderGrid() {
 /** Hero skills (top centre), floating hint over the field and the control buttons. */
 function renderBottom() {
   if (replayMode) return renderReplayControls();
+  if (spectateMode) {
+    $("hint").textContent = playing ? "Click the field to skip the animation."
+      : battle.state.status === "active" ? `Watching live: ${battle.state.units[battle.state.turn].name}'s side is moving…` : "The battle is over.";
+    return;
+  }
   const s = battle.state;
   const st = activeStack();
   const mine = myTurn();
@@ -222,6 +232,10 @@ function render() {
   log.innerHTML = battle.state.log.map((l) => `<div>${esc(l)}</div>`).join("");
   log.scrollTop = log.scrollHeight;
   if (replayMode) return;
+  if (spectateMode) {
+    if (battle.state.status !== "active") showResult();
+    return;
+  }
   if (battle.state.status !== "active") {
     setAuto(false);
     showResult();
@@ -629,7 +643,15 @@ document.querySelector(".side-tabs").onclick = (e) => {
 $("side-toggle").onclick = () => $("bf-side").classList.toggle("open");
 
 function showResult() {
-  if (!$("result").classList.contains("hidden")) return;
+  if (!$("result").classList.contains("hidden") || resultClosed) return;
+  if (spectateMode) {
+    const { player, bot } = battle.state.units;
+    const [winner, loser] = battle.state.status === "won" ? [player, bot] : [bot, player];
+    $("result-title").textContent = `${winner.name} wins!`;
+    $("result-body").innerHTML = `<p>${esc(loser.name)} is defeated in round ${battle.state.round}.</p>`;
+    $("result").classList.remove("hidden");
+    return;
+  }
   const won = battle.state.status === "won";
   $("again").classList.toggle("hidden", isPvp());
   $("result-title").textContent = won ? "Victory!" : "Defeat";
@@ -641,8 +663,11 @@ function showResult() {
   $("result").classList.remove("hidden");
 }
 
+let resultClosed = false;
+on("result-close", () => { resultClosed = true; $("result").classList.add("hidden"); });
 $("to-hero").onclick = () => location.assign("/hero");
 $("again").onclick = async () => {
+  if (spectateMode) return location.assign("/live");
   try {
     const data = await api("/api/battle", {});
     setBattle(data.battle);
@@ -655,8 +680,43 @@ $("again").onclick = async () => {
   }
 };
 
+/** Where this screen reads the battle: the player's own battle, or the spectator view of another one. */
+const battleUrl = (since) => spectateMode
+  ? `/api/battle/${encodeURIComponent(spectateId)}/watch${since === undefined ? "" : `?since=${since}`}`
+  : `/api/battle/${battle.id}${since === undefined ? "" : `?since=${since}`}`;
+
+/** Spectator: ask the server to send this tab "battle" events of the watched battle (again after a reconnect). */
+function subscribeWatch() {
+  if (spectateMode && battle) window.hbWsSend?.({ type: "watch", battleId: battle.id });
+}
+
 (async () => {
   if (replayMode) return;
+  if (spectateMode) {
+    try {
+      const [catalog, data] = await Promise.all([api("/api/factions").catch(() => ({ factions: [] })), api(battleUrl())]);
+      // Your own battle opens on the Battle screen, where you can act.
+      if (data.own && data.battle.state.status === "active") return location.assign("/battle");
+      factions = catalog.factions;
+      for (const f of factions) for (const t of f.tiers) for (const u of t.units) unitDefs.set(u.id, { unit: u, faction: f });
+      setBattle(data.battle);
+      hbPreloadAnims(figureIdsOf(data.battle.state));
+      lastSeq = data.battle.eventSeq ?? 0;
+      const { player, bot } = data.battle.state.units;
+      document.title = `Hero Battleground — Watching ${player.name} vs ${bot.name}`;
+      $("sp-title").textContent = `👁 ${data.battle.mode === "pvp" ? "PvP 1×1" : "Vs bot"} · spectating`;
+      subscribeWatch();
+      render();
+    } catch (err) {
+      $("hint").textContent = "";
+      $("error").textContent = `${err.message}. `;
+      const back = document.createElement("a");
+      back.href = "/live";
+      back.textContent = "Back to live battles";
+      $("error").appendChild(back);
+    }
+    return;
+  }
   try { auto = sessionStorage.getItem(AUTO_KEY) === "1"; } catch {}
   const params = new URLSearchParams(location.search);
   const [catalog, data] = await Promise.all([
@@ -684,7 +744,7 @@ async function refresh() {
   refreshing = true;
   busy = true;
   try {
-    const data = await api(`/api/battle/${battle.id}?since=${lastSeq}`);
+    const data = await api(battleUrl(lastSeq));
     const before = JSON.stringify(battle.state);
     if (JSON.stringify(data.battle.state) !== before) {
       // The opponent's moves are played in order before the new position is drawn.
@@ -705,6 +765,8 @@ async function refresh() {
 window.addEventListener("hb:ws", (e) => {
   if (replayMode) return;
   if (e.detail.type === "battle" && battle && e.detail.battleId === battle.id) refresh();
+  if (e.detail.type === "hello") subscribeWatch();
+  if (spectateMode) return;
   // A new battle was started in another tab: show it here too.
   // (Wait a moment: in the tab that pressed "Fight again" the new battle is about to arrive by itself.)
   if (e.detail.type === "battle-start") setTimeout(() => { if (!battle || e.detail.battleId !== battle.id) location.reload(); }, 1500);
@@ -721,3 +783,7 @@ setInterval(() => {
 setInterval(() => {
   if (battle && isPvp() && battle.state.status === "active" && battle.state.turn !== "player") refresh();
 }, 4000);
+// Spectators: a slow poll in case a socket event was missed (the socket brings changes at once).
+setInterval(() => {
+  if (spectateMode && battle?.state.status === "active" && !document.hidden) refresh();
+}, 8000);

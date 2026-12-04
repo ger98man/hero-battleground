@@ -204,8 +204,25 @@ and the Warrior relic (+10%): 1.7 × 1.5 × 13 × 1.25 ≈ **41** (37 to 46 beca
 - ✅ (since 0.16.1) **One replay step is one turn of one actor** (a hero or a stack), the same order you saw in
   the turn queue. A turn that ran out of time in PvP is a step too.
 - Replays are kept for every battle played from 0.16.0 on. Older battles stay in the list but have no replay.
-- Only the two participants can watch a battle. While you are in a battle, the battle stays your main screen,
-  so the history opens after it ends.
+- Only the two participants can watch the replay of a finished battle. While you are in a battle, the battle
+  stays your main screen, so the history opens after it ends.
+
+## Watching live battles ✅ In game (since 0.17.0)
+
+- The **Live** page (top menu) lists every battle going on right now, PvP and against bots, newest first.
+  Each line shows both heroes (portrait, name, level and a health bar), the mode, the current round, when it
+  started and how many spectators are watching. Filters: **All**, **PvP** or **Vs bots**. The list updates by
+  itself when a battle starts or ends.
+- A bot battle where nobody has moved for **30 minutes** is not listed (the player has left it).
+- **👁 Watch** opens the battle as a **spectator**, in real time: the same field, turn queue, health, armor,
+  mana, effects, turn timer and log the fighters see, with the same animations. The left side is the hero who
+  started the battle (in PvP, the author of the challenge).
+- Spectators can't act: no skills, no moves, nothing to click on the field except skipping an animation.
+  They see nothing the fighters don't both see (no possible moves or targets of the side that is moving),
+  and the **battle chat stays private** to the two fighters. The General chat tab is there instead.
+- When the battle ends, spectators see who won. Your own battle is shown as "Your battle" in the list and
+  opens on the normal battle screen. While you are in a battle yourself, you can't watch others.
+- Animation speed (1× / 2× / no animations) works as in your own battle.
 
 ## The bot
 

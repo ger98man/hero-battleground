@@ -9,7 +9,7 @@ import { parseBuild } from "../game/build.js";
 import { getGuild, GUILD_RULES, GuildId } from "../game/guilds.js";
 import { createBattle, other, recordEvents, timeoutTurn, type BattleEvent, type BattleState, type Side } from "../game/battle.js";
 import { recordChange, startReplay, type ReplayStep } from "../game/replay.js";
-import { broadcastEvent, postSystemMessage, sendToUser } from "../realtime/chat.js";
+import { broadcastEvent, postSystemMessage, sendToUser, sendToWatchers } from "../realtime/chat.js";
 import {
   getHeroById,
   getHeroByUser,
@@ -132,9 +132,17 @@ export async function notifyBattle(row: BattleRow) {
     for (const userId of await userIdsOf(pool, heroes)) {
       sendToUser(userId, { type: "battle", battleId: row.id });
     }
+    // Spectators follow the battle live, and a finished battle leaves the list of live battles.
+    sendToWatchers(row.id, { type: "battle", battleId: row.id });
+    if (row.state.status !== "active") liveBattlesChanged();
   } catch (err) {
     console.error("battle notify failed", err);
   }
+}
+
+/** The list of live battles changed (a battle started or ended). Clients on the Live page refetch it. */
+export function liveBattlesChanged() {
+  broadcastEvent({ type: "live-battles" });
 }
 
 export function challengesChanged() {
@@ -283,6 +291,7 @@ export async function joinChallenge(userId: number, challengeId: number): Promis
     return { battleId, creatorUserId };
   });
   challengesChanged();
+  liveBattlesChanged();
   sendToUser(result.creatorUserId, { type: "battle-start", battleId: result.battleId });
   return result.battleId;
 }

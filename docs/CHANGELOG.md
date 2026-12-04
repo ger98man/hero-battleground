@@ -3,6 +3,14 @@
 Everything that changes in the game is recorded here. Newest entries first.
 The 🧪 mark means an update is being prepared and isn't out yet.
 
+## 0.17.0 — Watch live battles (2026-12-04) ✅
+
+- New **Live** page in the top menu: all battles going on right now, PvP and against bots, with both heroes,
+  their health, the round and how many people are watching. It updates by itself.
+- **👁 Watch** any of them as a spectator, in real time, with the same animations and log the fighters see.
+  Spectators can't act, see nothing hidden, and can't read the fighters' battle chat.
+- Buttons that are links (like "▶ Watch" on the Battles page) now show their text in the button colour.
+
 ## 0.16.3 — Everything on one screen (2026-12-04) ✅
 
 - **No more page scrolling on a computer screen.** The Hero, Army, Arena, Guilds, Battles and About pages now fill

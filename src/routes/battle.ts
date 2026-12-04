@@ -30,7 +30,7 @@ import { randomBuild, simpleBot } from "../game/bot.js";
 import { upgradeHeroSize } from "../game/upgrade.js";
 import { combatProfile } from "../game/build.js";
 import { defaultArmy, FACTIONS, type ArmyStack } from "../game/factions.js";
-import { postSystemMessage, sendToUser } from "../realtime/chat.js";
+import { postSystemMessage, sendToUser, watcherCount } from "../realtime/chat.js";
 import { getHeroByUser, grantGuildPoints, grantHeroBattleResult, heroProfile, heroTitle, type HeroRow } from "../services/heroes.js";
 import { getGuild, GUILD_RULES, GuildId } from "../game/guilds.js";
 import {
@@ -38,6 +38,7 @@ import {
   applyTimeout,
   BATTLE_COLUMNS,
   heroInBattle,
+  liveBattlesChanged,
   notifyBattle,
   openChallengeOf,
   savePvp,
@@ -86,15 +87,20 @@ function eventsSeenBy(events: BattleEvent[], side: Side): BattleEvent[] {
   });
 }
 
-/** What the client needs to draw the battle screen, from the viewing hero's side. */
-function battleView(row: BattleRow, heroId: number) {
+/**
+ * What the client needs to draw the battle screen, from the viewing hero's side.
+ * A spectator (`heroId` null) sees the battle from the left side (the bot battle's hero or the PvP
+ * challenge creator), with nothing they could act on: no reachable cells, targets or rewards.
+ */
+function battleView(row: BattleRow, heroId: number | null) {
   upgradeHeroSize(row.state);
-  const side = sideOf(row, heroId);
+  const spectator = heroId === null;
+  const side = spectator ? "player" : sideOf(row, heroId);
   const { feed: _feed, ...state } = row.state;
   const s = asSeenBy(state, side);
-  const rewards = row.mode === "pvp" ? ((row.rewards as PvpRewards | null)?.byHero[heroId] ?? null) : row.rewards;
+  const rewards = spectator ? null : row.mode === "pvp" ? ((row.rewards as PvpRewards | null)?.byHero[heroId] ?? null) : row.rewards;
   const player = s.units.player;
-  const myTurn = s.status === "active" && s.turn === "player";
+  const myTurn = !spectator && s.status === "active" && s.turn === "player";
   const stack = activeStack(s);
   const heroTurn = myTurn && !stack;
   const stackTurn = myTurn && stack ? stack : undefined;
@@ -103,6 +109,7 @@ function battleView(row: BattleRow, heroId: number) {
     mode: row.mode,
     status: s.status,
     rewards,
+    spectator,
     state: s,
     /** PvP: number of the last event, to ask for the ones after it (`?since=`). */
     eventSeq: row.state.eventSeq ?? 0,
@@ -117,7 +124,7 @@ function battleView(row: BattleRow, heroId: number) {
         ...sk,
         basic: i === 0,
         cooldownLeft: player.cooldowns[sk.id] ?? 0,
-        blocker: heroTurn ? skillBlocker(player, sk) : stackTurn ? "A stack is moving now" : "It's not your turn",
+        blocker: spectator ? "You are watching" : heroTurn ? skillBlocker(player, sk) : stackTurn ? "A stack is moving now" : "It's not your turn",
       };
     }),
     botSkills: s.units.bot.skills.map((id) => {
@@ -212,6 +219,7 @@ battleRouter.post("/", async (req, res) => {
     await client.query("COMMIT");
     // The player's other tabs (windows, devices) switch to the battle too.
     sendToUser(req.session.userId!, { type: "battle-start", battleId: rows[0].id });
+    liveBattlesChanged();
     res.status(201);
     return sendBattle(res, rows[0], hero.id, events);
   } catch (err) {
@@ -332,6 +340,74 @@ battleRouter.get("/:id/replay", async (req, res) => {
       log: step.log,
     })),
   });
+});
+
+/** A bot battle nobody touched for this long is not listed as live (the player left it). */
+const LIVE_IDLE_MINUTES = 30;
+const LIVE_LIMIT = 50;
+
+/**
+ * Battles going on right now, bot and PvP, newest first, for spectators.
+ * Abandoned bot battles (no move for LIVE_IDLE_MINUTES) are left out; PvP turns run out on their own.
+ */
+battleRouter.get("/live", async (req, res) => {
+  const hero = await getHeroByUser(req.session.userId!);
+  const unit = (side: string) =>
+    `b.state->'units'->'${side}'->>'name' AS ${side}_name, (b.state->'units'->'${side}'->>'level')::int AS ${side}_level,
+     b.state->'units'->'${side}'->>'className' AS ${side}_class, b.state->'units'->'${side}'->'figure' AS ${side}_figure,
+     (b.state->'units'->'${side}'->>'hp')::int AS ${side}_hp, (b.state->'units'->'${side}'->>'maxHp')::int AS ${side}_max_hp`;
+  const { rows } = await pool.query(
+    `SELECT b.id::int, b.mode, b.hero_id::int, b.opponent_hero_id::int, b.created_at,
+            (b.state->>'round')::int AS round, ${unit("player")}, ${unit("bot")}
+       FROM battles b
+      WHERE b.status = 'active' AND (b.state->>'version')::int = 2
+        AND (b.mode = 'pvp' OR b.updated_at > now() - make_interval(mins => $1))
+      ORDER BY b.id DESC LIMIT $2`,
+    [LIVE_IDLE_MINUTES, LIVE_LIMIT],
+  );
+  const fighter = (r: Record<string, unknown>, side: string) => ({
+    name: r[`${side}_name`],
+    level: r[`${side}_level`],
+    className: r[`${side}_class`],
+    figure: r[`${side}_figure`],
+    hp: r[`${side}_hp`],
+    maxHp: r[`${side}_max_hp`],
+  });
+  res.json({
+    battles: rows.map((r) => ({
+      id: r.id,
+      mode: r.mode,
+      createdAt: r.created_at,
+      rounds: r.round,
+      left: fighter(r, "player"),
+      right: fighter(r, "bot"),
+      spectators: watcherCount(r.id),
+      /** The viewer fights in this battle (they open it from the Battle screen, not as a spectator). */
+      own: Boolean(hero && (r.hero_id === hero.id || r.opponent_hero_id === hero.id)),
+    })),
+  });
+});
+
+/**
+ * A battle as a spectator sees it: anyone logged in, read-only, from the left side. Shows exactly
+ * what the fighters see on the field and in the log; the battle chat stays private to the fighters.
+ * `?since=N` also returns the events after N, so the spectator's screen can animate them.
+ */
+battleRouter.get("/:id/watch", async (req, res) => {
+  const { rows } = await pool.query<BattleRow & { own: boolean }>(
+    `SELECT ${BATTLE_COLUMNS},
+            EXISTS (SELECT 1 FROM heroes h WHERE h.user_id = $2 AND ${PARTICIPANT}) AS own
+       FROM battles b WHERE b.id = $1`,
+    [Number(req.params.id) || 0, req.session.userId],
+  );
+  const row = rows[0];
+  if (!row || !isCurrentFormat(row)) {
+    res.status(404).json({ error: "Battle not found" });
+    return;
+  }
+  const since = Number(req.query.since);
+  const events = Number.isInteger(since) && since >= 0 ? eventsSince(row.state, since) : [];
+  res.json({ battle: battleView(row, null), events, own: row.own, spectators: watcherCount(row.id) });
 });
 
 /** Current active battle, or null. */

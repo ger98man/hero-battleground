@@ -26,6 +26,8 @@ interface Player {
 interface Client extends WebSocket {
   player: Player;
   alive: boolean;
+  /** Battle this tab watches as a spectator, if any. */
+  watching?: number;
 }
 
 export interface ChatMessage {
@@ -41,6 +43,26 @@ export interface ChatMessage {
 /** userId -> open sockets. A player with several tabs counts once. */
 const online = new Map<number, Set<Client>>();
 const lastSentAt = new Map<number, number>();
+/** battleId -> sockets of spectators watching it (one battle per tab). */
+const watchers = new Map<number, Set<Client>>();
+
+function unwatch(ws: Client) {
+  if (ws.watching === undefined) return;
+  const set = watchers.get(ws.watching);
+  set?.delete(ws);
+  if (set && set.size === 0) watchers.delete(ws.watching);
+  ws.watching = undefined;
+}
+
+/** Game event to every spectator of a battle (e.g. the battle changed). */
+export function sendToWatchers(battleId: number, payload: { type: string; [key: string]: unknown }) {
+  for (const ws of watchers.get(battleId) ?? []) send(ws, payload);
+}
+
+/** How many tabs watch the battle as spectators now. */
+export function watcherCount(battleId: number): number {
+  return watchers.get(battleId)?.size ?? 0;
+}
 
 function send(ws: WebSocket, payload: unknown) {
   if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(payload));
@@ -242,14 +264,27 @@ async function onConnection(ws: Client, player: Player) {
     const set = online.get(player.userId);
     set?.delete(ws);
     if (set && set.size === 0) online.delete(player.userId);
+    unwatch(ws);
     schedulePresence();
   });
 
   ws.on("message", async (data) => {
-    let msg: { type?: string; text?: unknown; channel?: unknown };
+    let msg: { type?: string; text?: unknown; channel?: unknown; battleId?: unknown };
     try {
       msg = JSON.parse(String(data));
     } catch {
+      return;
+    }
+    // Spectator: this tab follows one battle ("battle" events arrive when it changes). Read-only.
+    if (msg.type === "watch") {
+      unwatch(ws);
+      const id = Number(msg.battleId);
+      if (Number.isInteger(id) && id > 0) {
+        ws.watching = id;
+        let set = watchers.get(id);
+        if (!set) watchers.set(id, (set = new Set()));
+        set.add(ws);
+      }
       return;
     }
     if (msg.type === "battle-history") {
