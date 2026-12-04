@@ -15,6 +15,10 @@
 
 - The field is 12 × 8 cells if the heroes have armies (10 × 7 without an army). You start on the left, the opponent on the right.
 - The battle screen always fits in one window, with no scrolling.
+- ✅ (since 0.14.4) There is **no bottom panel**: the field takes the whole height of the window.
+  Everything else sits in one row under the turn queue: your hero's skills (keys 1–9; dimmed when it isn't
+  your hero's turn), the round, and the buttons ⌛ End turn, ⚙ Auto battle, ▶ speed and 🏳 Surrender.
+  Hints ("Enemy is moving…", what a chosen skill does) and errors pop up over the bottom edge of the field.
 - There are rocks on the field. You can't walk through a rock.
 - ✅ The rocks are placed **mirror-symmetrically**, so both sides get the same cover and lines of fire.
 - Distance is counted in cells; **a diagonal = 1 cell**.
@@ -44,7 +48,7 @@
 
 ## Auto battle ✅ In game
 
-- The **"⚙ Auto battle"** button below "End turn" turns on the AI: it moves your hero and all your stacks
+- The **"⚙ Auto battle"** button (top row, next to ⌛ End turn) turns on the AI: it moves your hero and all your stacks
   (with the same tactics as the bot) until you press the button again. It works in PvP too.
 - While auto battle is on, the button glows green and clicks on the field do nothing.
 

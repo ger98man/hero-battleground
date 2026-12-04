@@ -3,6 +3,15 @@
 Everything that changes in the game is recorded here. Newest entries first.
 The 🧪 mark means an update is being prepared and isn't out yet.
 
+## 0.14.4 — Full-screen battlefield (2026-12-04) ✅
+
+- **The battle field now fills the whole window.** The bottom panel is gone: it repeated what the field
+  and the turn queue already show.
+- Your hero's skills, the round and the buttons (⌛ End turn, ⚙ Auto battle, ▶ speed, 🏳 Surrender) are now in
+  one slim row under the turn queue. Skills are dimmed while a stack or the enemy is acting.
+- Hints and errors pop up over the bottom edge of the field instead of taking a row of their own.
+- The screen also uses the full width of wide monitors.
+
 ## 0.14.3 — The Paladin gets his look (2026-12-04) ✅
 
 - The Order of Dawn hero **Paladin** is now drawn instead of a placeholder: a full figure on the battlefield,

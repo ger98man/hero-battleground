@@ -12,18 +12,29 @@
   <link rel="stylesheet" href="/battle.css">
 </head>
 <body class="battle-page" data-chat="battle">
-<div class="bf">
+<div class="bf no-bottom">
   <header class="bf-top">
     <div class="side-card" id="panel-player"></div>
     <div class="bf-center">
       <div class="queue" id="queue" title="Turn order by initiative"></div>
-      <div class="round" id="round"></div>
+      <div class="bf-controls">
+        <div class="skillbar" id="skillbar" title="Hero skills (keys 1–9)"></div>
+        <div class="round" id="round"></div>
+        <div class="tools">
+          <button type="button" class="small-btn" id="end-turn" title="End turn: skip this hero's or stack's action">⌛</button>
+          <button type="button" class="small-btn" id="auto" aria-pressed="false" title="The AI moves your hero and stacks until you turn it off">⚙ Auto battle</button>
+          <button type="button" class="small-btn" id="speed" title="Battle animation speed">▶ 1×</button>
+          <button type="button" class="small-btn" id="side-toggle" title="Log and battle chat">📜</button>
+          <button type="button" class="small-btn" id="surrender" title="Surrender">🏳</button>
+        </div>
+      </div>
     </div>
     <div class="side-card right" id="panel-bot"></div>
   </header>
 
   <div class="bf-mid">
-    <div class="board" id="board"><div class="grid-wrap" id="grid-wrap"><div class="grid" id="grid"></div><div class="fx" id="fx"></div></div></div>
+    <div class="board" id="board"><div class="grid-wrap" id="grid-wrap"><div class="grid" id="grid"></div><div class="fx" id="fx"></div></div>
+      <div class="board-hint"><span class="hint" id="hint"></span><span class="error" id="error"></span></div></div>
     <aside class="bf-side" id="bf-side">
       <div class="side-tabs">
         <button type="button" data-pane="log" class="active">Log</button>
@@ -34,23 +45,6 @@
     </aside>
   </div>
 
-  <footer class="bf-bottom">
-    <div class="actor-card" id="actor-card"></div>
-    <div class="action-panel">
-      <div class="economy" id="economy"></div>
-      <div class="skillbar" id="skillbar"></div>
-      <div class="hint-row"><span class="hint" id="hint"></span><span class="error" id="error"></span></div>
-    </div>
-    <div class="end-col">
-      <button type="button" id="end-turn" class="btn-end-turn"><span class="hourglass">⌛</span>End turn</button>
-      <div class="end-row">
-        <button type="button" class="small-btn" id="auto" aria-pressed="false" title="The AI moves your hero and stacks until you turn it off">⚙ Auto battle</button>
-        <button type="button" class="small-btn" id="speed" title="Battle animation speed">▶ 1×</button>
-        <button type="button" class="small-btn" id="side-toggle" title="Log and battle chat">📜</button>
-        <button type="button" class="small-btn" id="surrender" title="Surrender">🏳</button>
-      </div>
-    </div>
-  </footer>
 </div>
 
 <div class="modal hidden" id="result">

@@ -39,7 +39,7 @@ function figureOfHero(side) {
   if (h) return hbFigure(h, f);
   return `<span class="glyph">${side === "player" ? battle.skills[0].icon : battle.botSkills[0]?.icon ?? "⚔"}</span>`;
 }
-/** A hero's face for frames (side panels, queue, actor card); the battlefield keeps the full figure. */
+/** A hero's face for frames (side panels, queue); the battlefield keeps the full figure. */
 function portraitOfHero(side) {
   const fig = battle.state.units[side].figure;
   const f = fig && factions.find((x) => x.id === fig.faction);
@@ -149,40 +149,24 @@ function renderGrid() {
   grid.innerHTML = cells.join("");
 }
 
+/** Hero skills (top centre), floating hint over the field and the control buttons. */
 function renderBottom() {
   const s = battle.state;
-  const me = s.units.player;
   const st = activeStack();
   const mine = myTurn();
-  if (mine && st) {
-    $("actor-card").innerHTML = `<div class="actor-figure">${figureOfStack(st)}<span class="count">${st.count}</span></div>
-      <div class="actor-info"><b>${esc(st.name)}</b><div class="muted">stack's turn · ${st.ranged ? "shooter" : st.flyer ? "flyer" : "melee"}</div>
-      <div class="stack-stats"><span title="Attack">⚔ ${st.attack}</span><span title="Defense">🛡 ${st.defense}</span><span title="Damage">🗡 ${st.damage[0]}–${st.damage[1]}</span><span title="Speed">👣 ${st.speed}</span><span title="Health of the top creature">❤ ${st.hpTop}/${st.hpPer}</span></div></div>`;
-    $("economy").innerHTML = `<span title="One action per turn: move, or attack (walking up to the target first if needed). Either one ends the turn.">🟢 1 action: 👣 move or ⚔ attack</span>${st.retaliated ? "" : `<span title="Strikes back at the first melee attack">↩ Counter-attack</span>`}`;
-    $("skillbar").innerHTML = stacks().filter((x) => x.side === "player").map((x) => `<div class="army-card ${x.id === st.id ? "selected" : ""}" title="${esc(x.name)}">${figureOfStack(x)}<span class="count">${x.count}</span></div>`).join("");
-    $("hint").textContent = `Blue cells: move there. Red enemies: attack${st.ranged ? " (shot)" : ", walking up first if needed"}. One action per turn: a move or an attack ends the stack's turn.`;
-  } else {
-    $("actor-card").innerHTML = `<div class="actor-figure">${portraitOfHero("player")}</div>
-      <div class="actor-info"><b>${esc(me.name)}</b><div class="muted">${esc(me.className)} · lv. ${me.level}</div>
-      ${bar(me.hp, me.maxHp, "hp")}${bar(me.mana, me.maxMana, "mana")}</div>`;
-    $("economy").innerHTML = [
-      `<span title="One action per turn: move, attack or use a skill. Either one ends the turn.">🟢 1 action: move or skill</span>`,
-      `<span class="${me.reactionUsed ? "used" : ""}" title="Reaction on the enemy's turn (talents)">🟣 Reaction ${me.reactionUsed ? 0 : 1}/1</span>`,
-      `<span title="Move range">👣 ${me.moveRange}</span>`,
-    ].join("");
-    $("skillbar").innerHTML = battle.skills.map((k, i) => {
-      const title = `${k.name}${k.basic ? " (basic attack)" : ""}: ${k.description}\nTakes the turn's action, ${k.target === "self" ? "self" : `range ${k.range}`}, mana ${k.mana}${k.cooldown ? `, cooldown ${k.cooldown}` : ""}${k.blocker ? `\n${k.blocker}` : ""}`;
-      return `<button type="button" class="skill ${selectedSkill === k.id ? "selected" : ""} ${k.blocker ? "off" : ""} ${k.cost}" data-skill="${k.id}" title="${esc(title)}">
-        <span class="icon">${k.icon}</span><span class="key">${i + 1}</span>
-        ${k.cooldownLeft ? `<span class="cd">${k.cooldownLeft}</span>` : ""}${k.mana ? `<span class="cost">${k.mana}</span>` : ""}</button>`;
-    }).join("");
-    const skill = selectedSkill && battle.skills.find((k) => k.id === selectedSkill);
-    $("hint").textContent = !mine
-      ? (s.status === "active" ? (isPvp() ? "Opponent's turn…" : "Enemy is moving…") : "")
+  const heroTurn = mine && !st;
+  $("skillbar").classList.toggle("idle", !heroTurn);
+  $("skillbar").innerHTML = battle.skills.map((k, i) => {
+    const title = `${k.name}${k.basic ? " (basic attack)" : ""}: ${k.description}\nTakes the turn's action, ${k.target === "self" ? "self" : `range ${k.range}`}, mana ${k.mana}${k.cooldown ? `, cooldown ${k.cooldown}` : ""}${k.blocker ? `\n${k.blocker}` : ""}`;
+    return `<button type="button" class="skill ${selectedSkill === k.id ? "selected" : ""} ${k.blocker ? "off" : ""} ${k.cost}" data-skill="${k.id}" title="${esc(title)}">
+      <span class="icon">${k.icon}</span><span class="key">${i + 1}</span>
+      ${k.cooldownLeft ? `<span class="cd">${k.cooldownLeft}</span>` : ""}${k.mana ? `<span class="cost">${k.mana}</span>` : ""}</button>`;
+  }).join("");
+  const skill = heroTurn && selectedSkill && battle.skills.find((k) => k.id === selectedSkill);
+  $("hint").textContent = playing ? "Battle in progress… Click the field to skip the animation."
+    : !mine ? (s.status === "active" ? (isPvp() ? "Opponent's turn…" : "Enemy is moving…") : "")
       : skill ? `"${skill.name}": click a highlighted enemy (hero or stack); the hero walks up first if needed. Esc to cancel.`
-        : `One action per turn: move (blue cells), click a red enemy for a basic attack (walking up if needed), or use a skill 1–${battle.skills.length}.`;
-  }
-  if (playing) $("hint").textContent = "Battle in progress… Click the field to skip the animation.";
+        : "";
   $("end-turn").disabled = !mine || busy || auto;
   $("surrender").disabled = s.status !== "active";
   $("auto").classList.toggle("on", auto);
@@ -538,7 +522,7 @@ $("auto").onclick = () => { setAuto(!auto); scheduleAuto(); };
 
 // ---------- input ----------
 function selectSkill(id) {
-  if (activeStack()) return;
+  if (activeStack() || !myTurn()) return;
   const k = battle.skills.find((s) => s.id === id);
   if (!k) return;
   if (k.blocker) { $("error").textContent = k.blocker; return; }
