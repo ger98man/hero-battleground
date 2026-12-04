@@ -5,11 +5,17 @@ The 🧪 mark means an update is being prepared and isn't out yet.
 
 ## 0.16.0 — Battle history and replays (2026-12-04) ✅
 
-- New **Battles** page in the top menu: every battle you fought, bot and PvP, newest first, with the result,
+- New **Battles** page (top menu, and "Battle history" under Services on the hero page): every battle you fought, bot and PvP, newest first, with the result,
   the opponent, the date, the number of rounds and the XP and guild points you got. Filter by PvP or bots.
 - **Watch any battle again.** ▶ Watch replays a finished battle with the same animations, from your side.
   Play, pause, step forward or back, change the speed (up to 4×) or jump anywhere with the slider.
 - Replays are saved for battles played from now on; older battles are listed without a replay.
+
+## 0.14.7 — Shorter Services menu (2026-12-04) ✅
+
+- **⚔ Fight a bot** moved into the **Services** panel, at the top. The separate "Battles" panel is gone.
+- Removed duplicates from Services: **Recruit army** (the button is already under your army slots) and
+  **Factions and armies** (the same content is in "About the game").
 
 ## 0.15.3 — Big heroes in running battles too (2026-12-04) ✅
 

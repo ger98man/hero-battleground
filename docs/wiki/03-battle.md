@@ -188,7 +188,7 @@ and the Warrior relic (+10%): 1.7 × 1.5 × 13 × 1.25 ≈ **41** (37 to 46 beca
 
 ## Battle history and replays ✅ In game (since 0.16.0)
 
-- The **Battles** page (top menu) lists all your own battles, newest first: bot battles and PvP, won, lost
+- The **Battles** page (top menu, or "Battle history" under Services on the hero page) lists all your own battles, newest first: bot battles and PvP, won, lost
   or still going. Each line shows the result, the opponent (portrait, name, level, class), the mode, the date,
   how many rounds it lasted and what you got for it (hero XP and guild points).
 - Filters: **All**, **PvP** or **Vs bots**. 20 battles are shown at first; "Show older battles" loads more.

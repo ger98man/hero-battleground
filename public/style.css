@@ -706,7 +706,8 @@ body:not(.battle-page) .bar, body:not(.battle-page) .xp { background: #3a2c1c; }
 .char-army .slot, .char-army .slot.empty { border: 2px solid #7a5c2e; box-shadow: inset 0 0 0 1px #e0c27a; }
 .char-army .slot.empty { background: #fbf6e8; border-style: solid; }
 
-.side-panel .btn-fight { font-size: 20px; }
+.side-panel .btn-fight { font-size: 20px; margin-bottom: 10px; }
+.side-panel .error:empty { display: none; }
 .services { display: flex; flex-direction: column; gap: 2px; }
 .services a { display: flex; gap: 10px; align-items: center; padding: 5px 4px; font-size: 15px; text-decoration: underline; border-bottom: 1px dashed var(--line); }
 .services a span { width: 24px; text-align: center; text-decoration: none; }
