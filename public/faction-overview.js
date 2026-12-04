@@ -7,7 +7,7 @@
     <div class="faction-col" style="--fc:${f.color}">
       <div class="faction-banner"><span class="banner"></span>${esc(f.name)}</div>
       ${f.heroes.map((h) => `<div class="hero-row">
-        <div class="token">${hbFigure(h, f)}</div>
+        <div class="token">${hbPortrait(h, f)}</div>
         <div><b>${esc(h.name)}</b><div class="muted">Relic: <span class="relic-link" title="${esc(h.relic.description)}">${esc(h.relic.name)}</span></div></div>
       </div>`).join("")}
     </div>`).join("");

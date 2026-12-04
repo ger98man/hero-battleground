@@ -5,6 +5,7 @@
 Below are all faction heroes and troops with portraits, followed by detailed rules and tables.
 The portraits are mostly drawn placeholders for now, but each creature has its own silhouette: you can tell by the figure whether it is a beast, a rider, a skeleton or an engine.
 ✅ The first three tiers of the Order of Dawn already have real pictures and battle animations.
+✅ So does the Order of Dawn hero **Paladin**.
 
 ## How it works
 

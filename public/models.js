@@ -493,6 +493,8 @@
   };
 })();
 
+const stillOf = (id) => `/img/figures/${encodeURIComponent(id)}.png`;
+
 // Painted figures: public/img/figures/<id>.png (square portrait, see docs/art-prompts.md).
 // Until a file exists, the SVG placeholder above is drawn instead.
 (() => {
@@ -504,7 +506,7 @@
   window.hbFigure = (entity, faction) => {
     if (missing.has(entity.id)) return window.hbModel(entity.model, faction);
     registry.set(entity.id, { spec: entity.model, faction });
-    return `<img class="model figure" src="/img/figures/${encodeURIComponent(entity.id)}.png" alt="${esc(entity.name ?? "")}" data-figure="${esc(entity.id)}">`;
+    return `<img class="model figure" src="${stillOf(entity.id)}" alt="${esc(entity.name ?? "")}" data-figure="${esc(entity.id)}">`;
   };
 
   document.addEventListener("error", (e) => {
@@ -512,15 +514,38 @@
     const id = img instanceof HTMLImageElement ? img.dataset.figure : undefined;
     const entry = id && registry.get(id);
     if (!entry) return;
+    // A finished animation clip (models.js → hbAnimate) is not a missing picture: go back to the still one.
+    if (img.getAttribute("src")?.startsWith("blob:")) { img.src = stillOf(id); return; }
     missing.add(id);
     img.outerHTML = window.hbModel(entry.spec, entry.faction);
   }, true);
 })();
 
-// Painted animations: public/img/units/<id>/<kind>.gif (move, attack, crit, hit, death), only for units listed here.
+// Painted portraits (head and shoulders) for frames that show a face: public/img/portraits/<id>.png.
+// Only for ids listed here; everyone else, or a portrait that fails to load, shows the full figure.
+(() => {
+  const PORTRAITS = new Set(["dawn_paladin"]);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const registry = new Map();
+  window.hbPortrait = (entity, faction) => {
+    if (!PORTRAITS.has(entity.id)) return window.hbFigure(entity, faction);
+    registry.set(entity.id, { entity, faction });
+    return `<img class="model figure portrait-art" src="/img/portraits/${encodeURIComponent(entity.id)}.png" alt="${esc(entity.name ?? "")}" data-portrait="${esc(entity.id)}">`;
+  };
+  document.addEventListener("error", (e) => {
+    const img = e.target;
+    const entry = img instanceof HTMLImageElement && img.dataset.portrait ? registry.get(img.dataset.portrait) : undefined;
+    if (!entry) return;
+    PORTRAITS.delete(entry.entity.id);
+    img.outerHTML = window.hbFigure(entry.entity, entry.faction);
+  }, true);
+})();
+
+// Painted animations: public/img/units/<id>/<kind>.gif (move, attack, crit, hit, death), only for heroes and units listed here.
 // hbAnimate(root, unitId, kind) swaps the painted figure inside `root` to the clip and returns { ms, done }.
 (() => {
   const ANIMS = {
+    dawn_paladin: ["move", "attack", "crit", "hit", "death"],
     dawn_footman: ["move", "attack", "crit", "hit", "death"],
     dawn_rifleman: ["move", "attack", "crit", "hit", "death"],
     dawn_priest: ["attack", "crit", "hit"],
@@ -564,7 +589,8 @@
     if (!img || img.dataset.figure !== id || !window.hbHasAnim(id, kind)) return null;
     let clip;
     try { clip = await load(id, kind); } catch { return null; }
-    const still = img.getAttribute("src");
+    // The still picture by id, not the current src: that may be another clip still playing.
+    const still = stillOf(id);
     // A fresh object URL makes the GIF start from its first frame every time.
     const src = URL.createObjectURL(clip.blob);
     img.src = src;

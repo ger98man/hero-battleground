@@ -64,6 +64,8 @@ Everything on the field is shown step by step, not just as a result:
   Elf Guardsman) really move: they walk, swing or shoot, and flinch when hit.
   The Footman, Dwarf Rifleman and Elf Guardsman also fall when the stack dies. The opponent's creatures face left, toward you.
   The "2×" speed doesn't speed up these animations.
+- ✅ The **Paladin** hero is drawn and animated too: walks, swings his hammer, flinches when hit
+  and falls when defeated.
 - Bot turns, your turns in auto battle and opponent turns in [PvP](/wiki/pvp) play one after another,
   in the order they happened. Buttons wait while an animation plays.
 - The **"▶ 1×"** button next to "Auto battle" changes the speed: 1×, 2× or "No animations".

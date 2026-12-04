@@ -39,7 +39,14 @@ function figureOfHero(side) {
   if (h) return hbFigure(h, f);
   return `<span class="glyph">${side === "player" ? battle.skills[0].icon : battle.botSkills[0]?.icon ?? "⚔"}</span>`;
 }
-const figureOfActor = (id) => (isHeroId(id) ? figureOfHero(id) : stackById(id) ? figureOfStack(stackById(id)) : "");
+/** A hero's face for frames (side panels, queue, actor card); the battlefield keeps the full figure. */
+function portraitOfHero(side) {
+  const fig = battle.state.units[side].figure;
+  const f = fig && factions.find((x) => x.id === fig.faction);
+  const h = f?.heroes.find((x) => x.id === fig.hero);
+  return h ? hbPortrait(h, f) : figureOfHero(side);
+}
+const figureOfActor = (id) => (isHeroId(id) ? portraitOfHero(id) : stackById(id) ? figureOfStack(stackById(id)) : "");
 
 /** Takes a fresh battle from the server. */
 function setBattle(b) {
@@ -92,7 +99,7 @@ function sidePanel(side) {
   ].filter(Boolean).join(" · ");
   const army = stacks().filter((st) => st.side === side);
   const creatures = army.reduce((sum, st) => sum + st.count, 0);
-  return `<div class="side-portrait ${side}">${figureOfHero(side)}<span class="lvl">${u.level}</span></div>
+  return `<div class="side-portrait ${side}">${portraitOfHero(side)}<span class="lvl">${u.level}</span></div>
     <div class="side-info"><div class="side-name"><b>${esc(u.name)}</b> <span class="muted">${esc(u.className)}</span></div>
       ${bar(u.hp, u.maxHp, "hp", `${u.hp} / ${u.maxHp}`)}
       <div class="armor-row">${bar(u.armor.physical.current, u.armor.physical.max, "parmor")}${bar(u.armor.magic.current, u.armor.magic.max, "marmor")}</div>
@@ -155,7 +162,7 @@ function renderBottom() {
     $("skillbar").innerHTML = stacks().filter((x) => x.side === "player").map((x) => `<div class="army-card ${x.id === st.id ? "selected" : ""}" title="${esc(x.name)}">${figureOfStack(x)}<span class="count">${x.count}</span></div>`).join("");
     $("hint").textContent = `Blue cells: move there. Red enemies: attack${st.ranged ? " (shot)" : ", walking up first if needed"}. One action per turn: a move or an attack ends the stack's turn.`;
   } else {
-    $("actor-card").innerHTML = `<div class="actor-figure">${figureOfHero("player")}</div>
+    $("actor-card").innerHTML = `<div class="actor-figure">${portraitOfHero("player")}</div>
       <div class="actor-info"><b>${esc(me.name)}</b><div class="muted">${esc(me.className)} · lv. ${me.level}</div>
       ${bar(me.hp, me.maxHp, "hp")}${bar(me.mana, me.maxMana, "mana")}</div>`;
     $("economy").innerHTML = [
@@ -250,14 +257,19 @@ async function cellAnim(x, y, cls, ms, vars = {}) {
   c.classList.remove(cls);
 }
 
+/** Which painted figure an actor shows: a stack's unit, or the faction hero of a side (models.js → ANIMS). */
+const figureIdOf = (id) => (isHeroId(id) ? battle.state.units[id]?.figure?.hero : stackById(id)?.unitId) ?? null;
+/** Painted figures of everyone on the field, to load their clips up front. */
+const figureIdsOf = (state) => [...(state.stacks ?? []).map((st) => st.unitId), state.units.player.figure?.hero, state.units.bot.figure?.hero].filter(Boolean);
+
 /**
- * Painted animation of a stack (models.js → hbAnimate) inside `el`: resolves true after one run,
- * false at once when the unit has no such clip. GIFs play at their own pace, so the battle speed does not change them.
+ * Painted animation of a hero or stack (models.js → hbAnimate) inside `el`: resolves true after one run,
+ * false at once when the figure has no such clip. GIFs play at their own pace, so the battle speed does not change them.
  */
 async function playClip(id, kind, el) {
-  const st = isHeroId(id) ? null : stackById(id);
-  if (!st || !el || skipping || !speed) return false;
-  const clip = await hbAnimate(el, st.unitId, kind);
+  const key = figureIdOf(id);
+  if (!key || !el || skipping || !speed) return false;
+  const clip = await hbAnimate(el, key, kind);
   if (!clip) return false;
   await new Promise((r) => setTimeout(r, skipping ? 0 : Math.min(clip.ms, 2000)));
   // A death clip keeps its last frame (the fallen figure) until the cell is redrawn empty;
@@ -266,7 +278,7 @@ async function playClip(id, kind, el) {
   else clip.done();
   return true;
 }
-const hasClip = (id, kind) => !isHeroId(id) && !!stackById(id) && hbHasAnim(stackById(id).unitId, kind);
+const hasClip = (id, kind) => { const key = figureIdOf(id); return !!key && hbHasAnim(key, kind); };
 
 /** Where an actor stands on the copy being played: hero side or stack id. */
 function posOf(s, id) {
@@ -286,7 +298,7 @@ async function animateMove(s, id, path) {
   const src = cellEl(from[0], from[1]);
   const ghost = fxEl(`ghost ${[...src.classList].filter((c) => ["player", "bot", "hero", "stack"].includes(c)).join(" ")}`, src.innerHTML, from[0], from[1]);
   src.classList.add("vacant");
-  const walk = !isHeroId(id) && stackById(id) ? await hbAnimate(ghost, stackById(id).unitId, "move") : null;
+  const walk = figureIdOf(id) ? await hbAnimate(ghost, figureIdOf(id), "move") : null;
   const step = 210;
   ghost.style.transition = `left ${step / speed}ms linear, top ${step / speed}ms linear`;
   for (const [x, y] of path) {
@@ -395,7 +407,9 @@ async function playEvent(s, e, next) {
       floatAt(u.x, u.y, e.amount ? `-${e.amount}` : `-${e.armor}${e.damageType === "magic" ? "🔷" : "🛡️"}`, e.amount ? "dmg" : "armor");
       if (e.amount && e.armor) floatAt(u.x, u.y, `-${e.armor}${e.damageType === "magic" ? "🔷" : "🛡️"}`, "armor");
       redrawSides();
-      await cellAnim(u.x, u.y, e.amount ? "hit" : "hit-armor", 380);
+      const cell = cellEl(u.x, u.y);
+      if (u.hp <= 0 && hasClip(e.side, "death")) return void await playClip(e.side, "death", cell);
+      await Promise.all([cellAnim(u.x, u.y, e.amount ? "hit" : "hit-armor", 380), hasClip(e.side, "hit") ? playClip(e.side, "hit", cell) : null]);
       if (u.hp <= 0) await cellAnim(u.x, u.y, "dying", 700);
       return;
     }
@@ -604,7 +618,7 @@ $("again").onclick = async () => {
   try {
     const data = await api("/api/battle", {});
     setBattle(data.battle);
-    hbPreloadAnims((data.battle.state.stacks ?? []).map((st) => st.unitId));
+    hbPreloadAnims(figureIdsOf(data.battle.state));
     lastSeq = data.battle.eventSeq ?? 0;
     $("result").classList.add("hidden");
     render();
@@ -624,7 +638,7 @@ $("again").onclick = async () => {
   for (const f of factions) for (const t of f.tiers) for (const u of t.units) unitDefs.set(u.id, { unit: u, faction: f });
   if (!data.battle) return location.assign("/hero");
   setBattle(data.battle);
-  hbPreloadAnims((data.battle.state.stacks ?? []).map((st) => st.unitId));
+  hbPreloadAnims(figureIdsOf(data.battle.state));
   lastSeq = data.battle.eventSeq ?? 0;
   render();
 })();

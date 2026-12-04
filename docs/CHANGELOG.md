@@ -3,6 +3,15 @@
 Everything that changes in the game is recorded here. Newest entries first.
 The 🧪 mark means an update is being prepared and isn't out yet.
 
+## 0.14.3 — The Paladin gets his look (2026-12-04) ✅
+
+- The Order of Dawn hero **Paladin** is now drawn instead of a placeholder: a full figure on the battlefield,
+  and a painted face portrait on the hero page, profile, army and factions pages, and in the battle side
+  panels and turn queue.
+- In battle the Paladin is animated: he walks, swings his hammer, flinches when hit and falls when defeated.
+- **Fixed:** after a few animations in a row, the drawn Order of Dawn creatures could turn back into the old
+  placeholder figures for the rest of the battle. Now they always return to their picture.
+
 ## 0.14.2 — Walk-up attacks (2026-12-03) ✅
 
 - **Walking up to an enemy and hitting it is now one action.** Click a red enemy that is out of reach:

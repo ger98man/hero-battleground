@@ -25,7 +25,7 @@
   const fh = f?.heroes.find((x) => x.id === hero.factionHero);
   if (!f || !fh) return;
   document.documentElement.style.setProperty("--faction", f.color);
-  $("portrait").innerHTML = hbFigure(fh, f);
+  $("portrait").innerHTML = hbPortrait(fh, f);
   $("faction-line").innerHTML = `<span class="faction-name" style="--fc:${f.color}"></span> · <span></span>`;
   $("faction-line").firstElementChild.textContent = f.name;
   $("faction-line").lastElementChild.textContent = fh.name;

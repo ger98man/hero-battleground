@@ -287,7 +287,7 @@ export const FACTIONS: readonly Faction[] = [
     heroes: [
       { id: "dawn_paladin", classes: [{ id: "warrior", spec: "warrior_shield" }, { id: "monk", spec: "monk_light" }], name: "Paladin", title: "Shield of the Order", description: "Leads the knights in the front line, heals and protects the troops.",
         relic: { name: "Dawnblade", description: "The hero's strikes apply the Mark of Light." }, armyBonus: "+2 infantry defense", bonus: { tags: [T.Infantry], effect: { stat: "defense", value: 2 } },
-        model: { body: M.Knight, weapon: W.Sword, head: H.Helm, shield: true, cape: true, tint: "#c9ced8" } },
+        model: { body: M.Knight, weapon: W.Hammer, head: H.Bare, cape: true, tint: "#c9ced8" } },
       { id: "dawn_archmage", classes: [{ id: "mage", spec: "mage_fire" }], name: "Archmage", title: "Keeper of the Tower", description: "The order's strongest spellcaster, empowers mages.",
         relic: { name: "Staff of Seven Stars", description: "Spells cost less mana." }, armyBonus: "+20% caster damage", bonus: { tags: [T.Caster], effect: { stat: "damage", value: 0.2 } },
         model: { body: M.Robed, weapon: W.Staff, head: H.Hood, cape: true, tint: "#3b62b8" } },

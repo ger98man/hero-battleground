@@ -297,7 +297,7 @@ function renderFaction() {
   const f = factionOf(hero.faction);
   const fh = f?.heroes.find((x) => x.id === hero.factionHero);
   $("portrait").innerHTML = fh
-    ? hbFigure(fh, f)
+    ? hbPortrait(fh, f)
     : `<span class="portrait-icon">${hero.build.classes[0] ? classDef(hero.build.classes[0].id).icon : "⚔️"}</span>`;
   $("portrait").style.setProperty("--fc", f?.color ?? "transparent");
   $("faction-line").innerHTML = f
@@ -329,7 +329,7 @@ function renderRelicBox(f, fh) {
     return;
   }
   const stages = [1, 2, 3].map((n) => `<div class="relic-stage ${n <= hero.relic.tier ? "on" : ""}">
-      <div class="token">${hbFigure(fh, f)}</div><span>${"★".repeat(n)}</span></div>`).join('<span class="arrow">→</span>');
+      <div class="token">${hbPortrait(fh, f)}</div><span>${"★".repeat(n)}</span></div>`).join('<span class="arrow">→</span>');
   $("relic-box").innerHTML = `<div class="relic-title">Legendary relic:</div>
     <div class="relic-name">${esc(fh.relic.name)}</div>
     <div class="relic-stages">${stages}</div>
@@ -382,7 +382,7 @@ function renderFactionModal() {
     <p class="faction-desc">${esc(f.description)}</p>
     <div class="hero-choices">${f.heroes.map((h) => `
       <article class="hero-choice ${h.id === hero.factionHero ? "current" : ""}" style="--fc:${f.color}">
-        <div class="token big">${hbFigure(h, f)}</div>
+        <div class="token big">${hbPortrait(h, f)}</div>
         <b>${esc(h.name)}</b><span class="muted">${esc(h.title)}</span>
         <p>${esc(h.description)}</p>
         <div class="relic-line" title="${esc(h.relic.description)}">🗡️ ${esc(h.relic.name)}</div>

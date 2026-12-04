@@ -131,7 +131,7 @@
     const over = used > lead();
     const h = heroDef();
     $("army-summary").innerHTML = `
-      <div class="army-hero">${h ? `<div class="token big">${hbFigure(h, faction)}</div>` : ""}
+      <div class="army-hero">${h ? `<div class="token big">${hbPortrait(h, faction)}</div>` : ""}
         <div class="army-hero-text"><div class="faction-name" style="--fc:${faction.color}">${esc(faction.name)}</div>
           <div><b>${esc(h?.name ?? "")}</b> <span class="muted">${esc(hero.name)}, lv. ${hero.level}</span></div>
           ${h ? bonusBox(h) : ""}</div></div>
