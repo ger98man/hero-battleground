@@ -3,6 +3,19 @@
 Everything that changes in the game is recorded here. Newest entries first.
 The 🧪 mark means an update is being prepared and isn't out yet.
 
+## 0.15.0 — A handier army screen (2026-12-04) ✅
+
+- **The Army page is rebuilt for quick recruiting.** Every tier I–VII is now a column with the creature's
+  portrait and how many you have. Use ▲ / ▼ for one creature at a time, drag the slider for big changes,
+  or type the number.
+- Tiers with two or three kinds have small pictures on top of the column to switch between them;
+  each shows how many of that kind are in your army.
+- **A big card on the right** shows the selected creature: its picture, stats with your hero bonus,
+  tags, description, leadership cost and a "Take max" button.
+- **Free leadership** is shown in plain numbers right above the columns, and turns red if you go over.
+- New **"Clear all"** button. "Split evenly", "Undo changes" and "Save army" work as before.
+- The long list of troop cards and the "Show: …" tag filter are gone; everything is in the columns and the card.
+
 ## 0.14.6 — Tidier hero page buttons (2026-12-04) ✅
 
 - **"Change faction or hero" now appears only once**, as the button under your hero's name.

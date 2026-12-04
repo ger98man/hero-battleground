@@ -21,6 +21,14 @@ The portraits are mostly drawn placeholders for now, but each creature has its o
 - Each faction has a **fixed set of troops: 7 tiers**, with **two kinds** of creatures per tier.
   ✅ The Order of Dawn now has one kind on tiers I and II, and three to choose from on tier III.
 - You build your army yourself on the **Army** page (`/army`): which troops to take and how many.
+- ✅ **How the Army page works.** Each tier I–VII has its own column. On top of a column are small pictures
+  of that tier's kinds (two per tier, three on some): click one to switch the column to it; a kind you already
+  have shows its number on the picture. Under the big portrait, ▲ and ▼ add or remove one creature, the slider
+  sets any number up to what your free leadership allows, and you can also type the number.
+  Click any portrait to see that creature on the big card on the right: its stats (with your hero bonus),
+  tags, description, leadership cost and a "Take max" button. Leadership used and free is shown above the columns.
+  "Clear all" empties the army, "Split evenly" builds the starter split, "Undo changes" returns to the saved army,
+  and nothing changes until you press "Save army". Locked tiers are greyed out with the level they open at.
 - An army has up to **7 stacks**, one stack per kind of troop. You can take several kinds from one tier.
 - How many troops you can lead depends on **leadership**: 60 + 30 per hero level
   (level 1: 90, 5: 210, 10: 360, 12: 420, 20: 660).
@@ -33,8 +41,8 @@ The portraits are mostly drawn placeholders for now, but each creature has its o
 ## Troop tags and hero bonuses
 
 ✅ **In game.** Each creature has **tags** saying what it is: infantry, shooter, shaman, beast and so on.
-On the Army page, tags are colored chips under the name; hovering (tapping on a phone)
-shows a tooltip. The "Show: …" buttons above the troop list highlight troops with one tag.
+On the Army page, tags are colored chips on the selected creature's card; hovering (tapping on a phone)
+shows a tooltip.
 
 | Tag | What it is |
 | --- | --- |
@@ -54,8 +62,8 @@ an animal or monster is a beast (wolf, boar and hippogryph riders are beasts too
 All Coven of Rot troops are undead. The shamans are the Ash Clans' Witch Doctor, Totemist and Ogre Mage.
 
 **The hero bonus** works on troops with the matching tag. On the Army page it is shown under the hero
-together with the list of matching troops, and the cards of those troops are highlighted in gold with a "★ bonus" ribbon;
-the card's stats already show the value with the bonus (for example, "Damage 3–5 +15%").
+together with the list of matching troops; the portraits of those troops are framed in gold with a ★,
+their card shows a "★ bonus" ribbon, and the card's stats already show the value with the bonus (for example, "Damage 3–5 +15%").
 
 ✅ Bonuses that work in battle: attack, defense and speed (added to the number), damage and health
 (in percent), and "-1 enemy defense" on all enemy stacks. The bot's bonus works too.

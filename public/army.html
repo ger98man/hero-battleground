@@ -17,22 +17,23 @@
     <h2 class="panel-title">Recruit army</h2>
     <p class="muted" id="no-faction" hidden>Choose a faction and a hero on the <a href="/hero">hero page</a> first.</p>
     <div class="army-summary" id="army-summary"></div>
-    <div class="army-strip" id="army-slots"></div>
-    <div class="row wrap army-actions">
-      <button type="button" class="btn-secondary" id="army-even">Split evenly</button>
-      <button type="button" class="link" id="army-reset">Undo changes</button>
-      <button type="button" class="btn-primary" id="army-save">Save army</button>
+    <div class="recruit" id="recruit">
+      <div class="recruit-main">
+        <div class="tier-cols" id="tier-cols"></div>
+        <div class="recruit-actions">
+          <button type="button" class="btn-secondary" id="army-clear" data-tip="Remove every creature from the army (not saved until you press Save).">Clear all</button>
+          <button type="button" class="btn-secondary" id="army-even" data-tip="Take one kind from every open tier and split leadership evenly between them.">Split evenly</button>
+          <button type="button" class="link" id="army-reset">Undo changes</button>
+          <button type="button" class="btn-primary" id="army-save">Save army</button>
+        </div>
+        <div class="error" id="army-error"></div>
+        <div class="army-order">
+          <div class="muted">Your army in battle order (up to 7 stacks):</div>
+          <div class="army-strip" id="army-slots"></div>
+        </div>
+      </div>
+      <aside class="unit-view" id="unit-view" aria-live="polite"></aside>
     </div>
-    <div class="error" id="army-error"></div>
-  </section>
-
-  <section class="panel">
-    <h2 class="panel-title" id="roster-title">Faction troops</h2>
-    <p class="muted">Each tier has two kinds of troops, and you can take both. New tiers unlock with hero level, and leadership grows every level.
-      Tags under the name show what a unit is: infantry, shooter, shaman, beast… Your hero's bonus works on troops with a ★ tag.
-      Hover a tag or a stat (tap on a phone) to see a tooltip.</p>
-    <div class="roster-filter" id="roster-filter"></div>
-    <div class="roster" id="roster"></div>
   </section>
   <section class="chat-slot" id="chat-slot"></section>
 </main>

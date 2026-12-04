@@ -1,4 +1,5 @@
-// Army screen (/army): the faction roster by tier, the current army and leadership.
+// Army screen (/army): one column per tier (kind switch, portrait, ▲ slider ▼), a big card of the
+// selected unit on the right, leadership on top.
 // Edits are kept as a draft and saved with one button; the server checks the same rules.
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -80,7 +81,6 @@
     return Boolean(b && !b.enemies && (b.tags.length === 0 || b.tags.some((t) => u.tags.includes(t))));
   };
   const bonusTags = () => new Set(bonusRule()?.tags ?? []);
-  let filter = null;
 
   function tagChip(t, { active = false, button = false } = {}) {
     const info = tagInfo(t);
@@ -90,8 +90,75 @@
       : `<span class="${cls}" tabindex="0" data-tip="${esc(info.hint)}">${bonusTags().has(t) ? "★ " : ""}${esc(info.name)}</span>`;
   }
 
-  /** Stat value with the hero bonus added (what the unit will have in battle). */
-  function statCell(u, s) {
+  /** Hero bonus box: what it does and which units of the faction it works on. */
+  function bonusBox(h) {
+    const b = h.bonus;
+    const fits = units().filter(boosted);
+    let who;
+    if (b.enemies) who = "Works on all enemy stacks.";
+    else if (!b.tags.length) who = "Works on the whole army.";
+    else who = `Applies to: ${fits.map((u) => `<button type="button" class="link unit-link" data-pick="${u.id}">${esc(u.name)} <small>${ROMAN[u.tier]}</small></button>`).join(", ") || "none"}`;
+    return `<div class="hero-bonus ${b.effect ? "" : "inactive"}">
+      <div class="hero-bonus-title">★ Hero bonus: <b>${esc(h.armyBonus)}</b>${b.tags.map((t) => tagChip(t)).join("")}</div>
+      <div class="hero-bonus-who">${who}</div>
+      ${b.effect ? "" : `<div class="muted small">This bonus is shown only for now; it will start working in battle later.</div>`}
+    </div>`;
+  }
+
+  // Which kind of a tier its column shows, and which unit the big card on the right shows.
+  const variant = {};
+  let selected = null;
+  const tierOf = (u) => faction.tiers.find((t) => t.tier === u.tier);
+  const shownIn = (t) => t.units.find((u) => u.id === variant[t.tier]) ?? t.units.find((u) => countOf(u.id) > 0) ?? t.units[0];
+  function pick(id) {
+    const u = unitOf(id);
+    if (!u) return;
+    variant[u.tier] = u.id;
+    selected = u.id;
+    render();
+  }
+
+  function leadershipBox() {
+    const used = cost(draft);
+    const free = lead() - used;
+    const over = free < 0;
+    const pct = Math.min(100, (used / lead()) * 100);
+    return `<div class="row"><span data-tip="How many troops the hero can lead: 60 + 30 per level. Each creature costs the leadership of its tier." tabindex="0">👑 Leadership</span><b class="${over ? "over" : ""}">${used} / ${lead()}</b></div>
+      <div class="xp lead-bar"><div style="width:${pct}%" class="${over ? "over" : ""}"></div></div>
+      <div class="lead-free ${over ? "over" : free === 0 ? "full" : ""}">${over ? `Over the limit by ${-free} 👑` : free ? `Free: <b>${free}</b> 👑` : "All leadership is used"}</div>
+      <div class="muted">Stacks: ${draft.length} / ${rules.MAX_ARMY_STACKS} · creatures: ${draft.reduce((s, x) => s + x.count, 0)}</div>`;
+  }
+
+  /** One column per tier: kind switch, portrait with the count, ▲ slider ▼, number field. */
+  function tierColumn(t) {
+    const open = isOpen(t);
+    const u = shownIn(t);
+    const n = countOf(u.id);
+    const max = open ? Math.max(n, maxFor(u.id)) : 0;
+    const kinds = t.units.length > 1 ? `<div class="kind-tabs k${t.units.length}" role="tablist" aria-label="Kinds of tier ${ROMAN[t.tier]}">${t.units.map((k) => {
+      const c = countOf(k.id);
+      return `<button type="button" role="tab" aria-selected="${k.id === u.id}" class="kind-tab ${k.id === u.id ? "active" : ""} ${c ? "has" : ""}" data-pick="${k.id}" title="${esc(k.name)}${c ? `: ${c}` : ""}">${hbFigure(k, faction)}${c ? `<span class="kind-count">${c}</span>` : ""}</button>`;
+    }).join("")}</div>` : `<div class="kind-tabs single"></div>`;
+    return `<div class="tier-col ${open ? "" : "locked"} ${u.id === selected ? "selected" : ""}" data-tier="${t.tier}">
+      <div class="tier-head"><span class="tier-num">${ROMAN[t.tier]}</span>${open ? "" : `<small>🔒 lv. ${t.unlockLevel}</small>`}</div>
+      ${kinds}
+      <button type="button" class="col-portrait ${boosted(u) ? "boosted" : ""} ${n ? "in-army" : ""}" data-pick="${u.id}" title="${esc(u.name)}">
+        ${hbFigure(u, faction)}<span class="slot-count" data-live-count="${u.id}">${n}</span>${boosted(u) ? `<span class="slot-star">★</span>` : ""}
+      </button>
+      <div class="col-name" title="${esc(u.name)}">${esc(u.name)}</div>
+      ${open ? `<div class="stepper">
+        <button type="button" class="step up" data-step="${u.id}" data-delta="1" aria-label="One more ${esc(u.name)}" ${n >= max ? "disabled" : ""}>▲</button>
+        <input type="range" class="vslider" min="0" max="${max}" step="1" value="${n}" data-slide="${u.id}" aria-label="How many: ${esc(u.name)}" ${max === 0 ? "disabled" : ""}>
+        <button type="button" class="step down" data-step="${u.id}" data-delta="-1" aria-label="One less ${esc(u.name)}" ${n <= 0 ? "disabled" : ""}>▼</button>
+      </div>
+      <input type="number" class="col-input" min="0" inputmode="numeric" value="${n}" data-count="${u.id}" aria-label="Number of ${esc(u.name)}">
+      <div class="col-cost" data-tip="Leadership per creature" tabindex="0">👑 ${u.cost}</div>`
+      : `<div class="col-locked">Unlocks at level ${t.unlockLevel}</div>`}
+    </div>`;
+  }
+
+  /** Stat row for the big card: icon, name, value (with the hero bonus). */
+  function statRow(u, s) {
     const fx = boosted(u) ? bonusRule()?.effect : null;
     let value = s.key === "damage" ? `${u.damage[0]}–${u.damage[1]}` : u[s.key];
     let plus = "";
@@ -102,120 +169,94 @@
       else if (s.key !== "damage") value = u[s.key] + fx.value;
     }
     const tip = `${s.name}: ${s.hint}${plus ? ` Hero bonus: ${plus}.` : ""}`;
-    return `<div class="ustat ${plus ? "up" : ""}" tabindex="0" data-tip="${esc(tip)}">
-      <span class="stat-icon">${s.icon}</span><span class="stat-val">${value}${plus ? `<small>${plus}</small>` : ""}</span><span class="stat-name">${s.name}</span></div>`;
+    return `<div class="vstat ${plus ? "up" : ""}" tabindex="0" data-tip="${esc(tip)}"><span class="stat-icon">${s.icon}</span><span class="stat-name">${s.name}</span><b>${value}${plus ? ` <small>(${plus})</small>` : ""}</b></div>`;
   }
 
-  function unitStats(u) {
-    return `<div class="unit-stats">${STATS.map((s) => statCell(u, s)).join("")}</div>`;
+  function unitView() {
+    const u = unitOf(selected) ?? shownIn(faction.tiers[0]);
+    const t = tierOf(u);
+    const n = countOf(u.id);
+    const attr = ATTRIBUTE[u.attribute];
+    const open = isOpen(t);
+    return `<h3 class="uv-name">${esc(u.name)} <small>tier ${ROMAN[u.tier]}</small></h3>
+      ${boosted(u) ? `<div class="uv-bonus" tabindex="0" data-tip="${esc(`Your hero's bonus: ${heroDef().armyBonus}`)}">★ ${esc(heroDef().armyBonus)}</div>` : ""}
+      <div class="uv-art ${boosted(u) ? "boosted" : ""}">${hbFigure(u, faction)}</div>
+      <div class="tags">${u.tags.map((tg) => tagChip(tg)).join("")}</div>
+      <div class="uv-stats">${STATS.map((s) => statRow(u, s)).join("")}
+        <div class="vstat" tabindex="0" data-tip="Leadership spent per creature of this kind."><span class="stat-icon">👑</span><span class="stat-name">Leadership</span><b>${u.cost}</b></div></div>
+      <div class="uv-about"><b>About</b><p>${esc(u.description)}</p>
+        ${attr ? `<p class="unit-attr" tabindex="0" data-tip="The stack's damage grows by 1% for each point of this hero stat above 10.">Damage scales with the hero's ${attr.icon} ${attr.name}.</p>` : ""}</div>
+      <div class="uv-army">${open
+        ? `In army: <b>${n}</b>${n ? ` (${n * u.cost} 👑)` : ""} <span class="uv-buttons">${n ? `<button type="button" class="link" data-set="${u.id}" data-value="0">remove</button>` : ""}<button type="button" class="btn-secondary small-btn" data-max="${u.id}" ${maxFor(u.id) === n ? "disabled" : ""}>Take max (${maxFor(u.id)})</button></span>`
+        : `🔒 Unlocks at hero level ${t.unlockLevel}`}</div>`;
   }
 
-  /** Hero bonus box: what it does and which units of the faction it works on. */
-  function bonusBox(h) {
-    const b = h.bonus;
-    const fits = units().filter(boosted);
-    let who;
-    if (b.enemies) who = "Works on all enemy stacks.";
-    else if (!b.tags.length) who = "Works on the whole army.";
-    else who = `Applies to: ${fits.map((u) => `<button type="button" class="link unit-link" data-jump="${u.id}">${esc(u.name)} <small>${ROMAN[u.tier]}</small></button>`).join(", ") || "none"}`;
-    return `<div class="hero-bonus ${b.effect ? "" : "inactive"}">
-      <div class="hero-bonus-title">★ Hero bonus: <b>${esc(h.armyBonus)}</b>${b.tags.map((t) => tagChip(t)).join("")}</div>
-      <div class="hero-bonus-who">${who}</div>
-      ${b.effect ? "" : `<div class="muted small">This bonus is shown only for now; it will start working in battle later.</div>`}
-    </div>`;
+  function slotsStrip() {
+    const slots = Array.from({ length: rules.MAX_ARMY_STACKS }, (_, i) => draft[i]);
+    return slots.map((s) => {
+      if (!s) return `<div class="slot empty"><span>empty</span></div>`;
+      const u = unitOf(s.unitId);
+      return `<button type="button" class="slot ${boosted(u) ? "boosted" : ""} ${u.id === selected ? "selected" : ""}" data-pick="${u.id}" title="${esc(u.name)}">${hbFigure(u, faction)}<span class="slot-count">${s.count}</span><span class="slot-tier">${ROMAN[u.tier]}</span>${boosted(u) ? `<span class="slot-star" title="Hero bonus">★</span>` : ""}<span class="slot-name">${esc(u.name)}</span></button>`;
+    }).join("");
   }
 
   function render() {
-    const used = cost(draft);
-    const pct = Math.min(100, (used / lead()) * 100);
-    const over = used > lead();
+    const over = cost(draft) > lead();
     const h = heroDef();
     $("army-summary").innerHTML = `
       <div class="army-hero">${h ? `<div class="token big">${hbPortrait(h, faction)}</div>` : ""}
         <div class="army-hero-text"><div class="faction-name" style="--fc:${faction.color}">${esc(faction.name)}</div>
           <div><b>${esc(h?.name ?? "")}</b> <span class="muted">${esc(hero.name)}, lv. ${hero.level}</span></div>
           ${h ? bonusBox(h) : ""}</div></div>
-      <div class="leadership">
-        <div class="row"><span data-tip="How many troops the hero can lead: 60 + 30 per level. Each creature costs the leadership of its tier." tabindex="0">👑 Leadership</span><b class="${over ? "over" : ""}">${used} / ${lead()}</b></div>
-        <div class="xp lead-bar"><div style="width:${pct}%" class="${over ? "over" : ""}"></div></div>
-        <div class="muted">Stacks: ${draft.length} / ${rules.MAX_ARMY_STACKS} · creatures: ${draft.reduce((s, x) => s + x.count, 0)}${lead() - used > 0 ? ` · free: ${lead() - used}` : ""}</div>
-      </div>`;
-
-    const slots = Array.from({ length: rules.MAX_ARMY_STACKS }, (_, i) => draft[i]);
-    $("army-slots").innerHTML = slots.map((s) => {
-      if (!s) return `<div class="slot empty"><span>empty</span></div>`;
-      const u = unitOf(s.unitId);
-      return `<button type="button" class="slot ${boosted(u) ? "boosted" : ""}" data-jump="${u.id}" title="${esc(u.name)}">${hbFigure(u, faction)}<span class="slot-count">${s.count}</span><span class="slot-tier">${ROMAN[u.tier]}</span>${boosted(u) ? `<span class="slot-star" title="Hero bonus">★</span>` : ""}<span class="slot-name">${esc(u.name)}</span></button>`;
-    }).join("");
-
-    $("roster-title").textContent = `${faction.name} troops`;
-    const present = [...new Set(units().flatMap((u) => u.tags))];
-    $("roster-filter").innerHTML = `<span class="muted">Show:</span>
-      <button type="button" class="tag tag-all ${filter ? "" : "active"}" data-filter="">All</button>
-      ${present.map((t) => tagChip(t, { active: filter === t, button: true })).join("")}`;
-    $("roster").innerHTML = faction.tiers.map((t) => `
-      <div class="tier ${isOpen(t) ? "" : "locked"}">
-        <div class="tier-label" style="grid-row: span ${Math.ceil(t.units.length / 2)}"><span class="tier-num">${ROMAN[t.tier]}</span><small>${isOpen(t) ? "tier" : `from lv. ${t.unlockLevel}`}</small></div>
-        ${t.units.map((u) => {
-          const n = countOf(u.id);
-          const dim = filter && !u.tags.includes(filter);
-          const attr = ATTRIBUTE[u.attribute];
-          return `<article class="unit-card ${n ? "in-army" : ""} ${boosted(u) ? "boosted" : ""} ${dim ? "dim" : ""}" id="unit-${u.id}">
-            ${boosted(u) ? `<div class="bonus-ribbon" data-tip="${esc(`Your hero's bonus: ${heroDef().armyBonus}`)}" tabindex="0">★ ${esc(heroDef().armyBonus)}</div>` : ""}
-            <div class="unit-art"><div class="token big">${hbFigure(u, faction)}</div>
-              <div class="unit-cost" data-tip="Leadership per creature" tabindex="0">👑 ${u.cost}</div></div>
-            <div class="unit-body">
-              <div class="unit-name"><b>${esc(u.name)}</b>${n ? `<span class="in-army-mark">in army: ${n}</span>` : ""}</div>
-              <div class="tags">${u.tags.map((tg) => tagChip(tg)).join("")}</div>
-              <div class="unit-desc">${esc(u.description)}</div>
-              ${unitStats(u)}
-              ${attr ? `<div class="unit-attr" tabindex="0" data-tip="The stack's damage grows by 1% for each point of this hero stat above 10.">Damage scales with hero's ${attr.icon} ${attr.name}</div>` : ""}
-              ${isOpen(t) ? `<div class="count-row">
-                <button type="button" data-step="${u.id}" data-delta="-10">−10</button>
-                <input type="number" min="0" inputmode="numeric" value="${n}" data-count="${u.id}" aria-label="How many: ${esc(u.name)}">
-                <button type="button" data-step="${u.id}" data-delta="10">+10</button>
-                <button type="button" class="link" data-max="${u.id}">max</button>
-                ${n ? `<span class="muted small">= ${n * u.cost} 👑</span>` : ""}
-              </div>` : `<div class="muted">🔒 Unlocks at level ${t.unlockLevel}</div>`}
-            </div></article>`;
-        }).join("")}
-      </div>`).join("");
-
+      <div class="leadership" id="leadership">${leadershipBox()}</div>`;
+    $("tier-cols").innerHTML = faction.tiers.map(tierColumn).join("");
+    $("unit-view").innerHTML = unitView();
+    $("army-slots").innerHTML = slotsStrip();
     $("army-save").disabled = busy || over || !isDirty();
     $("army-reset").disabled = busy || !isDirty();
+    $("army-clear").disabled = busy || draft.length === 0;
   }
 
-  $("roster-filter").addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-filter]");
-    if (!b) return;
-    filter = b.dataset.filter && b.dataset.filter !== filter ? b.dataset.filter : null;
-    render();
-  });
-  const jump = (id) => {
-    const el = $(`unit-${id}`);
-    if (!el) return;
-    el.scrollIntoView({ behavior: "smooth", block: "center" });
-    el.classList.remove("flash");
-    void el.offsetWidth;
-    el.classList.add("flash");
-  };
-  $("army-summary").addEventListener("click", (e) => {
-    const id = e.target.closest("button")?.dataset.jump;
-    if (id) jump(id);
-  });
-  $("roster").addEventListener("click", (e) => {
+  /** While a slider is dragged only the numbers change; the whole screen is redrawn when it is released. */
+  function liveCount(unitId, value) {
+    const n = Math.max(0, Math.floor(Number(value) || 0));
+    const others = draft.filter((s) => s.unitId !== unitId);
+    if (n > 0 && !draft.some((s) => s.unitId === unitId) && others.length >= rules.MAX_ARMY_STACKS) return false;
+    const order = units().map((u) => u.id);
+    draft = (n > 0 ? [...others, { unitId, count: n }] : others).sort((a, b) => order.indexOf(a.unitId) - order.indexOf(b.unitId));
+    selected = unitId;
+    for (const el of document.querySelectorAll(`[data-live-count="${unitId}"]`)) el.textContent = n;
+    const input = document.querySelector(`input[data-count="${unitId}"]`);
+    if (input) input.value = n;
+    $("leadership").innerHTML = leadershipBox();
+    return true;
+  }
+
+  const onClick = (e) => {
     const d = e.target.closest("button")?.dataset ?? {};
-    if (d.step) setCount(d.step, countOf(d.step) + Number(d.delta));
+    if (d.pick) pick(d.pick);
+    if (d.step) { selected = d.step; setCount(d.step, Math.min(countOf(d.step) + Number(d.delta), Math.max(countOf(d.step), maxFor(d.step)))); }
     if (d.max) setCount(d.max, maxFor(d.max));
+    if (d.set) setCount(d.set, Number(d.value));
+  };
+  for (const id of ["army-summary", "tier-cols", "unit-view", "army-slots"]) $(id).addEventListener("click", onClick);
+  $("tier-cols").addEventListener("input", (e) => {
+    const id = e.target.dataset.slide;
+    if (id && !liveCount(id, e.target.value)) {
+      e.target.value = 0;
+      $("army-error").textContent = `At most ${rules.MAX_ARMY_STACKS} stacks`;
+    }
   });
-  $("roster").addEventListener("change", (e) => {
-    const id = e.target.dataset.count;
-    if (id) setCount(id, e.target.value);
+  $("tier-cols").addEventListener("change", (e) => {
+    const id = e.target.dataset.count ?? e.target.dataset.slide;
+    if (!id) return;
+    selected = id;
+    setCount(id, Math.min(Math.max(0, Number(e.target.value) || 0), Math.max(countOf(id), maxFor(id))));
   });
-  $("army-slots").addEventListener("click", (e) => {
-    const id = e.target.closest("button")?.dataset.jump;
-    if (id) jump(id);
+  $("tier-cols").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.target.dataset.count) e.target.blur();
   });
+  $("army-clear").onclick = () => { draft = []; $("army-error").textContent = ""; render(); };
   $("army-even").onclick = evenSplit;
   $("army-reset").onclick = () => { draft = hero.army.map((s) => ({ ...s })); $("army-error").textContent = ""; render(); };
   $("army-save").onclick = async () => {
@@ -262,13 +303,13 @@
     faction = catalog.factions.find((f) => f.id === hero.faction);
     if (!faction) {
       $("no-faction").hidden = false;
-      for (const id of ["army-summary", "army-slots"]) $(id).innerHTML = "";
-      document.querySelector(".army-actions").hidden = true;
-      $("roster").closest("section").hidden = true;
+      $("army-summary").innerHTML = "";
+      $("recruit").hidden = true;
       return;
     }
     document.documentElement.style.setProperty("--faction", faction.color);
     draft = hero.army.map((s) => ({ ...s }));
+    selected = draft[0]?.unitId ?? faction.tiers[0].units[0].id;
     render();
   })();
 })();
