@@ -48,6 +48,15 @@ function portraitOfHero(side) {
 }
 const figureOfActor = (id) => (isHeroId(id) ? portraitOfHero(id) : stackById(id) ? figureOfStack(stackById(id)) : "");
 
+// ---------- battlefield objects ----------
+/** Painted obstacles (public/img/objects); every battle picks its own, the cells still block the same way. */
+const OBSTACLE_ART = ["rocks_tall", "rocks_wide", "log", "fence", "spring", "well"];
+function obstacleArt(x, y) {
+  const i = battle.state.obstacles.findIndex(([ox, oy]) => ox === x && oy === y);
+  const name = OBSTACLE_ART[(Math.abs(Number(battle.id) || 0) * 2 + i) % OBSTACLE_ART.length];
+  return `<img class="obstacle" src="/img/objects/${name}.png" alt="">`;
+}
+
 /** Takes a fresh battle from the server. */
 function setBattle(b) {
   const turnChanged = !battle || battle.active !== b.active || battle.state.time !== b.state.time;
@@ -134,7 +143,7 @@ function renderGrid() {
       const cls = ["cell"];
       const body = bodies.get(key);
       const content = obstacles.has(key)
-        ? `<span class="rock"></span>`
+        ? obstacleArt(x, y)
         : body ? `${body.hero ? figureOfHero(body.side) : figureOfStack(body.st)}${body.st ? `<span class="count">${body.st.count}</span>` : ""}` : "";
       if (obstacles.has(key)) cls.push("rock-cell");
       if (body) cls.push("unit", body.side, body.hero ? "hero" : "stack");

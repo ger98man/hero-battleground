@@ -3,6 +3,14 @@
 Everything that changes in the game is recorded here. Newest entries first.
 The 🧪 mark means an update is being prepared and isn't out yet.
 
+## 0.14.5 — A real battlefield (2026-12-04) ✅
+
+- Battles are now fought on a **painted grass field** instead of plain brown tiles. The grid is drawn
+  lightly on top so you can still count cells.
+- The grey stones are replaced by **drawn obstacles**: rock piles, a fallen log, a wooden fence,
+  a magic spring and a well. Each battle gets its own mix. They still block movement and sight exactly
+  like the rocks did, and still stand in the same mirror-symmetric places.
+
 ## 0.14.4 — Full-screen battlefield (2026-12-04) ✅
 
 - **The battle field now fills the whole window.** The bottom panel is gone: it repeated what the field

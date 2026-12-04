@@ -61,19 +61,22 @@ body.battle-page { background: radial-gradient(1400px 800px at 50% 45%, #2d251b,
     radial-gradient(ellipse at 50% 55%, rgba(120, 100, 70, .35), transparent 70%),
     linear-gradient(180deg, #2a2620, #1a1612);
 }
+/* The painted battlefield (public/img/backgrounds) lies under the cells; the cells only draw thin grid lines. */
 .grid {
-  margin: 0; display: grid; gap: 1px; user-select: none; background: rgba(0, 0, 0, .45); border: 1px solid #0b0907;
+  margin: 0; display: grid; gap: 0; user-select: none; border: 1px solid #0b0907;
+  background: #3f5a2a url("/img/backgrounds/battlefield.jpg") center / cover no-repeat;
   box-shadow: 0 6px 24px rgba(0, 0, 0, .6);
 }
 .cell {
   position: relative; aspect-ratio: 1; display: grid; place-items: center; overflow: visible;
-  background: linear-gradient(145deg, #57503f, #463f33 60%, #3a342a); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), inset 0 -2px 3px rgba(0, 0, 0, .35);
+  background: transparent; box-shadow: inset 0 0 0 .5px rgba(20, 30, 10, .45), inset 0 1px 0 rgba(255, 255, 255, .05);
 }
 /* Figures are taken out of the layout so big painted images (and GIF clips swapped in) never stretch grid rows. */
 .cell .model, .cell img.figure { position: absolute; left: -9%; top: -19%; width: 118%; height: 118%; object-fit: contain; pointer-events: none; z-index: 1; }
 .cell .glyph { font-size: clamp(14px, 3cqw, 30px); z-index: 1; }
-.cell .rock { width: 80%; height: 70%; border-radius: 40% 45% 35% 50%; background: radial-gradient(circle at 35% 30%, #8a8378, #4a453d 60%, #2a2620); box-shadow: 0 4px 6px rgba(0, 0, 0, .6); }
-.cell.rock-cell { background: linear-gradient(145deg, #3a342b, #29241e); }
+/* Obstacles: painted objects (public/img/objects), standing a little out of their cell like the figures. */
+.cell .obstacle { position: absolute; left: -6%; top: -14%; width: 112%; height: 112%; object-fit: contain; pointer-events: none; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .55)); }
+.cell.rock-cell { background: rgba(20, 16, 10, .18); }
 .cell.unit::before { content: ""; position: absolute; left: 10%; right: 10%; bottom: 6%; height: 26%; border-radius: 50%; pointer-events: none; }
 .cell.unit.player::before { border: 2px solid #5fa2f0; box-shadow: 0 0 8px #5fa2f0, inset 0 0 6px #5fa2f0; }
 .cell.unit.bot::before { border: 2px solid #e0503f; box-shadow: 0 0 8px #e0503f, inset 0 0 6px #e0503f; }
@@ -84,10 +87,10 @@ body.battle-page { background: radial-gradient(1400px 800px at 50% 45%, #2d251b,
   color: #fff; border-radius: 3px; border: 1px solid #000; background: #2f5fb3;
 }
 .cell.bot .count { background: #9b2a1e; }
-.cell.reach { cursor: pointer; background: linear-gradient(145deg, rgba(70, 140, 230, .5), rgba(40, 90, 170, .5)), #463f33; box-shadow: inset 0 0 0 1px rgba(120, 190, 255, .85); }
-.cell.reach:hover { background: linear-gradient(145deg, rgba(90, 165, 250, .75), rgba(50, 110, 200, .75)), #463f33; }
-.cell.in-range { background: linear-gradient(145deg, rgba(200, 60, 45, .35), rgba(140, 30, 20, .35)), #463f33; }
-.cell.in-range.unit.bot, .cell.target { cursor: crosshair; background: linear-gradient(145deg, rgba(220, 70, 50, .7), rgba(150, 30, 20, .7)), #463f33; box-shadow: inset 0 0 0 2px #ff8a70; }
+.cell.reach { cursor: pointer; background: linear-gradient(145deg, rgba(70, 140, 230, .5), rgba(40, 90, 170, .5)); box-shadow: inset 0 0 0 1px rgba(120, 190, 255, .85); }
+.cell.reach:hover { background: linear-gradient(145deg, rgba(90, 165, 250, .75), rgba(50, 110, 200, .75)); }
+.cell.in-range { background: linear-gradient(145deg, rgba(200, 60, 45, .35), rgba(140, 30, 20, .35)); }
+.cell.in-range.unit.bot, .cell.target { cursor: crosshair; background: linear-gradient(145deg, rgba(220, 70, 50, .7), rgba(150, 30, 20, .7)); box-shadow: inset 0 0 0 2px #ff8a70; }
 
 /* ---------- battle animations: fx layer over the field ---------- */
 .grid-wrap { position: relative; }

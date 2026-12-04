@@ -19,7 +19,10 @@
   Everything else sits in one row under the turn queue: your hero's skills (keys 1–9; dimmed when it isn't
   your hero's turn), the round, and the buttons ⌛ End turn, ⚙ Auto battle, ▶ speed and 🏳 Surrender.
   Hints ("Enemy is moving…", what a chosen skill does) and errors pop up over the bottom edge of the field.
-- There are rocks on the field. You can't walk through a rock.
+- There are obstacles on the field. You can't walk through one.
+- ✅ The battle is fought on a painted grass field. Each obstacle is drawn as a rock pile, a fallen log,
+  a wooden fence, a magic spring or a well; every battle picks its own, and all of them work the same way
+  (they block movement and sight, like the rocks below).
 - ✅ The rocks are placed **mirror-symmetrically**, so both sides get the same cover and lines of fire.
 - Distance is counted in cells; **a diagonal = 1 cell**.
 

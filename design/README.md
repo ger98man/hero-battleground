@@ -34,8 +34,10 @@ Inside any folder you can create subfolders per faction: `dawn/`, `ash/`, `grove
 | `icons/` | `public/img/icons/` | Icons | SVG or PNG 128×128 |
 | `effects/` | `public/img/effects/` | Effects and sprite sheets | PNG with transparency |
 
-Only portraits (`figures/`) are hooked up in the game so far. The other folders are for the future: when the
-first files appear, the developer will hook them up in code.
+Hooked up in the game so far: portraits and creature figures (`figures/`), hero face portraits (`portraits/`),
+battle animations (`units/<id>/<kind>.gif`), the battlefield (`backgrounds/battlefield.jpg`, no grid or objects painted in)
+and battlefield obstacles (`objects/`: `rocks_tall`, `rocks_wide`, `log`, `fence`, `spring`, `well`, transparent PNG).
+The other folders are for the future: when the first files appear, the developer will hook them up in code.
 
 To get a picture into the game, the developer copies the file from `design/export/...` to the same path
 in `public/img/...` and pushes the changes. You can put files straight into `public/img/figures/` if you work with git yourself.
